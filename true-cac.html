@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WWQCMM9');</script>
+<!-- End Google Tag Manager -->
+<title>What Do Your Leads Really Cost? | Free Tool | Logic Based Marketing</title>
+<meta name="description" content="Your ad platforms show one number. Your bank shows the real one. Drop in your statements and see what your leads and customers really cost, plus where to find your giveaway budget.">
+<meta property="og:title" content="What do your leads really cost? Find out in 5 minutes.">
+<meta property="og:image" content="https://logicbasedmarketing.com/images/headshot.jpg">
+<link rel="canonical" href="https://logicbasedmarketing.com/true-cac.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%239b1c1c'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-weight='bold' font-size='20' fill='%23f5eedf'>L</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/lbm.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WWQCMM9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<nav class="top">
+  <div class="wrap">
+    <a href="/" class="logo">Logic <em>Based</em> Marketing</a>
+    <div class="nav-links">
+      <a href="/case-studies.html">Case Studies</a>
+      <a href="/who-am-i.html">Who Am I</a>
+      <a href="/#guarantee">The Guarantee</a>
+      <a href="/calculator.html">Giveaway Math</a>
+      <a href="/true-cac.html" aria-current="page">Real Lead Cost</a>
+      <a href="/booking.html" class="btn btn-red">Book a Call</a>
+    </div>
+  </div>
+</nav>
+
+<section class="paper fm">
+  <div class="wrap">
+    <div class="fm-head">
+      <div class="kicker">Free tool</div>
+      <h1 class="poster">What do your leads really cost?</h1>
+      <p class="lede">Your ad platforms show one number. Your books show the real one. Find out in 5 minutes.</p>
+    </div>
+
+    <div class="fm-box" id="fmbox">
+      <label class="fm-drop" id="fmdrop" for="fmfiles">
+        <span class="fm-drop-t">Drop your report here</span>
+        <span class="fm-drop-s">QuickBooks or Xero export, or bank and card statements. Tap to choose files.</span>
+        <input id="fmfiles" type="file" accept=".csv,.xlsx,.xls,text/csv" multiple>
+      </label>
+      <p class="fm-status" id="fmstatus" role="status"></p>
+      <p class="fm-private">Your files stay on your computer. Only your totals are sent to us.</p>
+      <p class="fm-def">Need the report? <a href="/true-cac-guide.html" target="_blank">Our guide shows every click.</a></p>
+      <div class="fm-ctas fm-or">
+        <button type="button" class="btn fm-dfy-btn" id="mdbtn">Or run it in your own AI</button>
+        <a href="/booking.html" class="btn fm-dfy-btn" id="fmsetup">Or have us run it for you, free</a>
+      </div>
+    </div>
+
+    <div class="fm-out" id="fmout" hidden>
+      <div class="fm-box">
+        <h2 class="fm-h2">Which of these are marketing?</h2>
+        <p class="fm-def">We ticked the ones we recognize. Tick any agency, freelancer or lead vendor we missed.</p>
+        <div class="fm-tablewrap">
+          <table class="fm-table">
+            <thead><tr><th>Marketing</th><th>Who you pay</th><th class="num">Per year</th><th>Red flag</th></tr></thead>
+            <tbody id="fmrows"></tbody>
+          </table>
+        </div>
+        <div class="gm-row fm-inputs">
+          <div class="field">
+            <label for="nleads">Leads in those months</label>
+            <input id="nleads" type="number" inputmode="numeric" min="1" step="1" placeholder="Like 900">
+          </div>
+          <div class="field">
+            <label for="newc">New customers in those months <span class="optional">optional</span></label>
+            <input id="newc" type="number" inputmode="numeric" min="1" step="1" placeholder="Like 120">
+          </div>
+        </div>
+        <p class="fm-note" id="fmnote"></p>
+      </div>
+
+      <div class="fm-res is-locked" id="fmres" aria-live="polite">
+        <div class="gm-lock" id="fmlock">
+          <p class="gm-lock-t">Your real cost per lead is ready.</p>
+          <button type="button" class="btn btn-red" id="fmunlock">Show my numbers</button>
+        </div>
+        <div class="fm-nums">
+          <div>
+            <div class="result-label">What each lead really costs you</div>
+            <div class="result-big" id="fmcpl">Add your leads</div>
+            <p class="fm-def" id="fmspend"></p>
+          </div>
+          <div>
+            <div class="result-label">What each new customer really costs you</div>
+            <div class="result-big" id="fmcac">Add your new customers</div>
+            <p class="fm-def">Every marketing dollar in your statements, divided by your new customers.</p>
+          </div>
+        </div>
+        <div class="fm-gap" id="fmgap" hidden>
+          <p class="fm-gap-t" id="fmgapt"></p>
+          <p class="fm-def">Giveaways cut one client&apos;s cost per lead from $100 to $8.50, and another&apos;s from $140 to $7.</p>
+        </div>
+        <div class="fm-save">
+          <div class="result-label">Bonus: money you could move into a giveaway, every year</div>
+          <div class="result-big fm-red" id="fmsave">$0</div>
+          <p class="fm-def">Fees and interest, price increases, and tools that do the same job. That&apos;s your giveaway budget, already sitting in your statements.</p>
+        </div>
+        <div class="fm-cta">
+          <p class="gm-free">Now see what a giveaway would cost you per lead.</p>
+          <p class="fm-def fm-center">Book a call. I&apos;ll put your real number next to a giveaway and show you how to get the giveaway for effectively free.</p>
+          <a href="/booking.html" class="btn btn-red gm-cta" id="fmbook">Book a Call</a>
+          <p class="gm-small fm-small"><a href="/calculator.html" id="fmcompare">Or try the Giveaway Math with your number</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gm-modal" id="gmmodal" hidden>
+  <div class="gm-dialog" role="dialog" aria-modal="true" aria-labelledby="gmmt">
+    <button type="button" class="gm-x" id="gmx" aria-label="Close">&times;</button>
+    <form id="gmform" novalidate>
+      <div class="gm-step" id="step1">
+        <p class="gm-stepn">Step 1 of 3</p>
+        <h2 id="gmmt">Where should I send your numbers?</h2>
+        <label for="fname">First name</label>
+        <input id="fname" name="fname" autocomplete="given-name" required>
+        <label for="femail">Email</label>
+        <input id="femail" name="femail" type="email" autocomplete="email" required>
+        <p class="gm-err" id="err1" hidden>Please add your first name and a real email.</p>
+        <button type="button" class="btn btn-red gm-next" id="next1">Next</button>
+      </div>
+      <div class="gm-step" id="stepb" hidden>
+        <p class="gm-stepn">Step 2 of 3</p>
+        <h2>Tell me about your business</h2>
+        <label for="fco">Company name</label>
+        <input id="fco" name="fco" autocomplete="organization" required>
+        <label for="ftrade">Industry</label>
+        <select id="ftrade" name="ftrade" required></select>
+        <label for="fcity">City you sell in</label>
+        <input id="fcity" name="fcity" autocomplete="address-level2" required>
+        <label for="frev">Yearly revenue</label>
+        <select id="frev" name="frev" required>
+          <option value="">Pick one</option><option>Under $1M</option><option>$1M to $5M</option><option>$5M to $20M</option><option>$20M to $100M</option><option>Over $100M</option>
+        </select>
+        <label for="fspend">Monthly marketing and ad spend</label>
+        <select id="fspend" name="fspend" required>
+          <option value="">Pick one</option><option>Under $5K</option><option>$5K to $20K</option><option>$20K to $50K</option><option>$50K to $100K</option><option>Over $100K</option><option>Not sure</option>
+        </select>
+        <label for="fteam">Who answers when a lead calls?</label>
+        <select id="fteam" name="fteam" required>
+          <option value="">Pick one</option><option>Just me</option><option>A sales team of 2 to 5</option><option>A sales team of 6 to 20</option><option>A sales team of over 20</option><option>Nobody yet</option>
+        </select>
+        <p class="gm-err" id="errb" hidden>Please fill in every question.</p>
+        <button type="button" class="btn btn-red gm-next" id="nextb">Next</button>
+      </div>
+      <div class="gm-step" id="step2" hidden>
+        <p class="gm-stepn">Step 3 of 3</p>
+        <h2>Best number to reach you?</h2>
+        <label for="fphone">Phone</label>
+        <input id="fphone" name="fphone" type="tel" autocomplete="tel" required>
+        <p class="gm-err" id="err2" hidden>Please add a phone number.</p>
+        <button type="submit" class="btn btn-red gm-next" id="gmsubmit">Show my numbers</button>
+      </div>
+      <div class="gm-hp" aria-hidden="true"><label for="fsite">Website</label><input id="fsite" name="fsite" tabindex="-1" autocomplete="off"></div>
+      <p class="gm-consent">By continuing, you agree that Logic Based Marketing may email, call or text you about your numbers, including by automated means. Consent isn&apos;t required to buy. Reply STOP to opt out. Only your totals are sent, never your files. <a href="/privacy.html">Privacy Policy</a></p>
+    </form>
+  </div>
+</div>
+
+<footer class="paper">
+  <div class="wrap">
+    <a href="/" class="logo">Logic <em>Based</em> Marketing</a>
+    <p>The Greatest Giveaways on Earth</p>
+    <p style="margin-top:14px;">&copy; 2026 Logic Based Marketing &middot; Tyler Sass &nbsp;&middot;&nbsp; <a href="/privacy.html">Privacy Policy</a></p>
+    <p class="disc">The audit reads only the files you choose, inside your browser. Figures are estimates from your statements. Savings are spending worth reviewing, not a promise. Results vary.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="/data/cpl_industries.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  var API = 'https://lbm-chatbot.thewizard-dd8.workers.dev/api/contact';
+  window.dataLayer = window.dataLayer || [];
+  var result = null, openedAt = 0, unlocked = false, mode = 'unlock';
+  var MK = /(AGENCY|MARKETING|MEDIA|ADVERTIS|DIGITAL|\bSEO\b|CREATIVE|LEADS|PROMO|BRANDING|PPC)/;
+
+  /* ---------- known merchants: [match, display name, type, overlap group] ---------- */
+  var KNOWN = [
+    ['ADOBE','Adobe','Software','design'],['CANVA','Canva','Software','design'],['FIGMA','Figma','Software','design'],
+    ['MICROSOFT 365','Microsoft 365','Software','office'],['MSFT','Microsoft','Software','office'],['MICROSOFT','Microsoft','Software','office'],
+    ['GSUITE','Google Workspace','Software','office'],['GOOGLE WORKSPACE','Google Workspace','Software','office'],
+    ['ZOOM','Zoom','Software','video'],['RINGCENTRAL','RingCentral','Software','phone'],['DIALPAD','Dialpad','Software','phone'],['GRASSHOPPER','Grasshopper','Software','phone'],['VONAGE','Vonage','Software','phone'],['NEXTIVA','Nextiva','Software','phone'],
+    ['SLACK','Slack','Software','chat'],['HUBSPOT','HubSpot','Software','crm'],['SALESFORCE','Salesforce','Software','crm'],['PIPEDRIVE','Pipedrive','Software','crm'],['ZOHO','Zoho','Software','crm'],['GOHIGHLEVEL','HighLevel','Software','crm'],['HIGHLEVEL','HighLevel','Software','crm'],['KEAP','Keap','Software','crm'],
+    ['DROPBOX','Dropbox','Software','storage'],['BOX.COM','Box','Software','storage'],['GOOGLE ONE','Google One','Software','storage'],['ICLOUD','iCloud','Software','storage'],
+    ['DOCUSIGN','DocuSign','Software','esign'],['PANDADOC','PandaDoc','Software','esign'],['HELLOSIGN','Dropbox Sign','Software','esign'],
+    ['MAILCHIMP','Mailchimp','Software','email'],['CONSTANT CONTACT','Constant Contact','Software','email'],['KLAVIYO','Klaviyo','Software','email'],['ACTIVECAMPAIGN','ActiveCampaign','Software','email'],
+    ['ASANA','Asana','Software','pm'],['MONDAY.COM','monday.com','Software','pm'],['TRELLO','Trello','Software','pm'],['CLICKUP','ClickUp','Software','pm'],['NOTION','Notion','Software','pm'],['ATLASSIAN','Atlassian','Software','pm'],
+    ['CALENDLY','Calendly','Software','sched'],['ACUITY','Acuity','Software','sched'],
+    ['OPENAI','ChatGPT','Software','ai'],['CHATGPT','ChatGPT','Software','ai'],['ANTHROPIC','Claude','Software','ai'],['CLAUDE.AI','Claude','Software','ai'],['JASPER','Jasper','Software','ai'],['PERPLEXITY','Perplexity','Software','ai'],
+    ['QUICKBOOKS','QuickBooks','Software','acct'],['INTUIT','Intuit','Software','acct'],['XERO','Xero','Software','acct'],['FRESHBOOKS','FreshBooks','Software','acct'],
+    ['SHOPIFY','Shopify','Software',''],['SQUARESPACE','Squarespace','Software','web'],['WIX','Wix','Software','web'],['GODADDY','GoDaddy','Software','web'],['BLUEHOST','Bluehost','Software','web'],['WPENGINE','WP Engine','Software','web'],
+    ['ZAPIER','Zapier','Software',''],['LINKEDIN PREM','LinkedIn Premium','Software',''],['SEMRUSH','Semrush','Software','seo'],['AHREFS','Ahrefs','Software','seo'],
+    ['AMAZON WEB SERVICES','AWS','Software',''],['AWS','AWS','Software',''],['GUSTO','Gusto','Payroll',''],['ADP','ADP','Payroll',''],['PAYCHEX','Paychex','Payroll',''],
+    ['GOOGLE ADS','Google Ads','Ads',''],['GOOGLE *ADS','Google Ads','Ads',''],['FACEBK','Meta Ads','Ads',''],['META ADS','Meta Ads','Ads',''],['FACEBOOK','Meta Ads','Ads',''],['LINKEDIN ADS','LinkedIn Ads','Ads',''],['LINKEDINADS','LinkedIn Ads','Ads',''],['BING ADS','Microsoft Ads','Ads',''],['MICROSOFT ADVERTISING','Microsoft Ads','Ads',''],['TIKTOK ADS','TikTok Ads','Ads',''],['YELP','Yelp','Ads','']
+  ];
+  var FEE = /\b(FEE|FEES|INTEREST CHARGE|INTEREST CHARGED|FINANCE CHARGE|OVERDRAFT|NSF|LATE CHARGES?|LATE PAYMENT|SERVICE CHARGES?|MAINTENANCE CHARGES?|BANK CHARGES?|MERCHANT FEES?|FOREIGN TRANSACTION|RETURNED ITEM)\b/;
+  var SKIP = /(PAYMENT THANK YOU|AUTOPAY|AUTO PAY|ONLINE PAYMENT|MOBILE PAYMENT|PAYMENT RECEIVED|TRANSFER|XFER|\bTRF\b|ZELLE TO .* SELF|DEPOSIT|IRS |USATAXPYMT|TAX PAYMENT|FRANCHISE TAX|CARD PAYMENT|CREDIT CARD PAYMENT|LOAN PAYMENT|ATM WITHDRAWAL|CASH WITHDRAWAL)/;
+  var NOISE = /\b(POS|DEBIT|CARD|PURCHASE|AUTHORIZED|ON|RECURRING|ACH|WEB|PPD|CCD|ID|WWW|HTTPS?|COM|INC|LLC|CO|SQ|TST|PAYPAL INST XFER|ORIG|CO NAME|ENTRY|DESCR|SEC|IND|TRN|ONLINE|BILL|PMT|PAYMENT|CHECKCARD|VISA|MC|PURCHASE RETURN)\b/g;
+
+  function parseCSV(text) {
+    var rows = [], row = [], f = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += c;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (x) { return x.trim() !== ''; }); });
+  }
+  function num(v) {
+    if (v == null) return NaN; v = String(v).trim(); if (!v) return NaN;
+    var neg = /^\(.*\)$/.test(v) || /-/.test(v);
+    var n = parseFloat(v.replace(/[^0-9.]/g, ''));
+    return isNaN(n) ? NaN : (neg ? -n : n);
+  }
+  function date(v) {
+    v = String(v || '').trim(); var m;
+    if ((m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+m[1], m[2] - 1, +m[3]);
+    if ((m = v.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/))) { var y = +m[3]; if (y < 100) y += 2000; return new Date(y, m[1] - 1, +m[2]); }
+    var d = new Date(v); return isNaN(d) ? null : d;
+  }
+  function findCols(h) {
+    var c = { d: -1, desc: -1, amt: -1, deb: -1, cred: -1 };
+    h.forEach(function (x, i) {
+      x = x.toLowerCase().trim();
+      if (c.d < 0 && /date/.test(x)) c.d = i;
+      if (/(posted|transaction) date/.test(x)) c.d = i;
+      if (c.desc < 0 && /(description|payee|merchant|name|details|memo|narrative)/.test(x)) c.desc = i;
+      if (/^description$/.test(x)) c.desc = i;
+      if (c.amt < 0 && /amount/.test(x) && !/(balance|credit|debit)/.test(x)) c.amt = i;
+      if (c.deb < 0 && /(debit|withdrawal|charge|money out|spent)/.test(x)) c.deb = i;
+      if (c.cred < 0 && /(credit|deposit|money in|received)/.test(x) && !/card/.test(x)) c.cred = i;
+    });
+    return c;
+  }
+  function clean(desc) {
+    var u = desc.toUpperCase();
+    for (var k = 0; k < KNOWN.length; k++) if (u.indexOf(KNOWN[k][0]) >= 0) return { name: KNOWN[k][1], type: KNOWN[k][2], grp: KNOWN[k][3] };
+    var s = u.replace(/\*/g, ' ').replace(/PURCHASE AUTHORIZED ON \d+\/\d+/g, ' ').replace(/[#:]/g, ' ').replace(NOISE, ' ')
+      .split(/\s+/).filter(function (t) { return t.length > 1 && !/\d/.test(t) && !/^[A-Z]{2}$/.test(t); }).slice(0, 3).join(' ');
+    s = s.toLowerCase().replace(/\b\w/g, function (ch) { return ch.toUpperCase(); });
+    return { name: s || desc.slice(0, 24), type: '', grp: '' };
+  }
+
+  function readFile(file) {
+    var xl = /\.xlsx?$/i.test(file.name);
+    return new Promise(function (res) {
+      var r = new FileReader();
+      r.onerror = function () { res(''); };
+      if (xl) {
+        r.onload = function () {
+          try { var wb = XLSX.read(new Uint8Array(r.result), { type: 'array' }); res(XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]])); } catch (e) { res(''); }
+        };
+        r.readAsArrayBuffer(file);
+      } else { r.onload = function () { res(String(r.result)); }; r.readAsText(file); }
+    });
+  }
+
+  /* vendor-total reports (QuickBooks Expenses by Vendor Summary and similar): name + total, no dates */
+  var SUMSKIP = /^(total|vendor|supplier|name|payee|expenses by|expense|account|grand total|net|accrual|cash basis)/i;
+  function parseSummary(rows) {
+    var out = [];
+    rows.forEach(function (r) {
+      var cells = r.map(function (x) { return String(x || '').trim(); });
+      var name = cells.find(function (x) { return x && isNaN(num(x)); });
+      var amt = NaN;
+      for (var i = cells.length - 1; i >= 0; i--) { if (cells[i] === '') continue; var n = num(cells[i]); if (!isNaN(n)) { amt = Math.abs(n); } break; }
+      if (!name || isNaN(amt) || amt <= 0 || SUMSKIP.test(name) || /\d{4}/.test(name)) return;
+      out.push({ name: name, amt: amt });
+    });
+    return out;
+  }
+
+  function analyze(texts) {
+    var tx = [], badFiles = 0, summary = [];
+    texts.forEach(function (text) {
+      var rows = parseCSV(text), hi = -1, cols = null;
+      for (var i = 0; i < Math.min(rows.length, 15); i++) {
+        var c = findCols(rows[i]);
+        if (c.d >= 0 && c.desc >= 0 && (c.amt >= 0 || c.deb >= 0)) { hi = i; cols = c; break; }
+      }
+      if (hi < 0) { var sm = parseSummary(rows); if (sm.length >= 2) { summary = summary.concat(sm); } else { badFiles++; } return; }
+      var list = [];
+      for (var j = hi + 1; j < rows.length; j++) {
+        var r = rows[j], d = date(r[cols.d]), desc = (r[cols.desc] || '').trim();
+        if (!d || !desc) continue;
+        var amt;
+        if (cols.deb >= 0) { var db = num(r[cols.deb]), cr = cols.cred >= 0 ? num(r[cols.cred]) : NaN; amt = !isNaN(db) && db !== 0 ? -Math.abs(db) : (!isNaN(cr) ? Math.abs(cr) : NaN); }
+        else amt = num(r[cols.amt]);
+        if (isNaN(amt) || amt === 0) continue;
+        list.push({ d: d, desc: desc, amt: amt });
+      }
+      if (cols.deb < 0) { // single amount column: the sign used by most rows is money going out
+        var neg = list.filter(function (t) { return t.amt < 0; }).length;
+        var outSign = neg >= list.length - neg ? -1 : 1;
+        list.forEach(function (t) { t.out = t.amt * outSign > 0 ? Math.abs(t.amt) : 0; });
+      } else list.forEach(function (t) { t.out = t.amt < 0 ? -t.amt : 0; });
+      tx = tx.concat(list.filter(function (t) { return t.out > 0; }));
+    });
+    if (!tx.length && !summary.length) return { error: badFiles ? 'We couldn\u2019t read those files. Use the Excel or CSV export, not a PDF. Our guide shows how.' : 'No charges found in those files.' };
+
+    var months = {}, groups = {};
+    tx.forEach(function (t) {
+      var mk = t.d.getFullYear() + '-' + (t.d.getMonth() + 1);
+      months[mk] = 1;
+      var u = t.desc.toUpperCase();
+      if (SKIP.test(u)) return;
+      var info = FEE.test(u) ? { name: 'Bank and card fees, interest', type: 'Fees', grp: '' } : clean(t.desc);
+      var g = groups[info.name] || (groups[info.name] = { name: info.name, type: info.type, grp: info.grp, total: 0, n: 0, byMonth: {} });
+      g.total += t.out; g.n++;
+      g.byMonth[mk] = (g.byMonth[mk] || 0) + t.out;
+    });
+    var span = tx.length ? Math.max(1, Object.keys(months).length) : 12, factor = 12 / span;
+    var monthOrder = Object.keys(months).sort(function (a, b) { var x = a.split('-'), y = b.split('-'); return (x[0] - y[0]) || (x[1] - y[1]); });
+    var items = [];
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k], ms = Object.keys(g.byMonth).length, recurring = ms >= 3;
+      if (g.type === 'Fees') { items.push({ name: g.name, type: 'Fees', year: g.total * factor, raw: g.total, save: g.total * factor, flag: 'Avoidable', mk: false }); return; }
+      if (g.type === 'Payroll' || (!recurring && g.type !== 'Ads')) return;
+      var type = g.type || (g.total / ms >= 300 ? 'Vendor' : 'Subscription');
+      var item = { name: g.name, type: type, grp: g.grp, year: g.total * factor, raw: g.total, save: 0, flag: '', mk: type === 'Ads' || g.grp === 'email' || g.grp === 'seo' || MK.test(g.name.toUpperCase()) };
+      var seq = monthOrder.filter(function (m) { return g.byMonth[m]; }).map(function (m) { return g.byMonth[m]; });
+      if (seq.length >= 4 && type !== 'Ads') {
+        var a = (seq[0] + seq[1]) / 2, b = (seq[seq.length - 1] + seq[seq.length - 2]) / 2;
+        if (b > a * 1.1 && b - a >= 5) { item.save += (b - a) * 12; item.flag = 'Price went up ' + Math.round((b / a - 1) * 100) + '%'; }
+      }
+      items.push(item);
+    });
+    summary.forEach(function (r) {
+      var u = r.name.toUpperCase();
+      if (SKIP.test(u)) return;
+      if (FEE.test(u)) { items.push({ name: r.name, type: 'Fees', year: r.amt, raw: r.amt, save: r.amt, flag: 'Avoidable', mk: false }); return; }
+      var info = clean(r.name);
+      if (info.type === 'Payroll') return;
+      items.push({ name: info.type ? info.name : r.name, type: info.type || 'Vendor', grp: info.grp, year: r.amt, raw: r.amt, save: 0, flag: '',
+        mk: info.type === 'Ads' || info.grp === 'email' || info.grp === 'seo' || MK.test(u) });
+    });
+    var byGrp = {};
+    items.forEach(function (it) { if (it.grp) (byGrp[it.grp] = byGrp[it.grp] || []).push(it); });
+    Object.keys(byGrp).forEach(function (k) {
+      var arr = byGrp[k];
+      if (arr.length < 2) return;
+      arr.sort(function (x, y) { return y.year - x.year; });
+      for (var i = 1; i < arr.length; i++) { arr[i].save += arr[i].year; arr[i].flag = (arr[i].flag ? arr[i].flag + '. ' : '') + 'Same job as ' + arr[0].name; }
+    });
+    items.sort(function (x, y) { return y.year - x.year; });
+    var look = 0, save = 0, flags = 0;
+    items.forEach(function (it) { look += it.year; save += Math.min(it.save, it.year); if (it.flag) flags++; });
+    return { items: items, look: look, save: save, flags: flags, span: span, files: texts.length - badFiles, bad: badFiles };
+  }
+
+  function render(r) {
+    $('fmout').hidden = false;
+    var rows = $('fmrows'); rows.textContent = '';
+    r.items.slice(0, 40).forEach(function (it, idx) {
+      var tr = document.createElement('tr');
+      var td0 = document.createElement('td'); td0.setAttribute('data-l', 'Marketing');
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = it.mk; cb.className = 'fm-cb';
+      cb.setAttribute('aria-label', 'Count ' + it.name + ' as marketing');
+      cb.addEventListener('change', function () { it.mk = cb.checked; compute(); });
+      td0.appendChild(cb); tr.appendChild(td0);
+      [it.name, money(it.year), it.flag || ''].forEach(function (v, i) {
+        var td = document.createElement('td'); td.textContent = v;
+        td.setAttribute('data-l', ['Who you pay', 'Per year', 'Red flag'][i]);
+        if (i === 1) td.className = 'num'; if (i === 2 && v) td.className = 'flag';
+        tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    });
+    $('fmnote').textContent = 'Found ' + r.items.length + ' recurring charges and ' + r.flags + (r.flags === 1 ? ' red flag' : ' red flags') + ' across ' + r.span + ' months. ' +
+      (r.items.length > 40 ? 'Showing your 40 biggest. ' : '') +
+      (r.span < 12 ? 'Yearly figures are scaled up from ' + r.span + ' months. ' : '') +
+      (r.bad ? r.bad + ' file(s) could not be read and were skipped. ' : '') +
+      'Payroll, taxes, transfers and card payments are left out.';
+    $('fmsave').textContent = money(r.save);
+    compute(); setLocked();
+    $('fmout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function compute() {
+    if (!result) return;
+    var spendRaw = 0, spendYear = 0;
+    result.items.forEach(function (it) { if (it.mk) { spendRaw += it.raw; spendYear += it.year; } });
+    var nc = parseFloat($('newc').value) || 0, nl = parseFloat($('nleads').value) || 0;
+    result.spendYear = spendYear;
+    result.cac = nc > 0 ? spendRaw / nc : 0;
+    result.cpl = nl > 0 ? spendRaw / nl : 0;
+    $('fmcac').textContent = nc > 0 ? money(result.cac) : 'Add your new customers';
+    $('fmcpl').textContent = nl > 0 ? money(result.cpl) : 'Add your leads';
+    try { if (nl > 0) localStorage.setItem('lbm_real_cpl', String(Math.round(result.cpl))); } catch (e) {}
+    $('fmspend').textContent = 'You spend ' + money(spendYear) + ' a year on marketing.';
+    $('fmgap').hidden = !(nl > 0);
+    if (nl > 0) $('fmgapt').textContent = 'At half your cost per lead, the same leads cost ' + money(result.cpl / 2) + ' each. That\u2019s ' + money(spendYear / 2) + ' a year back in your pocket.';
+  }
+  $('newc').addEventListener('input', compute);
+  $('nleads').addEventListener('input', compute);
+
+  function setLocked() {
+    $('fmres').classList.toggle('is-locked', !unlocked);
+    $('fmlock').hidden = unlocked;
+  }
+
+  function downloadMd() {
+    var a = document.createElement('a'); a.href = '/true-cac.md'; a.download = 'true-cac.md';
+    document.body.appendChild(a); a.click(); a.remove();
+    window.dataLayer.push({ event: 'true_cac_md_downloaded' });
+  }
+
+  function handle(files) {
+    files = Array.prototype.slice.call(files || []).filter(function (f) { return /\.(csv|xlsx?)$/i.test(f.name) || /csv/.test(f.type); });
+    if (!files.length) { $('fmstatus').textContent = 'Please choose the Excel or CSV export, not a PDF. Our guide shows how.'; return; }
+    $('fmstatus').textContent = 'Reading ' + files.length + ' file(s)...';
+    Promise.all(files.map(readFile)).then(function (texts) {
+      result = analyze(texts);
+      if (result.error) { $('fmstatus').textContent = result.error; return; }
+      $('fmstatus').textContent = 'Done. Now tick your marketing below.';
+      window.dataLayer.push({ event: 'calculator_started', calc_type: 'true_cac' });
+      render(result);
+    });
+  }
+
+  var drop = $('fmdrop');
+  $('fmfiles').addEventListener('change', function (e) { handle(e.target.files); });
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('is-over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('is-over'); }); });
+  drop.addEventListener('drop', function (e) { handle(e.dataTransfer.files); });
+
+  /* ---------- two-step capture ---------- */
+  var modal = $('gmmodal');
+  function openModal(m) {
+    mode = m === 'md' ? 'md' : 'unlock';
+    $('gmsubmit').textContent = mode === 'md' ? 'Download the file' : 'Show my numbers';
+    modal.hidden = false; openedAt = Date.now();
+    $('step1').hidden = false; $('stepb').hidden = true; $('step2').hidden = true;
+    setTimeout(function () { $('fname').focus(); }, 30);
+    window.dataLayer.push({ event: 'calculator_gate_opened', calc_type: 'true_cac', gate: mode });
+  }
+  function closeModal() { modal.hidden = true; }
+  $('fmunlock').addEventListener('click', function () { openModal('unlock'); });
+  $('mdbtn').addEventListener('click', function () { if (unlocked) downloadMd(); else openModal('md'); });
+  $('gmx').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+  function okEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+  var trade = $('ftrade');
+  trade.innerHTML = '<option value="">Pick one</option>';
+  (typeof INDUSTRIES !== 'undefined' ? INDUSTRIES : []).slice(1).concat([{ n: 'Other' }]).forEach(function (r) { var o = document.createElement('option'); o.textContent = r.n; trade.appendChild(o); });
+  var QS = ['fco', 'ftrade', 'fcity', 'frev', 'fspend', 'fteam'];
+  $('nextb').addEventListener('click', function () {
+    var ok = QS.every(function (id) { return $(id).value.trim() !== ''; });
+    $('errb').hidden = ok; if (!ok) return;
+    $('stepb').hidden = true; $('step2').hidden = false;
+    setTimeout(function () { $('fphone').focus(); }, 30);
+  });
+  $('next1').addEventListener('click', function () {
+    var ok = $('fname').value.trim().length > 0 && okEmail($('femail').value.trim());
+    $('err1').hidden = ok; if (!ok) return;
+    $('step1').hidden = true; $('stepb').hidden = false;
+    setTimeout(function () { $('fphone').focus(); }, 30);
+  });
+  ['fname', 'femail'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('next1').click(); } }); });
+  $('gmform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var phone = $('fphone').value.replace(/[^0-9+]/g, '');
+    var ok = phone.replace(/[^0-9]/g, '').length >= 10;
+    $('err2').hidden = ok; if (!ok) return;
+    var bot = $('fsite').value !== '' || (Date.now() - openedAt) < 3000;
+    if (!bot) {
+      var body = { name: $('fname').value.trim(), email: $('femail').value.trim(), phone: phone, source: mode === 'md' ? 'true_cac_kit' : 'true_cac_tool',
+        company: $('fco').value.trim(), industry: $('ftrade').value, city: $('fcity').value.trim(), revenue: $('frev').value, marketing_spend: $('fspend').value, sales_team: $('fteam').value };
+      if (result) { body.true_cac = Math.round(result.cac || 0); body.real_cpl = Math.round(result.cpl || 0); body.marketing_per_year = Math.round(result.spendYear || 0); body.giveaway_budget = Math.round(result.save); }
+      try { fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(function () {}); } catch (err) {}
+      window.dataLayer.push({ event: 'calculator_lead_captured', calc_type: 'true_cac', gate: mode });
+    }
+    unlocked = true; closeModal(); setLocked();
+    if (mode === 'md') { downloadMd(); $('fmstatus').innerHTML = 'Your kit is downloading. <a href="/true-cac-guide.html" target="_blank">Open the step-by-step guide.</a>'; }
+  });
+  $('fmsetup').addEventListener('click', function () { window.dataLayer.push({ event: 'calculator_cta_clicked', calc_type: 'true_cac', cta: 'setup_call' }); });
+  $('fmbook').addEventListener('click', function () { window.dataLayer.push({ event: 'calculator_cta_clicked', calc_type: 'true_cac' }); });
+})();
+</script>
+<script src="/abandon-tracking.js" defer></script>
+</body>
+</html>
