@@ -43,9 +43,9 @@
     <div class="gm-machine">
       <div class="gm-in">
         <div class="field">
-          <label for="leads">How many leads can your team handle on the phone in 7 days?</label>
+          <label for="leads">How many leads can your team call in 7 days?</label>
           <input id="leads" type="number" inputmode="numeric" min="1" step="1" value="400">
-          <div class="hint">Think of your busiest special promotion. How many people could your team call back?</div>
+          <div class="hint">Think of your busiest promotion.</div>
         </div>
         <div class="gm-row">
           <div class="field">
@@ -57,8 +57,7 @@
             <input id="cpl" type="number" inputmode="decimal" min="1" step="0.01">
           </div>
         </div>
-        <div class="src" id="cplsrc"></div>
-        <p class="gm-real">This uses your industry average. <a href="/true-cac.html" id="realcpl">Find out what YOUR leads really cost.</a></p>
+                <p class="gm-real">Not sure what your leads really cost? <a href="/true-cac.html" id="realcpl">Use our Real Lead Cost tool.</a></p>
         <div class="gm-row gm-opt">
           <div class="field">
             <label for="pct">Usual promotion discount (% off) <span class="optional">optional</span></label>
@@ -116,7 +115,7 @@
         <button type="submit" class="btn btn-red gm-next">Show my numbers</button>
       </div>
       <div class="gm-hp" aria-hidden="true"><label for="fsite">Website</label><input id="fsite" name="fsite" tabindex="-1" autocomplete="off"></div>
-      <p class="gm-consent">By continuing, you agree that Logic Based Marketing may email, call or text you about your giveaway, including by automated means. Consent isn&apos;t required to buy. Reply STOP to opt out. <a href="/privacy.html">Privacy Policy</a></p>
+      <p class="gm-consent">By continuing, you agree that Logic Based Marketing may email, call and text you about your numbers, giveaways and offers, including with automated systems, AI and AI-generated or prerecorded voice. Consent isn&apos;t required to buy. Msg and data rates may apply. Reply STOP to opt out. <a href="/privacy.html">Privacy Policy</a></p>
     </form>
   </div>
 </div>
@@ -126,7 +125,7 @@
     <a href="/" class="logo">Logic <em>Based</em> Marketing</a>
     <p>The Greatest Giveaways on Earth</p>
     <p style="margin-top:14px;">&copy; 2026 Logic Based Marketing &middot; Tyler Sass &nbsp;&middot;&nbsp; <a href="/privacy.html">Privacy Policy</a></p>
-    <p class="disc">Estimates only. Industry averages come from the published benchmark shown under the field. Results vary by industry, offer, list size, ad budget and how fast leads are worked. Client results are real but not guaranteed for every business.</p>
+    <p class="disc">Estimates only. Industry averages come from 2025 and 2026 published ad benchmarks (LocaliQ, WordStream, First Page Sage). Results vary by industry, offer, list size, ad budget and how fast leads are worked. Client results are real but not guaranteed for every business.</p>
   </div>
 </footer>
 
@@ -151,7 +150,7 @@
   function fillIndustry() {
     var r = INDUSTRIES[sel.value];
     if (!userEditedCpl) cpl.value = r.c;
-    $('cplsrc').textContent = (userEditedCpl ? 'Your number. Industry average: $' + r.c + '. ' : 'Industry average. ') + 'Source: ' + r.s + '.';
+    
   }
 
   function calc() {
@@ -233,7 +232,7 @@
     });
   });
 
-  try { var real = parseFloat(localStorage.getItem('lbm_real_cpl')); if (real > 0) { cpl.value = real; userEditedCpl = true; $('realcpl').parentNode.textContent = 'This is your real cost per lead from the True CAC tool.'; } } catch (e) {}
+  try { var real = parseFloat(localStorage.getItem('lbm_real_cpl')); if (real > 0) { cpl.value = real; userEditedCpl = true; $('realcpl').parentNode.textContent = 'Your real cost per lead, from the Real Lead Cost tool.'; } } catch (e) {}
   fillIndustry(); calc(); setLocked();
 })();
 </script>

@@ -726,3 +726,15 @@ html, body { overflow-x: hidden; }
 .fm-ctas .fm-get { margin-top: 0; }
 .fm-dfy-btn { background: #fffaf0; color: var(--ink); border: 2px solid var(--ink); font-size: 18px; }
 @media (max-width: 640px) { .fm-ctas > * { flex: 1 1 100%; } }
+
+/* calculator: one column, no squish (2026-12-09) */
+.gm-in .gm-row { grid-template-columns: 1fr; gap: 0; }
+.gm-in .gm-row .field { margin-bottom: 14px; }
+/* which report tiles */
+.fm-which { margin: 18px 0 6px; }
+.fm-which-t { font-weight: 700; font-size: 18px; margin: 0 0 10px; }
+.fm-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fm-tile { border: 2px solid var(--ink, #1a120b); border-radius: 6px; padding: 12px 14px; background: #fff; }
+.fm-tile b { display: block; font-size: 18px; color: var(--red); margin-bottom: 6px; }
+.fm-tile ol { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.5; }
+@media (max-width: 760px) { .fm-tiles { grid-template-columns: 1fr; } }
