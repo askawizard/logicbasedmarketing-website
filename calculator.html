@@ -211,7 +211,7 @@
     if (!ok) return;
     var bot = $('fsite').value !== '' || (Date.now() - openedAt) < 3000;
     if (!bot) {
-      var body = { name: $('fname').value.trim(), email: $('femail').value.trim(), phone: phone,
+      var body = { name: $('fname').value.trim(), email: $('femail').value.trim(), phone: phone, consent: 'email+call+text, AI/prerecorded voice, v2026-12-09',
         source: 'giveaway_math', leads: leads.value, cpl: cpl.value, industry: INDUSTRIES[sel.value].n,
         discount_pct: pct.value, promo_sales: promo.value };
       try { fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(function () {}); } catch (err) {}

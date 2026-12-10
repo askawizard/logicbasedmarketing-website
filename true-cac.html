@@ -492,7 +492,7 @@
     $('err2').hidden = ok; if (!ok) return;
     var bot = $('fsite').value !== '' || (Date.now() - openedAt) < 3000;
     if (!bot) {
-      var body = { name: $('fname').value.trim(), email: $('femail').value.trim(), phone: phone, source: mode === 'md' ? 'true_cac_kit' : 'true_cac_tool',
+      var body = { name: $('fname').value.trim(), email: $('femail').value.trim(), phone: phone, source: mode === 'md' ? 'true_cac_kit' : 'true_cac_tool', consent: 'email+call+text, AI/prerecorded voice, v2026-12-09',
         company: $('fco').value.trim(), industry: $('ftrade').value, city: $('fcity').value.trim(), revenue: $('frev').value, marketing_spend: $('fspend').value, sales_team: $('fteam').value };
       if (result) { body.true_cac = Math.round(result.cac || 0); body.real_cpl = Math.round(result.cpl || 0); body.marketing_per_year = Math.round(result.spendYear || 0); body.giveaway_budget = Math.round(result.save); }
       try { fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(function () {}); } catch (err) {}
