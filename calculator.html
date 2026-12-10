@@ -166,7 +166,7 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
     var r = INDUSTRIES[sel.value], a = parseFloat(cpl.value) || 0;
     hint.textContent = '';
     if (Math.abs(a - r.c) < 0.005) {
-      hint.appendChild(document.createTextNode('Average paid lead for ' + r.n + '. Type yours if you know it.'));
+      hint.appendChild(document.createTextNode((/not sure/i.test(r.n) ? 'Average paid lead across all industries' : 'Average paid lead for ' + r.n) + '. Type yours if you know it.'));
       if (realCpl > 0) { hint.appendChild(document.createTextNode(' ')); hint.appendChild(link('Use my real number (' + fmtAvg(realCpl) + ')', 'real')); }
       return;
     }
