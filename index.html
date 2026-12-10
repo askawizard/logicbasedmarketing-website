@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/lbm.css?v=20261209c">
+<link rel="stylesheet" href="/assets/lbm.css?v=20261209d">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -66,11 +66,12 @@
 
 <section class="velvet calstage" id="booked">
   <div class="wrap center">
-    <h2 class="poster">Imagine your sales calendar booked to max capacity in hours.</h2>
-    <div class="cals one" id="cals">
-      <div class="cal"><div class="cal-h">Your sales calendar</div><div class="cal-grid" data-n="49"></div></div>
+    <h2 class="poster">What would you do with a whole week of your sales calendar booked to max capacity?</h2>
+    <div class="wk" id="cals" aria-label="A week of sales calls, every slot booked">
+      <div class="wk-top"><b>Sales Calendar</b><span>Mon to Fri &middot; 9 AM to 5 PM</span><em id="wkN">0 booked</em></div>
+      <div class="wk-grid" id="wkGrid"></div>
     </div>
-    <p class="cal-sub">Every slot is a qualified buyer who asked to talk to you. What would that do for your business?</p>
+    <p class="cal-sub">Every slot a qualified, booked sales call.</p>
     <a href="/booking.html" class="btn btn-red">Fill My Calendar</a>
     <p class="cal-proof">98 qualified sales calls. 2 hours.</p>
   </div>
@@ -361,10 +362,14 @@ if(b&&l){var c=l.cloneNode(true);c.removeAttribute('id');c.setAttribute('aria-hi
 </script>
 <script src="/abandon-tracking.js" defer></script>
 <script>
-(function(){var el=document.querySelector('.cal-grid'),slots=[];for(var i=0;i<+el.dataset.n;i++){var d=document.createElement('i');el.appendChild(d);slots.push(d)}
-function done(){slots.forEach(function(d){d.className='on'})}
+(function(){var G=document.getElementById('wkGrid'),N=document.getElementById('wkN'),days=['Mon','Tue','Wed','Thu','Fri'],slots=[];
+G.appendChild(document.createElement('span'));days.forEach(function(d){var h=document.createElement('div');h.className='wk-d';h.textContent=d;G.appendChild(h)});
+for(var r=0;r<16;r++){var hr=9+Math.floor(r/2),lab=document.createElement('div');lab.className='wk-t';lab.textContent=r%2?'':((hr>12?hr-12:hr)+(hr<12?' AM':' PM'));G.appendChild(lab);
+for(var c=0;c<5;c++){var m=r%2?'30':'00',h12=hr>12?hr-12:hr,e=document.createElement('div');e.className='wk-s';e.innerHTML='<i>Sales call</i><small>'+h12+':'+m+'</small>';G.appendChild(e);slots.push(e)}}
+var order=slots.slice().sort(function(){return Math.random()-.5});
+function done(){slots.forEach(function(d){d.classList.add('on')});N.textContent=slots.length+' booked'}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){done();return}
-var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();var k=0,t=setInterval(function(){slots[k].className='on';if(++k>=slots.length)clearInterval(t)},45)},{threshold:.4});
+var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();var k=0,t=setInterval(function(){order[k].classList.add('on');k++;N.textContent=k+' booked';if(k>=order.length){clearInterval(t);N.textContent='Fully booked'}},35)},{threshold:.35});
 io.observe(document.getElementById('cals'))})();
 </script>
 </body>
