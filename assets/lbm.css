@@ -559,3 +559,5 @@ html, body { overflow-x: hidden; }
 .nav-links .btn { white-space: nowrap; }
 .sticky-cta { transition: opacity .2s, transform .2s; }
 .sticky-cta.away { opacity: 0; transform: translateY(140%); pointer-events: none; }
+/* the Iron clad rosette pokes 95px above the certificate; give it room so it never sits on the button above */
+.velvet > .wrap > .cert:first-child, .cert:has(> .rosette:first-child) { margin-top: 96px; }
