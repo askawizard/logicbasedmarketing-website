@@ -16,6 +16,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lbm.css?v=20261209b">
+<style>
+/* lbm-ph-example: placeholders read as examples, never as entered data */
+input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
+</style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WWQCMM9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -77,11 +81,11 @@
         <div class="gm-row fm-inputs">
           <div class="field">
             <label for="nleads">Leads in those months</label>
-            <input id="nleads" type="number" inputmode="numeric" min="1" step="1" placeholder="900">
+            <input id="nleads" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 900">
           </div>
           <div class="field">
             <label for="newc">New customers in those months <span class="optional">optional</span></label>
-            <input id="newc" type="number" inputmode="numeric" min="1" step="1" placeholder="120">
+            <input id="newc" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 120">
           </div>
         </div>
         <p class="fm-note" id="fmnote"></p>
@@ -97,6 +101,7 @@
             <div class="result-label">What each lead really costs you</div>
             <div class="result-big" id="fmcpl">Add your leads</div>
             <p class="fm-def" id="fmspend"></p>
+            <p class="fm-def" id="fmbench" aria-live="polite"></p>
           </div>
           <div>
             <div class="result-label">What each new customer really costs you</div>
@@ -402,6 +407,14 @@
     $('fmout').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  /* Industry benchmark: picking an industry shows that industry's average paid cost per lead
+     next to the real number (same table as Giveaway Math, data/cpl_industries.js). */
+  function bench() {
+    var t = document.getElementById('ftrade'), v = t ? t.value : '';
+    if (!v || typeof INDUSTRIES === 'undefined') return null;
+    for (var i = 0; i < INDUSTRIES.length; i++) if (INDUSTRIES[i].n === v) return INDUSTRIES[i];
+    return { n: 'all industries', c: INDUSTRIES[0].c };
+  }
   function compute() {
     if (!result) return;
     var spendRaw = 0, spendYear = 0;
@@ -415,6 +428,8 @@
     try { if (nl > 0) localStorage.setItem('lbm_real_cpl', String(Math.round(result.cpl))); } catch (e) {}
     $('fmspend').textContent = 'You spend ' + money(spendYear) + ' a year on marketing.';
     $('fmgap').hidden = !(nl > 0);
+    var b = bench();
+    $('fmbench').textContent = b ? ('Average paid lead for ' + b.n + ': ' + money(b.c) + '.' + (nl > 0 ? (result.cpl > b.c ? ' Yours costs ' + money(result.cpl - b.c) + ' more.' : result.cpl < b.c ? ' Yours costs ' + money(b.c - result.cpl) + ' less.' : ' Yours matches it.') : '')) : '';
     if (nl > 0) $('fmgapt').textContent = 'At half your paid lead cost, the same leads cost ' + money(result.cpl / 2) + ' each. That\u2019s ' + money(spendYear / 2) + ' a year back in your pocket.';
   }
   $('newc').addEventListener('input', compute);
@@ -470,6 +485,10 @@
   var trade = $('ftrade');
   trade.innerHTML = '<option value="">Pick one</option>';
   (typeof INDUSTRIES !== 'undefined' ? INDUSTRIES : []).slice(1).concat([{ n: 'Other' }]).forEach(function (r) { var o = document.createElement('option'); o.textContent = r.n; trade.appendChild(o); });
+  trade.addEventListener('change', function () {
+    try { if (trade.value && trade.value !== 'Other') localStorage.setItem('lbm_industry', trade.value); } catch (e) {}
+    compute();
+  });
   var QS = ['fco', 'ftrade', 'fcity', 'frev', 'fspend', 'fteam'];
   $('nextb').addEventListener('click', function () {
     var ok = QS.every(function (id) { return $(id).value.trim() !== ''; });

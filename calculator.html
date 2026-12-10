@@ -15,6 +15,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lbm.css?v=20261209b">
+<style>
+/* lbm-ph-example: placeholders read as examples, never as entered data */
+input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
+.gm-cplhint { margin-top: 6px; }
+.gm-cplhint a { cursor: pointer; }
+</style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WWQCMM9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -44,7 +50,7 @@
       <div class="gm-in">
         <div class="field">
           <label for="leads">How many leads can your team call in 7 days?</label>
-          <input id="leads" type="number" inputmode="numeric" min="1" step="1" value="400">
+          <input id="leads" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 400">
           <div class="hint">Think of your busiest promotion.</div>
         </div>
         <div class="gm-row">
@@ -55,17 +61,18 @@
           <div class="field">
             <label for="cpl">What you pay per lead now ($)</label>
             <input id="cpl" type="number" inputmode="decimal" min="1" step="0.01">
+            <div class="hint gm-cplhint" id="cplhint" aria-live="polite"></div>
           </div>
         </div>
                 <p class="gm-real">Not sure what your leads really cost? <a href="/true-cac.html" id="realcpl">Use our Real Lead Cost tool.</a></p>
         <div class="gm-row gm-opt">
           <div class="field">
             <label for="pct">Usual promotion discount (% off) <span class="optional">optional</span></label>
-            <input id="pct" type="number" inputmode="decimal" min="0" max="90" step="1" placeholder="20">
+            <input id="pct" type="number" inputmode="decimal" min="0" max="90" step="1" placeholder="e.g. 20">
           </div>
           <div class="field">
             <label for="promo">Sales during promotions, per year ($) <span class="optional">optional</span></label>
-            <input id="promo" type="number" inputmode="decimal" min="0" step="1" placeholder="500000">
+            <input id="promo" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 500,000">
           </div>
         </div>
       </div>
@@ -135,7 +142,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var sel = $('industry'), cpl = $('cpl'), leads = $('leads'), pct = $('pct'), promo = $('promo');
   var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
-  var userEditedCpl = false, started = false, openedAt = 0;
+  var userEditedCpl = false, realCpl = 0, started = false, openedAt = 0;
+  var DEFAULT_LEADS = 400;
   var API = 'https://lbm-chatbot.thewizard-dd8.workers.dev/api/contact';
   window.dataLayer = window.dataLayer || [];
   var unlocked = false;
@@ -147,14 +155,41 @@
     sel.appendChild(o);
   });
 
+  /* CPL rule: the industry average fills the field until the user types their own.
+     Once they type, their number stays and a reset link offers the industry average.
+     A real CPL saved by the Real Lead Cost tool is the starting value; picking an
+     industry switches to that industry's average, with a link back to the real number. */
+  var hint = $('cplhint');
+  function avg() { return INDUSTRIES[sel.value].c; }
+  function fmtAvg(n) { return '$' + Number(n).toLocaleString('en-US', n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); }
+  function setHint() {
+    var r = INDUSTRIES[sel.value], a = parseFloat(cpl.value) || 0;
+    hint.textContent = '';
+    if (Math.abs(a - r.c) < 0.005) {
+      hint.appendChild(document.createTextNode('Average paid lead for ' + r.n + '. Type yours if you know it.'));
+      if (realCpl > 0) { hint.appendChild(document.createTextNode(' ')); hint.appendChild(link('Use my real number (' + fmtAvg(realCpl) + ')', 'real')); }
+      return;
+    }
+    hint.appendChild(link('Reset to industry average (' + fmtAvg(r.c) + ')', 'avg'));
+  }
+  function link(text, kind) {
+    var el = document.createElement('a');
+    el.href = '#'; el.setAttribute('role', 'button'); el.textContent = text; el.id = kind === 'avg' ? 'cplreset' : 'cplreal';
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (kind === 'avg') { userEditedCpl = false; cpl.value = avg(); }
+      else { userEditedCpl = true; cpl.value = realCpl; }
+      setHint(); calc();
+    });
+    return el;
+  }
   function fillIndustry() {
-    var r = INDUSTRIES[sel.value];
-    if (!userEditedCpl) cpl.value = r.c;
-    
+    if (!userEditedCpl) cpl.value = avg();
+    setHint();
   }
 
   function calc() {
-    var L = Math.max(0, parseFloat(leads.value) || 0);
+    var L = Math.max(0, leads.value === '' ? DEFAULT_LEADS : (parseFloat(leads.value) || 0));
     var C = Math.max(0, parseFloat(cpl.value) || 0);
     var today = L * C, est = today * 0.5, client = today * 0.085;
     $('today').textContent = money(today);
@@ -212,7 +247,7 @@
     var bot = $('fsite').value !== '' || (Date.now() - openedAt) < 3000;
     if (!bot) {
       var body = { name: $('fname').value.trim(), email: $('femail').value.trim(), phone: phone, consent: 'email+call+text, AI/prerecorded voice, v2026-12-09',
-        source: 'giveaway_math', leads: leads.value, cpl: cpl.value, industry: INDUSTRIES[sel.value].n,
+        source: 'giveaway_math', leads: leads.value || DEFAULT_LEADS, cpl: cpl.value, industry: INDUSTRIES[sel.value].n,
         discount_pct: pct.value, promo_sales: promo.value };
       try { fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(function () {}); } catch (err) {}
       window.dataLayer.push({ event: 'calculator_lead_captured', calc_type: 'giveaway_math', industry: body.industry });
@@ -223,17 +258,23 @@
   });
 
   sel.addEventListener('change', function () { fillIndustry(); calc(); });
-  cpl.addEventListener('input', function () { userEditedCpl = true; fillIndustry(); calc(); });
+  cpl.addEventListener('input', function () { userEditedCpl = cpl.value !== ''; if (!userEditedCpl) cpl.value = avg(); setHint(); calc(); });
   [leads, pct, promo].forEach(function (el) { el.addEventListener('input', calc); });
   $('ctabtn').addEventListener('click', function () {
     window.dataLayer.push({
       event: 'calculator_cta_clicked', calc_type: 'giveaway_math',
-      leads: leads.value, cpl: cpl.value, industry: INDUSTRIES[sel.value].n
+      leads: leads.value || DEFAULT_LEADS, cpl: cpl.value, industry: INDUSTRIES[sel.value].n
     });
   });
 
-  try { var real = parseFloat(localStorage.getItem('lbm_real_cpl')); if (real > 0) { cpl.value = real; userEditedCpl = true; $('realcpl').parentNode.textContent = 'Your real cost per lead, from the Real Lead Cost tool.'; } } catch (e) {}
-  fillIndustry(); calc(); setLocked();
+  try {
+    var ind = localStorage.getItem('lbm_industry');
+    if (ind) INDUSTRIES.forEach(function (r, i) { if (r.n === ind) sel.value = i; });
+    var real = parseFloat(localStorage.getItem('lbm_real_cpl'));
+    if (real > 0) { realCpl = real; $('realcpl').parentNode.textContent = 'Your real cost per lead, from the Real Lead Cost tool.'; }
+  } catch (e) {}
+  if (realCpl > 0) { cpl.value = realCpl; setHint(); } else { fillIndustry(); }
+  calc(); setLocked();
 })();
 </script>
 <script src="/abandon-tracking.js" defer></script>
