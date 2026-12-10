@@ -19,7 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/lbm.css?v=20261209d">
+<link rel="stylesheet" href="/assets/lbm.css?v=20261209e">
+<link rel="stylesheet" href="/assets/book.css?v=20261209e">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -131,7 +132,7 @@
       <div class="leaf words">
         <div class="pg">Page 1</div>
         <div class="case-tag">Case No. 1 &nbsp;&#9733;&nbsp; B2B equipment seller</div>
-        <h2>Two sales reps booked solid in 2 hours.</h2>
+        <h2>2 full sales calendars booked in 2 hours.</h2>
         <p>Every call was a buyer who already told you who they are and what they need.</p>
         <div class="duel">
           <div><span>Ad budget</span><b>$3,500</b><em>&divide; 150 calls</em></div>
@@ -312,10 +313,12 @@
       </div>
     </div>
 
-    <button class="turn prev" type="button" aria-label="Previous case">&lsaquo;</button>
-    <button class="turn next" type="button" aria-label="Next case">&rsaquo;</button>
   </div>
-  <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="book-nav" aria-label="Book of Proof pages">
+    <button class="bn prev" type="button" aria-label="Previous page"><b aria-hidden="true">&lsaquo;</b> Back</button>
+    <div class="bn-mid"><span class="bn-count" aria-live="polite">Cover</span><div class="book-dots"></div></div>
+    <button class="bn next" type="button" aria-label="Next page">Next <b aria-hidden="true">&rsaquo;</b></button>
+  </div>
 </section>
 
 <section class="paper" id="show">
@@ -381,32 +384,7 @@
 <script>
   if (sessionStorage.getItem('lbmCurtain')) { document.body.classList.add('open','seen'); } else { sessionStorage.setItem('lbmCurtain','1'); requestAnimationFrame(function () { setTimeout(function () { document.body.classList.add('open'); }, 150); }); }
 </script>
-<script>
-(function(){
-  var book=document.getElementById('book'),sp=[].slice.call(book.querySelectorAll('.spread')),dots=document.getElementById('dots'),i=0,busy=false;
-  sp.forEach(function(_,k){var d=document.createElement('i');d.onclick=function(){go(k)};dots.appendChild(d)});
-  function paint(){[].forEach.call(dots.children,function(d,k){d.className=k===i?'on':''});book.querySelector('.prev').disabled=i===0;book.querySelector('.next').disabled=i===sp.length-1}
-  function go(n){if(busy||n===i||n<0||n>=sp.length)return;busy=true;var cur=sp[i],nx=sp[n],fwd=n>i,T=650;
-    if(cur.classList.contains('cover')){T=1400;nx.classList.add('is-on','reveal');cur.classList.add('opening');
-      setTimeout(function(){cur.classList.remove('is-on','opening');nx.classList.remove('reveal');i=n;busy=false;paint()},T);}
-    else if(nx.classList.contains('cover')){T=1400;nx.classList.add('is-on','closing');cur.classList.add('unreveal');
-      setTimeout(function(){cur.classList.remove('is-on','unreveal');nx.classList.remove('closing');i=n;busy=false;paint()},T);}
-    else{nx.classList.add('is-on','under');cur.classList.add(fwd?'turn-f':'turn-b');
-      setTimeout(function(){cur.classList.remove('is-on','turn-f','turn-b');nx.classList.remove('under');i=n;busy=false;paint()},T);}
-    if(window.dataLayer)dataLayer.push({event:'proof_book_turn',page:n});}
-  book.querySelector('.cover-face').onclick=function(){go(1)};book.querySelector('.next').onclick=function(){go(i+1)};book.querySelector('.prev').onclick=function(){go(i-1)};
-  book.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
-  var x0=null;book.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-  book.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
-  [].forEach.call(document.querySelectorAll('[data-go]'),function(a){a.onclick=function(e){e.preventDefault();go(+a.dataset.go);book.scrollIntoView({behavior:'smooth',block:'center'})}});
-  paint();
-})();
-</script>
-<script>
-/* Inside of the cover = Case 1's left page, so the cover lands as that page with no swap */
-(function(){var b=document.querySelector('.cv-back'),l=document.querySelector('.spread[data-i="0"] .leaf.art');
-if(b&&l){var c=l.cloneNode(true);c.removeAttribute('id');c.setAttribute('aria-hidden','true');c.classList.add('cv-back-leaf');b.appendChild(c);}})();
-</script>
+<script src="/assets/book.js?v=20261209e" defer></script>
 <script src="/abandon-tracking.js" defer></script>
 <script>
 (function(){var G=document.getElementById('wkGrid'),N=document.getElementById('wkN'),days=['Mon','Tue','Wed','Thu','Fri'],slots=[];
