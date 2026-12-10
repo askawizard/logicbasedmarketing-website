@@ -37,9 +37,8 @@
 <section class="paper fm">
   <div class="wrap">
     <div class="fm-head">
-      <div class="kicker">Free tool</div>
       <h1 class="poster">What do your leads really cost?</h1>
-      <p class="lede">Your ad platforms show one number. Your books show the real one. Find out in 5 minutes.</p>
+      <p class="lede">Your ad platforms show one number. Your books show the real one. Find out free in 5 minutes.</p>
     </div>
 
     <div class="fm-box" id="fmbox">
@@ -115,8 +114,8 @@
           <p class="fm-def">Fees and interest, price increases, and tools that do the same job. That&apos;s your giveaway budget, already sitting in your statements.</p>
         </div>
         <div class="fm-cta">
-          <p class="gm-free">Now see what a giveaway would cost you per lead.</p>
-          <p class="fm-def fm-center">Book a call. I&apos;ll put your real number next to a giveaway and show you how to get the giveaway for effectively free.</p>
+          <p class="gm-free">Now see that number cut in half.</p>
+          <p class="fm-def fm-center">Book a call. I&apos;ll put your real number next to a giveaway and show you where the money for your giveaway is already sitting in your statements.</p>
           <a href="/booking.html" class="btn btn-red gm-cta" id="fmbook">Book a Call</a>
           <p class="gm-small fm-small"><a href="/calculator.html" id="fmcompare">Or try the Giveaway Math with your number</a></p>
         </div>
@@ -180,9 +179,9 @@
 <footer class="paper">
   <div class="wrap">
     <a href="/" class="logo">Logic <em>Based</em> Marketing</a>
-    <p>The Greatest Giveaways on Earth</p>
+    <p>The Greatest Giveaways on Earth. A tribute to P.T. Barnum, the Godfather of Giveaways.</p>
     <p style="margin-top:14px;">&copy; 2026 Logic Based Marketing &middot; Tyler Sass &nbsp;&middot;&nbsp; <a href="/privacy.html">Privacy Policy</a></p>
-    <p class="disc">The audit reads only the files you choose, inside your browser. Figures are estimates from your statements. Savings are spending worth reviewing, not a promise. Results vary.</p>
+    <p class="disc">The audit reads only the files you choose, inside your browser. Figures are estimates from your statements. Results vary.</p>
   </div>
 </footer>
 
@@ -416,7 +415,7 @@
     try { if (nl > 0) localStorage.setItem('lbm_real_cpl', String(Math.round(result.cpl))); } catch (e) {}
     $('fmspend').textContent = 'You spend ' + money(spendYear) + ' a year on marketing.';
     $('fmgap').hidden = !(nl > 0);
-    if (nl > 0) $('fmgapt').textContent = 'At half your cost per lead, the same leads cost ' + money(result.cpl / 2) + ' each. That\u2019s ' + money(spendYear / 2) + ' a year back in your pocket.';
+    if (nl > 0) $('fmgapt').textContent = 'At half your paid lead cost, the same leads cost ' + money(result.cpl / 2) + ' each. That\u2019s ' + money(spendYear / 2) + ' a year back in your pocket.';
   }
   $('newc').addEventListener('input', compute);
   $('nleads').addEventListener('input', compute);
