@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/lbm.css?v=20261209b">
+<link rel="stylesheet" href="/assets/lbm.css?v=20261209c">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -66,16 +66,13 @@
 
 <section class="velvet calstage" id="booked">
   <div class="wrap center">
-    <div class="kicker">The headline act</div>
-    <h2 class="poster">Imagine your sales calendar booked solid in 2 hours.</h2>
-    <div class="cals" id="cals">
-      <div class="cal"><div class="cal-h">Sales rep 1</div><div class="cal-grid" data-n="49"></div></div>
-      <div class="cal"><div class="cal-h">Sales rep 2</div><div class="cal-grid" data-n="49"></div></div>
+    <h2 class="poster">Imagine your sales calendar booked to max capacity in hours.</h2>
+    <div class="cals one" id="cals">
+      <div class="cal"><div class="cal-h">Your sales calendar</div><div class="cal-grid" data-n="49"></div></div>
     </div>
-    <p class="cal-count"><b id="calN">98</b> qualified sales calls <span>&middot;</span> <b id="calT">2:00</b> hours</p>
-    <p class="cal-sub">That happened. One giveaway filled the calendars of two full-time sales reps in 2 hours. Then I did it for my own magic shows: one giveaway, 47 sales calls booked.</p>
-    <p class="poster cal-q">What would you do with that power?</p>
+    <p class="cal-sub">Every slot is a qualified buyer who asked to talk to you. What would that do for your business?</p>
     <a href="/booking.html" class="btn btn-red">Fill My Calendar</a>
+    <p class="cal-proof">One giveaway booked 98 qualified sales calls in 2 hours.</p>
   </div>
 </section>
 
@@ -364,13 +361,10 @@ if(b&&l){var c=l.cloneNode(true);c.removeAttribute('id');c.setAttribute('aria-hi
 </script>
 <script src="/abandon-tracking.js" defer></script>
 <script>
-(function(){var g=document.querySelectorAll('.cal-grid'),slots=[];g.forEach(function(el){for(var i=0;i<+el.dataset.n;i++){var d=document.createElement('i');el.appendChild(d);slots.push(d)}});
-var order=[];for(var i=0;i<49;i++){order.push(slots[i],slots[49+i])}
-var N=document.getElementById('calN'),T=document.getElementById('calT');
-function done(){slots.forEach(function(d){d.className='on'});N.textContent='98';T.textContent='2:00'}
+(function(){var el=document.querySelector('.cal-grid'),slots=[];for(var i=0;i<+el.dataset.n;i++){var d=document.createElement('i');el.appendChild(d);slots.push(d)}
+function done(){slots.forEach(function(d){d.className='on'})}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){done();return}
-N.textContent='0';T.textContent='0:00';
-var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();var k=0,t=setInterval(function(){order[k].className='on';k++;N.textContent=k;var m=Math.round(k/98*120);T.textContent=Math.floor(m/60)+':'+('0'+m%60).slice(-2);if(k>=98){clearInterval(t)}},28)},{threshold:.4});
+var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();var k=0,t=setInterval(function(){slots[k].className='on';if(++k>=slots.length)clearInterval(t)},45)},{threshold:.4});
 io.observe(document.getElementById('cals'))})();
 </script>
 </body>
