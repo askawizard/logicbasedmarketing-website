@@ -136,3 +136,10 @@
 
   paint();
 })();
+
+/* Hide the floating phone CTA while the book controls are on screen */
+(function () {
+  var cta = document.querySelector('.sticky-cta'), nav = document.querySelector('.book-nav');
+  if (!cta || !nav || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) { cta.classList.toggle('away', es[0].isIntersecting); }, { threshold: 0 }).observe(nav);
+})();

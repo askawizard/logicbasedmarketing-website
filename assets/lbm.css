@@ -553,3 +553,9 @@ html, body { overflow-x: hidden; }
 .wk-s.on:nth-child(3n){background:#0b8043;border-color:#0b8043}
 .wk-s.on:nth-child(7n){background:#8e24aa;border-color:#8e24aa}
 @media(max-width:560px){.wk-grid{grid-template-columns:34px repeat(5,1fr)}.wk-s{height:20px;padding:0 3px;font-size:.55rem}.wk-s small{display:none}.wk-top span{display:none}}
+
+/* 2026-12-09 phone fixes: hidden always wins, header button stays on one line, sticky CTA steps aside for the book */
+[hidden] { display: none !important; }
+.nav-links .btn { white-space: nowrap; }
+.sticky-cta { transition: opacity .2s, transform .2s; }
+.sticky-cta.away { opacity: 0; transform: translateY(140%); pointer-events: none; }
