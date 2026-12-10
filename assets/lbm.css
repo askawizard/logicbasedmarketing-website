@@ -738,3 +738,15 @@ html, body { overflow-x: hidden; }
 .fm-tile b { display: block; font-size: 18px; color: var(--red); margin-bottom: 6px; }
 .fm-tile ol { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.5; }
 @media (max-width: 760px) { .fm-tiles { grid-template-columns: 1fr; } }
+/* booked-calls headline act */
+.calstage .cal-sub{color:var(--paper);font-size:1.15rem;max-width:34em;margin:.6rem auto 1.6rem}
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:640px;margin:0 auto}
+.cal{background:var(--paper);border-radius:6px;box-shadow:0 0 0 3px var(--gold);padding:12px}
+.cal-h{font-weight:700;color:var(--ink);margin-bottom:8px;text-align:left}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-grid i{display:block;aspect-ratio:1.6;border-radius:2px;background:#d9c79a;transition:background .15s}
+.cal-grid i.on{background:var(--red)}
+.cal-count{color:var(--gold-hi);font-size:1.4rem;margin:1.2rem 0 1.4rem}
+.cal-count b{font-size:2.2rem}
+.cal-count span{color:var(--gold);margin:0 .4em}
+@media(max-width:520px){.cals{grid-template-columns:1fr}.cal-count{font-size:1.1rem}.cal-count b{font-size:1.8rem}}

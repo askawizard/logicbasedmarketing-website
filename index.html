@@ -54,7 +54,7 @@
         <span class="s2">Double your leads</span>
         <span class="s3">for half the cost</span>
       </h1>
-      <p class="sub">Your calendar fills with sales calls from people who want what you sell. Half the cost per lead. Guaranteed.</p>
+      <p class="sub">Your sales calendar fills with booked, qualified sales calls from people who want what you sell. Half the cost per lead. Guaranteed.</p>
       <div class="ctas">
         <a href="/calculator.html" class="btn btn-red">Run the Giveaway Math</a>
         <a href="/booking.html" class="btn btn-ghost">Book a Call</a>
@@ -63,6 +63,21 @@
     </div>
   </div>
 </header>
+
+<section class="velvet calstage" id="booked">
+  <div class="wrap center">
+    <div class="kicker">The headline act</div>
+    <h2 class="poster">98 qualified sales calls.<br>Booked in 2 hours.</h2>
+    <p class="cal-sub">One giveaway filled the entire calendars of two full-time sales reps.</p>
+    <div class="cals" id="cals">
+      <div class="cal"><div class="cal-h">Sales rep 1</div><div class="cal-grid" data-n="49"></div></div>
+      <div class="cal"><div class="cal-h">Sales rep 2</div><div class="cal-grid" data-n="49"></div></div>
+    </div>
+    <p class="cal-count"><b id="calN">98</b> booked sales calls <span>&middot;</span> <b id="calT">2:00</b> hours</p>
+    <p class="cal-sub">Then I did it for my own magic shows. One giveaway, 47 sales calls booked.</p>
+    <a href="/booking.html" class="btn btn-red">Fill My Calendar</a>
+  </div>
+</section>
 
 <section class="velvet" id="guarantee">
   <div class="wrap center">
@@ -348,5 +363,15 @@
 if(b&&l){var c=l.cloneNode(true);c.removeAttribute('id');c.setAttribute('aria-hidden','true');c.classList.add('cv-back-leaf');b.appendChild(c);}})();
 </script>
 <script src="/abandon-tracking.js" defer></script>
+<script>
+(function(){var g=document.querySelectorAll('.cal-grid'),slots=[];g.forEach(function(el){for(var i=0;i<+el.dataset.n;i++){var d=document.createElement('i');el.appendChild(d);slots.push(d)}});
+var order=[];for(var i=0;i<49;i++){order.push(slots[i],slots[49+i])}
+var N=document.getElementById('calN'),T=document.getElementById('calT');
+function done(){slots.forEach(function(d){d.className='on'});N.textContent='98';T.textContent='2:00'}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){done();return}
+N.textContent='0';T.textContent='0:00';
+var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();var k=0,t=setInterval(function(){order[k].className='on';k++;N.textContent=k;var m=Math.round(k/98*120);T.textContent=Math.floor(m/60)+':'+('0'+m%60).slice(-2);if(k>=98){clearInterval(t)}},28)},{threshold:.4});
+io.observe(document.getElementById('cals'))})();
+</script>
 </body>
 </html>
