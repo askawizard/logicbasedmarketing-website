@@ -232,7 +232,7 @@
       }
     ],
     "fine": "Value if bought separately, at low-end market rates. The Encore Guarantee is measured against your own cost per lead over the last 90 days. You bring the prize and the ad budget, and someone answers when buyers call.",
-    "disclosure": "One grand prize. Retail value for the Official Rules (ARV): {{arv}}. {{totalValue}} is the total value if bought separately. Odds depend on the number and quality of entries. Every prize, including referral and second-place prizes, is in the {{rulesLink}}.",
+    "disclosure": "One grand prize. Retail value for the Official Rules (ARV): {{arv}}. {{totalValue}} is the total value if bought separately. Odds depend on the number and quality of entries. Every prize is listed in the {{rulesLink}}.",
     "bonusToggle": "See the {{n}} bonuses"
   },
   "page": {
