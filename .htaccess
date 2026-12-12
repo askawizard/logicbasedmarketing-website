@@ -28,9 +28,9 @@ RewriteRule ^(.*)$ $1.html [L]
   </FilesMatch>
 </IfModule>
 
-# Giveaway 001 + challenge: hidden for review until go-live (2026-12-12). Remove the giveaway/giveaway-rules lines at go-live.
+# Giveaway 001 + challenge + call-booked (Koalendar redirect, always hidden): hidden for review until go-live (2026-12-12). Remove the giveaway/giveaway-rules lines at go-live.
 <IfModule mod_headers.c>
-  <FilesMatch "^(giveaway|giveaway-thanks|giveaway-rules|challenge)\.html$">
+  <FilesMatch "^(giveaway|giveaway-thanks|giveaway-rules|challenge|call-booked)\.html$">
     Header set X-Robots-Tag "noindex, nofollow"
   </FilesMatch>
   <FilesMatch "^giveaway-config\.json$">

@@ -3,19 +3,21 @@
   "_open_items": [
     "TYLER: lbm-brand renamed 4 stack items to hide method (Drumroll, Curtain Call, Ad Build, Quick Answer) and rewrote 5 descriptions. Confirm or rename.",
     "TYLER: spots-left line is OFF (page.counterLeft empty): compliance allows only one scarcity claim (one company per industry). Cap still enforced and in rule 6.",
-    "TYLER + LAWYER: the Runner-Up Credit's dollar amount ($4,500) is kept OFF the rules page per the no-prices ruling; the lawyer may need it stated in rule 8. Copy doc decision #6.",
-    "TYLER: clock times. Set: 12:00 AM PT open (coordinator 2026-12-12), 11:59 PM close, 12:00 PM draw, 11:59 PM claim.",
+    "TYLER: clock times. Set: 12:00 AM PT open (coordinator 2026-12-12), 11:59 PM close, 12:00 PM winner announcement, 11:59 PM claim.",
     "TYLER: entry cap (cap). 400 is a placeholder from the Prime launch.",
     "TYLER: confirm the 18 item names + bonus 4 (valueStack).",
     "TYLER: sponsor legal entity + mailing address for the rules.",
-    "LAWYER: whole rules block, consent wording, winner-costs fix (offer doc 7.3), credit wording (7.4), CT.",
-    "LAWYER (Tyler ruling 2026-12-12, Vegas first): eligibility is now businesses located in Clark County, Nevada only, void everywhere else (replaces void NY/FL). Confirm rules 1 and 5, residency vs business-location test, and the Nevada-only promotion rules.",
-    "TYLER (2026-12-12 rulings applied): referrer prize = A Second Full Calendar Year, ARV $18,000, total ARV $36,000. Decide: may the referrer's company be in the SAME industry as the winner (conflicts with one company per industry)?",
-    "LAWYER: rule 7 now describes nine AI judge personas + Tyler as named human judge from the top 5; rule 8 adds the Referral Prize, its ARV and odds. Consent line no longer mentions the credit (version bumped)."
+    "TYLER (2026-12-12 rulings applied): referrer prize = A Second Year of Giveaways, ARV $18,000, total ARV $36,000. Decide: may the referrer's company be in the SAME industry as the winner (conflicts with one company per industry)?",
+    "TYLER RULING 2026-12-12 night (funnel): pre-reveal = grand prize only. The runner-up offer (up to $4,500 off, 25%) is never shown on the landing page, thank-you page, lead form or pre-reveal emails/texts; it is revealed only in e18 ('You won a prize') after the winner reveal, claim by call before {{claim}}. Rules 8A keep a neutral disclosure with no amount.",
+    "TYLER RULING 2026-12-12 night: every eligible entry gets a free AI audit (a bonus for all, not a prize, no purchase), scheduled after the reveal on the same call as the prize claim. Rules 8A.",
+    "VSL: vsl.url is empty, so call-booked.html shows the placeholder. Paste the Content Director's video URL (https embed or .mp4) into vsl.url; nothing else changes.",
+    "LEGAL REVIEW FINAL (Tyler 2026-12-12): 10_LEGAL_REVIEW.md applied: rules 3, 5, 7, 8 (referral, odds, winner costs, industry), 8A (option b thank-you offers), 9, 10, 11; two-button consent v2026-12-12c; NRS 598.137 disclosure next to the prize; Prize Picker value removed; e18 = compliant thank-you email only. Attorney-confirm items took the safer option (see 02 runbook).",
+    "TYLER: sponsor address stays (his call on a PO Box/PMB); sponsor identity LLC vs sole prop is his call.",
+    "TYLER 2026-12-12 night: Second Place Prize ($4,500 off A Year of Giveaways, ARV $4,500, many winners selected by Tyler) is in rule 8. NOTE for Tyler: the legal review (Change 1, NRS 598.092(7)) flags any 'you won a prize' notice whose prize can only be used by buying; selecting winners fixes the 'everyone wins' problem (598.136 10% rule: keep winners under 10% of entries considered) but not the purchase condition. Tyler's call, applied as ruled."
   ],
   "id": "GIVEAWAY_001",
   "slug": "giveaway-001",
-  "version": "2026-12-12-stage-3",
+  "version": "2026-12-12-stage-4-funnel-ruling",
   "timezone": "America/Los_Angeles",
   "tzLabel": "Pacific Time",
   "dates": {
@@ -49,7 +51,7 @@
   "voidStates": "every location outside Clark County, Nevada",
   "prizes": {
     "grand": {
-      "name": "The Full Calendar Year",
+      "name": "A Year of Giveaways",
       "short": "a full year of B2B giveaways",
       "line": "Four B2B giveaways for your company, one every quarter, run for you all year.",
       "acts": [
@@ -75,27 +77,33 @@
         }
       ],
       "arv": 18000,
-      "_arv_note": "Official Rules ARV = retail price, what the 1099 reports (offer doc 1). The $70,887 stack total is labeled 'value if bought separately'.",
+      "_arv_note": "Official Rules ARV = retail price, what the 1099 reports (offer doc 1). The $58,887 stack total is labeled 'value if bought separately'.",
       "included": "Sponsor's planning, setup and management of four (4) B2B giveaway campaigns for the winner's company, one per calendar quarter, over twelve (12) months, plus the bonuses listed on the giveaway page.",
       "notIncluded": "The winner's own advertising budget, the prizes the winner's company gives away in its campaigns, and the winner's own sales staff are not included."
     },
     "second": {
-      "name": "The Runner-Up Credit",
-      "label": "The Runner-Up Credit",
-      "line": "Every company that enters and doesn't win gets The Runner-Up Credit toward The Full Calendar Year.",
+      "name": "Second Place Prize",
+      "label": "Second Place Prize",
+      "line": "Second place: many companies I pick after the winner is announced win $4,500 off A Year of Giveaways.",
       "claim": "Book your call by {{claimShort}}, 11:59 PM PT to claim it.",
-      "rulesLine": "Every eligible entrant who is not the Grand Prize winner will be offered a credit toward Sponsor's B2B giveaway services (the \"Runner-Up Credit\"), usable only on a call booked by the claim deadline. The Runner-Up Credit is a credit toward a purchase, not a prize, and has no cash value."
+      "rulesLine": "Second Place Prizes: after the Grand Prize winner is announced, Sponsor's human judge, Tyler Sass, will select Second Place Prize winners from the eligible entries, after removing entries that are incomplete, not genuine, or from businesses that do not fit criteria (b) and (c) in Section 7. The number of Second Place Prizes is at Sponsor's discretion. Each Second Place Prize is $4,500 off Sponsor's A Year of Giveaways package (ARV: $4,500), usable only toward a purchase of that package agreed on a call booked by {{claim}}. It requires that purchase to be used, has no cash value, cannot be transferred, exchanged for cash or combined with other offers, and expires if not used by that date. Second Place Prizes are open to companies in any industry.",
+      "_note": "Tyler 2026-12-12 night (final): SECOND PLACE = $4,500 off A Year of Giveaways, framed as value (stack, then price, then the $4,500 off). MANY winners, selected by Tyler after filtering out junk entries; NOT every entrant. Never '25%' in public words. Lead-up never mentions it (rules only). Winners get e18 'You won a prize' (tag giveaway-001-second-place); everyone else gets e18b (free AI audit). $18,000 never on a site page.",
+      "valueOff": 4500
     },
     "referral": {
       "on": true,
-      "name": "A Second Full Calendar Year",
+      "name": "A Second Year of Giveaways",
       "line": "Send your link to a Las Vegas business owner you know. If their company wins the year, you win a full year too.",
       "arv": 18000,
-      "rulesLine": "Referral Prize: if the Grand Prize winner entered through an eligible entrant's personal referral link, that referring entrant wins one (1) Referral Prize: A Second Full Calendar Year, the same services described for the Grand Prize, for the referring entrant's own company (ARV: {{referralArv}}). The referring entrant must be eligible under Section 5 and must meet the notification and release terms in Section 9. Only one Referral Prize is awarded, and only if the Grand Prize winner entered through a referral link. Referrals are never part of the judging score."
+      "rulesLine": "Referral Prize: each eligible entrant receives a personal referral link. If the Grand Prize winner's entry was submitted through that link, as shown in Sponsor's entry records at the time of entry, the entrant who owns the link wins one (1) Referral Prize: A Second Year of Giveaways, the same services described for the Grand Prize, for that entrant's own company (ARV: {{referralArv}}). The two companies must be different and unaffiliated (no common owner), and no one may refer their own company. The referring entrant must be eligible under Section 5, must have entered during the Entry Period, and must meet Section 9. Only one Referral Prize is awarded, and only if the Grand Prize winner entered through a referral link. The Referral Prize is not judged on skill. Whether it is awarded depends on which entry wins the Grand Prize. Referrals never affect any score."
+    },
+    "audit": {
+      "name": "Free AI Audit",
+      "rulesLine": "After the winner is announced, Sponsor will offer every eligible entrant a free AI audit: on a call, Sponsor estimates what the entrant's company could save with AI over twelve (12) months. It goes to every eligible entrant whether or not the entrant wins any prize, is not awarded by chance or by judging, requires no purchase and may be declined. The estimate is not a promise of savings. On the same call Sponsor may show how the entrant could work with Sponsor; the entrant never has to buy."
     }
   },
   "valueStack": {
-    "_note": "Tai Lopez 10-8 stack from 01_OFFER_AND_PROOF.md section 1. value = whole US dollars for the YEAR (core items x4 giveaways, ad build counted once). value null = shown as 'Included' (unpriced bonus). Total is computed by the page, never typed.",
+    "_note": "Tai Lopez 10-8 stack from 01_OFFER_AND_PROOF.md section 1. value = whole US dollars for the YEAR (core items x4 giveaways, ad build counted once). value null = shown as 'Included' (unpriced bonus). Total is computed by the page, never typed. Legal review 2026-12-12: every dollar value needs a market source on file; The Prize Picker shows 'Included'. Total now $58,887.",
     "head": "Everything the winner gets.",
     "lede": "Every value below is the low end of what the market charges for it. Four giveaways, item by item.",
     "coreLabel": "The Main Show",
@@ -117,7 +125,9 @@
       {
         "name": "The Prize Picker",
         "d": "A grand prize your buyers can't ignore, built around what you sell",
-        "value": 12000
+        "value": 0,
+        "label": "Included",
+        "_note": "No dollar value until a market source exists (legal review 2026-12-12 SHOULD FIX 1)."
       },
       {
         "name": "The Judge's Table",
@@ -184,7 +194,7 @@
       },
       {
         "name": "Your Industry, Locked",
-        "d": "One company per industry. No competitor of yours in Las Vegas gets a giveaway from me all year",
+        "d": "One company per industry wins a giveaway year. No other Las Vegas company in your industry wins a year of giveaways from me this year",
         "value": 0,
         "label": "Priceless"
       },
@@ -201,17 +211,18 @@
         "label": "Priceless"
       }
     ],
-    "fine": "Value if bought separately, at the low end of market rates. The Encore Guarantee is measured against your own cost per lead over the last 90 days. You bring the prize and the ad budget, and someone answers when buyers call."
+    "fine": "Value if bought separately, at the low end of market rates. The Encore Guarantee is measured against your own cost per lead over the last 90 days. You bring the prize and the ad budget, and someone answers when buyers call. Full terms in your agreement.",
+    "disclosure": "One grand prize. Approximate retail value {{arv}}; {{totalValue}} is the value of the items if bought separately. Odds depend on the number and quality of entries. Every prize, including the referral prize and second-place prizes, is in the {{rulesLink}}."
   },
   "page": {
-    "title": "Win The Full Calendar Year: a $70,887 B2B Giveaway | Logic Based Marketing",
+    "title": "Win A Year of Giveaways: $58,887 in value | Logic Based Marketing",
     "navCta": "Enter Free",
     "hero": {
       "billing": "Tyler the Wizard, Master of Marketing, King of B2B Giveaways",
       "presents": "PRESENTS:",
       "s1": "The Greatest B2B Giveaways on Earth",
       "s2": "Giveaway No. 001",
-      "s3": "Win The Full Calendar Year",
+      "s3": "Win A Year of Giveaways",
       "sub": "One B2B company wins four giveaways, one every quarter, run for them all year. Win it, and four times this year you open your sales calendar on a Monday morning and find it full.",
       "cta": "Enter Free",
       "note": "One company wins the year. Many will enter, many will win. Free to enter, open to Las Vegas businesses."
@@ -252,8 +263,8 @@
       },
       {
         "no": "Act IV",
-        "t": "Many will win",
-        "d": "Every company that enters and doesn't win the year gets {{secondPrize}} toward The Full Calendar Year. Book your call by {{claimShort}} to claim it."
+        "t": "Every entry gets a free AI audit",
+        "d": "I show you my estimate of what your business could save with AI over the next 12 months, and I'll reach out after the winner is announced {{winnerShort}} to set it up. On the same call I'll show you how we could work together. You never have to buy."
       }
     ],
     "fitHead": "This is for the owner who keeps saying, \"We need more leads.\"",
@@ -301,7 +312,7 @@
     "faq": [
       {
         "q": "What's the catch?",
-        "a": "I'm building more B2B case studies, and a year of giveaways for one company is the best show I can put on. You enter free. One company wins the year. Everyone else gets a credit they can use or ignore."
+        "a": "I'm building more B2B case studies, and a year of giveaways for one company is the best show I can put on. You enter free. One company wins the year. Everyone who enters gets a free AI audit."
       },
       {
         "q": "Is this real?",
@@ -316,16 +327,20 @@
         "a": "It's a contest of skill. Nine AI judges score every entry on your written answer, your fit and your readiness, using the criteria and weights in the {{rulesLink}}. The five highest scores come to me, and I pick the winner. There's no random draw."
       },
       {
+        "q": "What's the free AI audit?",
+        "a": "I go through your business and show you my estimate of everything you could save with AI over the next 12 months. Every company that enters gets one, and it has no effect on judging. I'll reach out after the winner is announced {{winnerShort}} to set it up. On the same call I'll show you how we could work together. You never have to buy."
+      },
+      {
         "q": "What if I don't win?",
-        "a": "You get {{secondPrize}} toward The Full Calendar Year. Book your call by {{claimShort}} to claim it. If it doesn't fit, ignore it."
+        "a": "You still get your free AI audit, and I'll reach out after the winner is announced to set it up. Every prize is listed in the {{rulesLink}}."
       },
       {
         "q": "We already have someone running our ads. Can we still enter?",
-        "a": "Yes. Keep them. The calendar fills either way, and your call doubles as a free second opinion on what you're paying per lead today."
+        "a": "Yes. Keep them. The calendar fills either way, and your free AI audit shows you my estimate of what else you could stop paying for."
       },
       {
         "q": "What if my competitor enters?",
-        "a": "I only run one company per industry in Las Vegas. If your competitor wins, your industry is closed for the year. That's the best reason to enter today."
+        "a": "One company per industry wins the year. If your competitor wins it, they get the year in your industry, and you don't. That's the best reason to enter today."
       },
       {
         "q": "Who can enter?",
@@ -336,8 +351,8 @@
     "finalLede": "Many will enter, many will win. Is the year yours? Entries close {{closeShort}} at 11:59 PM PT.",
     "stickyCta": "Enter Free",
     "legalLine": "Free to enter. No purchase needed. Buying won't improve your chances. This is a skill contest: every entry is judged on merit and there's no random draw. Open to Las Vegas businesses (Clark County, Nevada), entered by an owner or someone with the owner's consent, 18 or older. Entries close {{close}}. {{rulesLink}}",
-    "description": "Tyler the Wizard, King of B2B Giveaways, gives one B2B company four giveaways this year, a $70,887 grand prize. Free to enter. Entries close {{closeShort}}.",
-    "ogTitle": "One B2B company wins a full year of giveaways. $70,887 in value.",
+    "description": "Tyler the Wizard, King of B2B Giveaways, gives one Las Vegas business four B2B giveaways this year. Win A Year of Giveaways: $58,887 in value. Free to enter. Entries close {{closeShort}}.",
+    "ogTitle": "Win A Year of Giveaways: $58,887 in value. One Las Vegas business wins four B2B giveaways this year.",
     "mondayHead": "Picture your Monday.",
     "mondayBody": "You open your sales calendar Monday morning, and it's full. Every slot is a qualified buyer who already told you who they are and what they need. They're waiting when you join. It runs all week. Your team stays busy all quarter. Next quarter, it happens again.",
     "judges": {
@@ -383,6 +398,9 @@
         }
       ],
       "_note": "Tyler ruling 2026-12-12: judging = game show. Must match Offer-Product/GIVEAWAY_001/judges/judges.json. Made-up AI characters, no real people."
+    },
+    "audit": {
+      "line": "Every entry gets a free AI audit: my estimate of what your business could save with AI over the next 12 months."
     }
   },
   "form": {
@@ -414,7 +432,8 @@
               "No"
             ]
           }
-        ]
+        ],
+        "lede": "Four quick steps, about five minutes. Every entry gets a free AI audit."
       },
       {
         "id": "contact",
@@ -555,20 +574,24 @@
       "lede": "Leave your details and I'll tell you the minute they open.",
       "submit": "Tell Me When It Opens",
       "doneHead": "You're on the list.",
-      "doneLede": "I'll text and email you the minute the doors open."
+      "doneLede": "I'll text and email you the minute the doors open.",
+      "submitSms": "Text Me When It Opens",
+      "submitEmail": "Email Me Only"
     },
     "full": {
       "title": "Every spot is taken.",
       "lede": "Leave your details and you're first in line for the next giveaway.",
       "submit": "Put Me First in Line",
       "doneHead": "You're first in line.",
-      "doneLede": "I'll text and email you before the next giveaway opens to anyone else."
+      "doneLede": "I'll text and email you before the next giveaway opens to anyone else.",
+      "submitSms": "Text Me First",
+      "submitEmail": "Email Me Only"
     },
     "sending": "Sending...",
     "sendErr": "Something went wrong. Please try again in a minute.",
     "stepLabel": "Step {{n}} of {{total}}",
-    "consent": "By entering, you agree to the {{rulesLink}} and that Logic Based Marketing may email, call and text you about this giveaway and our offers, including with automated systems, AI and AI-generated or prerecorded voice. Consent isn't required to enter or buy. Msg and data rates may apply. Reply STOP to opt out. {{privacyLink}}",
-    "consentVersion": "email+call+text, AI/prerecorded voice, giveaway-001 rules + publicity, v2026-12-12b",
+    "consent": "By entering, you agree to the {{rulesLink}} and to emails from Logic Based Marketing about this giveaway and our offers (unsubscribe anytime). Enter and Text Me also means you agree that Logic Based Marketing may send marketing texts and calls to the number above, including with automated systems and AI-generated or prerecorded voice. That's never required to enter, win or buy. Msg and data rates may apply. Msg frequency varies. Reply STOP to opt out, HELP for help. {{privacyLink}}",
+    "consentVersion": "giveaway-001 v2026-12-12c two-button (email+rules always; texts/calls only with Enter and Text Me)",
     "outOfArea": {
       "title": "This one is for Las Vegas businesses.",
       "lede": "Want to hear when we come to your city?",
@@ -577,21 +600,18 @@
       "doneHead": "You're on the list.",
       "doneLede": "When a giveaway opens near you, you'll hear first."
     },
-    "_area_note": "Tyler ruling 2026-12-12: Vegas first. Field city_zip with area:'clark' runs the Clark County check (ZIP 89002-89199 minus non-Clark ZIPs, or a Clark County city name) when leaving its step. Outside: soft message, optional opt-in sends stage 'out_of_area' (Worker tags OUT_OF_AREA, no entry). The Worker repeats the check server side."
+    "_area_note": "Tyler ruling 2026-12-12: Vegas first. Field city_zip with area:'clark' runs the Clark County check (ZIP 89002-89199 minus non-Clark ZIPs, or a Clark County city name) when leaving its step. Outside: soft message, optional opt-in sends stage 'out_of_area' (Worker tags OUT_OF_AREA, no entry). The Worker repeats the check server side.",
+    "submitSms": "Enter and Text Me",
+    "submitEmail": "Enter, Email Only"
   },
   "thanks": {
     "title": "You're In | Giveaway No. 001",
     "head": "You're in, {{first}}.",
     "headNoName": "You're in.",
-    "sub": "Your entry for {{grandPrize}} is locked in. The winner is announced {{winnerShort}} at 12 PM PT.",
-    "secondHead": "Your credit is already waiting.",
-    "secondLede": "{{secondLine}} Book your call now and it's held for you. If you win the year, you still get the year.",
-    "creditAdmit": "Your credit",
-    "navCta": "Claim My Credit",
-    "bookCta": "Book Your Call to Claim It",
-    "bookNote": "Claim it by {{claimShort}}, 11:59 PM PT. Pick any open time. About 15 minutes on Google Meet.",
+    "sub": "Your entry for {{grandPrize}} is locked in. The winner is announced {{winnerShort}} at 12 PM PT. Watch your inbox that day.",
+    "navCta": "See the Grand Prize",
     "countdownHead": "The winner is announced in",
-    "shareHead": "Send it to a Las Vegas business owner you know.",
+    "shareHead": "Send in the winner. You win a year too.",
     "shareLede": "{{referralLine}}",
     "shareLinkLabel": "Your personal link",
     "copy": "Copy My Link",
@@ -603,7 +623,14 @@
     "shareBody": "Thought of you. One Las Vegas business wins four B2B giveaways this year, free to enter. Closes {{closeShort}}: {{link}}",
     "noEntry": "Haven't entered yet? Enter first, then come back for your link.",
     "fullNotice": "Every spot was taken before your entry came in. You're first in line for the next giveaway.",
-    "antiScam": "I only contact the winner by phone and email. Never over social media."
+    "antiScam": "I only contact the winner by phone and email. Never over social media.",
+    "auditHead": "Your entry comes with a free AI audit.",
+    "auditAdmit": "Every entry gets one",
+    "auditNum": "Free AI Audit",
+    "auditLbl": "My estimate of what your business could save with AI over the next 12 months.",
+    "auditNote": "I'll reach out after the winner is announced {{winnerShort}} to set it up. It has no effect on judging. On the same call I'll show you how we could work together. You never have to buy.",
+    "prizeLink": "See everything the winner gets",
+    "_note": "Tyler funnel ruling 2026-12-12 night: no booking and no credit on this page. Free AI audit ticket + grand prize link + referral share. Booking opens only after the reveal (e18)."
   },
   "sponsor": "Logic Based Marketing (Tyler Sass)",
   "sponsorAddress": "2601 South Grand Canyon Dr, Apt. 1127, Las Vegas, NV 89117",
@@ -628,7 +655,7 @@
       {
         "h": "3. Type of promotion",
         "p": [
-          "Giveaway No. 001 (the \"Contest\") is a skill contest. The winner is picked on the merit of the entry and the written answer, judged by the published criteria in Section 7. There is no random drawing or random step at any stage."
+          "Giveaway No. 001 (the \"Contest\") is a contest of skill. The Grand Prize winner is selected on the merit of the entry, judged on the published criteria in Section 7. There is no random drawing, and ties are never broken at random."
         ]
       },
       {
@@ -641,7 +668,8 @@
         "h": "5. Eligibility",
         "p": [
           "Open to individuals 18 or older who enter on behalf of a business located in Clark County, Nevada (the Las Vegas metro area), and who own that business or have the owner's permission to enter. The business must have a physical location in Clark County, Nevada, at the time of entry. Sponsor may ask for proof of the business address.",
-          "Not open to Sponsor, its employees and contractors, their immediate families and households, or any company Sponsor currently provides giveaway services to. Void outside Clark County, Nevada and where prohibited."
+          "Not open to Sponsor, its employees and contractors, their immediate families and households, or any company Sponsor currently provides giveaway services to. Void outside Clark County, Nevada and where prohibited.",
+          "Prizes are awarded to the entrant's company; the individual who entered signs for it."
         ]
       },
       {
@@ -657,36 +685,45 @@
         "p": [
           "All eligible entries will be judged on or about {{winner}} using these criteria and weights: (a) the written answer: clarity, specificity and how well it shows what a full sales calendar would change for the company, 40%; (b) fit: the company has a sales team that can handle a calendar full of qualified sales calls, 40%; (c) readiness: the company's stated timing and lead problem, 20%.",
           "Scoring panel: Sponsor uses nine artificial intelligence judges. Each is a fictional character described on the giveaway page, not a real person. Each AI judge scores every eligible entry from 1 to 100, using only the information in the entry: the judge scores criteria (a), (b) and (c) from 1 to 100 each and weights them as above, so the judge's score is 40% of (a), plus 40% of (b), plus 20% of (c). An entry's panel score is the average of the nine judges' scores, out of 100. A judge's character affects only the wording of its comments, never the criteria or weights. Referrals have no effect on any score.",
-          "Final decision: Sponsor's named human judge, Tyler Sass, reviews the five entries with the highest panel scores and selects the winner from those five using the same published criteria. Ties in panel score are broken by the highest average score on criterion (a), then criterion (b); a tie that still remains is decided by the human judge on the published criteria. The human judge's decision is final. Sponsor may publish the judges' scores and comments for a finalist who signs a publicity release."
+          "Each AI judge scores each entry once. Scores are time-stamped and kept, and no entry is re-scored to change its result. The AI judges see the entry's answers but not the entrant's name, email, phone or referral source.",
+          "Final decision: Sponsor's named human judge, Tyler Sass, reviews the five entries with the highest panel scores and selects the winner from those five using the same published criteria. Ties in panel score are broken by the highest average score on criterion (a), then criterion (b); a tie that still remains is decided by the human judge on the published criteria. The human judge's decision is final. Sponsor may publish a finalist's scores and judges' comments only with that finalist's signed written consent."
         ]
       },
       {
         "h": "8. Prizes",
         "p": [
           "One (1) Grand Prize: {{grandPrizeName}}. {{grandIncluded}} {{grandNotIncluded}} Approximate retail value (ARV): {{arv}}. The figure of {{totalValue}} shown on the giveaway page is the value of the items if bought separately, not the ARV.",
-          "Total ARV of all prizes: {{totalArv}}.",
+          "Total ARV of the Grand Prize and the Referral Prize: {{totalArv}}, plus $4,500 for each Second Place Prize awarded.",
           "The Grand Prize must be used within twelve (12) months of the winner's confirmation. It has no cash value, cannot be transferred or exchanged for cash, and Sponsor may substitute a prize of equal or greater value. Receiving the Grand Prize does not require any purchase.",
           "{{referralRule}}",
-          "Odds: the Grand Prize is awarded on skill. The odds of winning depend on the number and quality of eligible entries received. The odds of winning the Referral Prize depend on whether the Grand Prize winner entered through your referral link.",
-          "{{secondRule}}"
+          "{{secondRule}}",
+          "Odds: the Grand Prize is awarded on skill, so the odds depend on the number and quality of eligible entries. Whether you win the Referral Prize depends on whether an entry made through your referral link wins the Grand Prize. The number of Second Place Prizes, and the odds of receiving one, depend on how many eligible entries the human judge finds complete, genuine and a fit.",
+          "Winner's costs: the Grand Prize can run on any advertising budget the winner picks, including a small one. The winner's own ad budget and the prizes its campaigns give away are the winner's choice and are not required to receive the services.",
+          "Industry: Sponsor assigns each entrant's company to one industry from the entry form's list, in good faith. While the Grand Prize is delivered, Sponsor will not run a Grand Prize or Referral Prize year for any other Clark County company in the Grand Prize winner's industry. The Referral Prize cannot go to a company in the Grand Prize winner's industry; if the referring entrant's company is in that industry, no Referral Prize is awarded. Second Place Prizes and the free AI audit (Section 8A) are open to companies in any industry."
+        ]
+      },
+      {
+        "h": "8A. Free AI audit for every entrant (a bonus, not a prize)",
+        "p": [
+          "{{auditRule}}"
         ]
       },
       {
         "h": "9. Winner notification",
         "p": [
-          "The potential winner will be contacted by email and phone on or about {{winner}} and must respond within forty-eight (48) hours and sign an affidavit of eligibility, a liability release and, where lawful, a publicity release, plus an IRS Form W-9, within five (5) days. If a potential winner cannot be reached, does not respond or is found ineligible, the prize is forfeited and Sponsor may award it to the next-highest-scoring eligible entry."
+          "The potential winner will be contacted by phone and email on or about {{winner}}, must respond within forty-eight (48) hours, and within five (5) days must sign and return an affidavit of eligibility, a liability release, a publicity release (where lawful) and an IRS Form W-9 for the winning company. Sponsor will not announce a winner's name until these are signed. If a potential winner cannot be reached, does not respond or sign in time, or is found ineligible, the prize is forfeited, and the human judge will select an alternate from the remaining top-five entries using the same criteria (or, if none remain, from the next-highest panel scores). A referring entrant who does not respond or sign in time forfeits the Referral Prize, and it is not reassigned."
         ]
       },
       {
         "h": "10. Publicity and recording",
         "p": [
-          "Except where prohibited by law, the winner agrees that Sponsor may use the winner's name, company name, city, state, likeness, voice and statements about the Contest for advertising and promotion without further pay. Calls with the winner may be recorded; every recorded call is announced as recorded at the start."
+          "Sponsor uses a winner's, referrer's or finalist's name, company name, likeness, voice, scores, judges' comments or answer in advertising only with that person's signed written consent. A call is recorded only after everyone on it agrees at the start of the call."
         ]
       },
       {
         "h": "11. Taxes",
         "p": [
-          "The winner is solely responsible for all taxes on the prize. Sponsor will issue an IRS Form 1099-MISC for the ARV where required."
+          "Prizes are taxable. The winning company (or its owner, if the company is a sole proprietorship) is responsible for all taxes. Sponsor will issue IRS Form 1099-MISC for the ARV where the law requires it. The W-9 must be returned before the prize begins."
         ]
       },
       {
@@ -752,5 +789,49 @@
     "disc": "Results referenced on this site reflect specific client engagements. Individual results vary. Prize values are what the items cost if bought separately."
   },
   "rulesLinkText": "Official Rules (Las Vegas businesses only)",
-  "eligibleArea": "Las Vegas businesses (Clark County, Nevada)"
+  "eligibleArea": "Las Vegas businesses (Clark County, Nevada)",
+  "vsl": {
+    "_note": "VSL_URL for call-booked.html (Content Director writes the script). https embed URL (YouTube/Vimeo/Loom embed) or a direct .mp4/.webm. Empty = placeholder.",
+    "url": ""
+  },
+  "booked": {
+    "title": "Your Call Is Booked | Logic Based Marketing",
+    "head": "Your call is booked.",
+    "sub": "The time and the Google Meet link are in your inbox. Watch the video below before we talk, and we'll spend the whole call on your sales calendar.",
+    "vslHead": "Watch this before we talk.",
+    "vslNote": "Watch it before the call, and we skip the basics and go straight to your numbers.",
+    "vslPlaceholder": "Your video is on its way. Check back here before your call.",
+    "proofHead": "Every number here came from a real client.",
+    "proof": [
+      {
+        "admit": "B2B equipment seller",
+        "num": "150 calls",
+        "lbl": "qualified sales calls at $23 each. 2 sales reps booked solid in 2 hours."
+      },
+      {
+        "admit": "B2B real estate design agency",
+        "num": "$140 to $7",
+        "lbl": "per lead. 20 leads for the price of 1."
+      },
+      {
+        "admit": "B2B weighing scale company",
+        "num": "$100 to $8.50",
+        "lbl": "per lead, with 4x the leads."
+      }
+    ],
+    "guaranteeHead": "Here's my guarantee.",
+    "guarantee": "I will cut your paid lead cost in half. If I don't, I work with you for free until I do.",
+    "readyHead": "Have these ready.",
+    "ready": [
+      "Your cost per lead over the last 90 days (a rough number is fine)",
+      "What you sell, and what one new customer is worth to you",
+      "Who on your team takes the sales calls"
+    ],
+    "entrantLine": "Entered Giveaway No. 001? Your free AI audit, and your prize if you won one, are both covered on this same call.",
+    "footNote": "Need a new time? Use the link in your confirmation email.",
+    "guaranteeNote": "Measured against your own cost per lead over the last 90 days. You bring the prize and the ad budget, and someone answers when buyers call. Full terms in your agreement.",
+    "prizeLine": "Won $4,500 off in Giveaway No. 001? Bring it to the call, and we'll apply it there.",
+    "_note": "call-booked.html = the Koalendar giveaway-call redirect (all bookings). Copy by lbm-copy. Video from vsl.url. Before the winner announcement the page shows entrantLinePre and hides prizeLine (no prize talk pre-reveal).",
+    "entrantLinePre": "Entered Giveaway No. 001? Your free AI audit is covered on this same call."
+  }
 }

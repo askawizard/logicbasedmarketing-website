@@ -1,11 +1,11 @@
-/* Giveaway 001: page engine for giveaway.html, giveaway-thanks.html, giveaway-rules.html.
+/* Giveaway 001: page engine for giveaway.html, giveaway-thanks.html, giveaway-rules.html, call-booked.html.
    All copy, dates, values and endpoints come from /data/giveaway-config.json.
    Tracking: dataLayer pushes only; GTM maps them to GA4 + Meta (deployment.md, GTM-first).
    Forms: none in the HTML. The entry form is built from config.form.steps and opens only
    from a button (memory: no exposed forms). Honeypot + 3 second time guard on submit. */
 (function () {
   'use strict';
-  var CONFIG_URL = '/data/giveaway-config.json?v=20261212d';
+  var CONFIG_URL = '/data/giveaway-config.json?v=20261212g';
   var doc = document, PAGE = doc.body.getAttribute('data-page') || 'landing';
   var qs = new URLSearchParams(location.search);
   window.dataLayer = window.dataLayer || [];
@@ -61,7 +61,7 @@
       sponsor: C.sponsor, sponsorAddress: C.sponsorAddress, sponsorEmail: C.sponsorEmail,
       siteUrl: C.siteUrl, landingPath: C.landingPath, rulesUrl: C.rulesUrl, bookingUrl: C.bookingUrl,
       grandIncluded: C.prizes.grand.included, grandNotIncluded: C.prizes.grand.notIncluded,
-      secondRule: C.prizes.second.rulesLine,
+      secondRule: C.prizes.second.rulesLine, auditRule: (C.prizes.audit && C.prizes.audit.rulesLine) || '',
       referralArv: refArv ? money(refArv) : 'TODO',
       referralRule: C.prizes.referral.on
         ? (C.prizes.referral.rulesLine || ('Referral Prize: if the Grand Prize winner entered through an eligible entrant\'s personal referral link, that referring entrant wins ' + C.prizes.referral.name + ' (ARV: ' + (refArv ? money(refArv) : 'TODO') + '). Referrals are never part of the judging score.'))
@@ -194,7 +194,7 @@
     }
 
     /* ---------------- entry modal (built from config.form.steps) ---------------- */
-    var F = C.form, modal = null, openedAt = 0, cur = 0, MODE = 'enter', eventId = '', STEPS = [], captured = false;
+    var F = C.form, modal = null, openedAt = 0, cur = 0, MODE = 'enter', eventId = '', STEPS = [], captured = false, SMS = 'no';
     function industries() {
       var list = (typeof INDUSTRIES !== 'undefined' ? INDUSTRIES : []).map(function (r) { return r.n; });
       var other = list.filter(function (n) { return /other|not sure/i.test(n); });
@@ -232,6 +232,14 @@
         dlg.innerHTML = '<button type="button" class="gm-x" data-close aria-label="Close">&times;</button><h2>' + esc(O.doneHead) + '</h2><p class="gw-lede">' + esc(O.doneLede) + '</p>';
       });
     }
+    // Two-button consent (legal review 2026-12-12): texts/calls only on the primary button. No checkboxes (Tyler).
+    function submitButtons() {
+      var M = MODE === 'enter' ? F : MODE === 'waitlist' ? F.waitlist : F.full;
+      var yes = M.submitSms || F.submitSms, no = M.submitEmail || F.submitEmail;
+      if (!yes || !no) return '<button type="submit" class="btn btn-red gm-next" data-sms="no">' + esc(MODE === 'enter' ? F.submit : M.submit) + '</button>';
+      return '<button type="submit" class="btn btn-red gm-next" data-sms="yes">' + esc(yes) + '</button>' +
+        '<button type="submit" class="gw-back gw-emailonly" data-sms="no">' + esc(no) + '</button>';
+    }
     function buildModal() {
       if (MODE === 'enter') STEPS = F.steps;
       else {
@@ -250,8 +258,7 @@
           '<h2 id="gwT' + i + '">' + esc(T(s.title)) + '</h2>' + (s.lede ? '<p class="gw-lede">' + esc(T(s.lede)) + '</p>' : '') +
           s.fields.map(fieldHtml).join('') +
           '<p class="gm-err" data-err="' + i + '" hidden></p>' +
-          '<button type="' + (last ? 'submit' : 'button') + '" class="btn btn-red gm-next"' + (last ? '' : ' data-next="' + i + '"') + '>' +
-          esc(last ? (MODE === 'enter' ? F.submit : MODE === 'waitlist' ? F.waitlist.submit : F.full.submit) : F.next) + '</button>' +
+          (last ? submitButtons() : '<button type="button" class="btn btn-red gm-next" data-next="' + i + '">' + esc(F.next) + '</button>') +
           (i ? '<button type="button" class="gw-back" data-back="' + i + '">' + esc(F.back) + '</button>' : '') + '</div>';
       });
       html += '<div class="gm-hp" aria-hidden="true"><label for="gwSite">Website</label><input id="gwSite" name="website" tabindex="-1" autocomplete="off"></div>' +
@@ -299,7 +306,7 @@
       p.ref = ATTR.ref || ''; p.landing = ATTR.landing || location.pathname; p.referrer = ATTR.referrer || '';
       p.first_touch = firstTouch();
       p.fbp = cookie('_fbp'); p.fbc = cookie('_fbc') || (ATTR.fbclid ? 'fb.1.' + Date.now() + '.' + ATTR.fbclid : '');
-      p.event_id = eventId; p.consent = F.consentVersion; p.consent_text = T(F.consent);
+      p.event_id = eventId; p.sms_consent = SMS; p.consent = F.consentVersion + ' | texts+calls: ' + SMS; p.consent_text = T(F.consent);
       p.page_url = location.href.split('#')[0].slice(0, 300);
       p.website = hp(); p.elapsed_ms = Date.now() - openedAt;
       return p;
@@ -354,8 +361,9 @@
         var last = STEPS.length - 1, bad = check(last), errEl = $('[data-err="' + last + '"]', m);
         errEl.textContent = bad; errEl.hidden = !bad;
         if (bad) return;
-        var btn = $('.gm-step[data-step="' + last + '"] button[type=submit]', m), label = btn.textContent;
-        btn.disabled = true; btn.textContent = F.sending;
+        var btn = (e.submitter && e.submitter.getAttribute('data-sms')) ? e.submitter : $('.gm-step[data-step="' + last + '"] button[type=submit]', m), label = btn.textContent;
+        SMS = btn.getAttribute('data-sms') === 'yes' ? 'yes' : 'no';
+        $$('button[type=submit]', m).forEach(function (x) { x.disabled = true; }); btn.textContent = F.sending;
         $('[data-err="send"]', m).hidden = true;
         if (hp() || (Date.now() - openedAt) < 3000) { setTimeout(function () { location.href = C.thanksPath; }, 600); return; } // bot: pretend
         var body = payload('full');
@@ -372,7 +380,7 @@
             var M = MODE === 'waitlist' ? F.waitlist : F.full;
             $('.gm-dialog', m).innerHTML = '<button type="button" class="gm-x" data-close aria-label="Close">&times;</button><h2>' + esc(M.doneHead) + '</h2><p class="gw-lede">' + esc(M.doneLede) + '</p>';
           }
-        }).catch(function () { btn.disabled = false; btn.textContent = label; $('[data-err="send"]', m).hidden = false; });
+        }).catch(function () { $$('button[type=submit]', m).forEach(function (x) { x.disabled = false; }); btn.textContent = label; $('[data-err="send"]', m).hidden = false; });
       });
     }
     function openModal(src) {
@@ -399,7 +407,6 @@
       var entry = null;
       try { entry = JSON.parse(sessionStorage.getItem('lbm_gw_entry') || 'null'); } catch (e) {}
       var h = $('#gwTyHead'); if (h) h.textContent = entry && entry.first ? T(C.thanks.head, { first: entry.first }) : C.thanks.headNoName;
-      if ($('#gwTySecond')) $('#gwTySecond').textContent = T(C.thanks.secondLede);
       if (entry && entry.status === 'entered') {
         var flag = 'lbm_gw_confirmed_' + entry.eventId;
         try { if (!localStorage.getItem(flag)) { push(EV.confirmed, { event_id: entry.eventId + '-cr' }); localStorage.setItem(flag, '1'); } } catch (e) {}
@@ -443,8 +450,31 @@
       }).join('');
     }
 
+    /* ---------------- booked-call page (Koalendar redirect) ---------------- */
+    if (PAGE === 'booked') {
+      var B = C.booked || {}, fr = $('#gwVsl');
+      if (fr) {
+        var u = String((C.vsl && C.vsl.url) || '').trim();
+        if (/^https:\/\//.test(u)) {
+          fr.innerHTML = /\.(mp4|webm)(\?|$)/i.test(u)
+            ? '<video controls playsinline preload="metadata" src="' + esc(u) + '"></video>'
+            : '<iframe src="' + esc(u) + '" title="' + esc(B.vslHead || 'Video') + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+        } else {
+          fr.innerHTML = '<div class="gw-vsl-ph"><span class="gw-play" aria-hidden="true">&#9654;</span><span>' + esc(B.vslPlaceholder || '') + '</span></div>';
+        }
+      }
+      if ($('#gwBkProof') && B.proof) $('#gwBkProof').innerHTML = B.proof.map(function (p) { return '<div class="ticket"><div class="admit">' + esc(p.admit) + '</div><div class="num">' + esc(p.num) + '</div><div class="lbl">' + esc(p.lbl) + '</div></div>'; }).join('');
+      var post = now() >= D.winner, ent = $('#gwBkEntrant'), pz = $('#gwBkPrize');
+      if (pz) pz.hidden = !post;
+      if (ent && !post && B.entrantLinePre) { ent.removeAttribute('data-k'); ent.textContent = T(B.entrantLinePre); }
+      if ($('#gwBkReady') && B.ready) $('#gwBkReady').innerHTML = B.ready.map(function (r) { return '<li>' + esc(T(r)) + '</li>'; }).join('');
+      // The real Schedule conversion (replaces thank-you.html as the Koalendar redirect). Once per session.
+      try { if (!sessionStorage.getItem('lbm_booked_fired')) { push('booking_completed', { booking_source: 'koalendar', utm_campaign: qs.get('utm_campaign') || '' }); sessionStorage.setItem('lbm_booked_fired', '1'); } } catch (e) { push('booking_completed', { booking_source: 'koalendar' }); }
+      doc.addEventListener('click', function (e) { var v = e.target.closest && e.target.closest('#gwVsl'); if (v) push('vsl_click', {}); });
+    }
+
     /* ---------------- boot ---------------- */
-    doc.title = PAGE === 'thanks' ? C.thanks.title : PAGE === 'rules' ? C.rules.title + ' | Logic Based Marketing' : C.page.title;
+    doc.title = PAGE === 'thanks' ? C.thanks.title : PAGE === 'rules' ? C.rules.title + ' | Logic Based Marketing' : PAGE === 'booked' ? ((C.booked && C.booked.title) || 'Your Call Is Booked') : C.page.title;
     if (MOCK) {
       var b = doc.createElement('div'); b.className = 'gw-stage';
       b.textContent = 'STAGING (mock): entries stay in this browser. Phase: ' + PH + (skew ? ' (clock override)' : '');
