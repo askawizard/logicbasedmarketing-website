@@ -1,0 +1,142 @@
+/* Giveaway 001 pages. Layered on lbm.css (palette, type, marquee, tickets, ledger, program, modal). */
+
+/* Hero additions */
+.gw-hero .marquee { max-width: 980px; }
+.gw-hero h1 .s2 { font-size: clamp(30px, 4.6vw, 56px); }
+.gw-hero h1 .s3 { font-size: clamp(30px, 5.4vw, 66px); }
+.gw-value { display: inline-block; margin: 22px auto 0; font-family: 'Rye', Georgia, serif; font-size: clamp(22px, 3vw, 34px); color: var(--gold-hi); line-height: 1.2; padding: 6px 18px; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); }
+.gw-value[hidden] { display: none; }
+.gw-hero .sub { margin-top: 18px; margin-bottom: 18px; }
+.gw-hero .note a, .gw-legal a { color: var(--gold-hi); }
+
+/* Countdown: four ticket cells */
+.gw-cd { margin: 6px auto 18px; }
+.gw-cd-label { font-style: italic; font-size: 18px; color: #f3dfc0; margin: 0 0 8px; }
+.paper .gw-cd-label { color: var(--ink); }
+.gw-cd-row { display: flex; justify-content: center; gap: 10px; }
+.gw-cd-cell { min-width: 74px; padding: 8px 6px 6px; background: linear-gradient(180deg, #f8e7b8, #ecd18f); color: var(--ink); border-radius: 4px; box-shadow: 0 0 0 2px var(--gold), 0 0 0 5px #2a0407; }
+.gw-cd-num { display: block; font-family: 'Rye', Georgia, serif; font-size: clamp(30px, 4.4vw, 46px); line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
+.gw-cd-unit { display: block; font-size: 13px; font-style: italic; margin-top: 4px; color: var(--velvet-2); }
+
+/* Live counter */
+.gw-counter { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px; margin: 0 auto 18px; font-weight: 700; font-size: 18px; color: var(--gold-hi); }
+.gw-counter[hidden] { display: none; }
+.gw-dot { color: var(--gold); font-weight: 400; }
+
+/* Value stack (ledger) */
+.gw-stack { max-width: 760px; margin: 26px auto 0; text-align: left; }
+.gw-stack .row { font-size: 17px; padding: 9px 0; }
+.gw-stack .row b { font-size: 19px; white-space: nowrap; }
+.gw-st-h { font-family: 'Rye', Georgia, serif; color: var(--red); font-size: 22px; margin: 16px 0 2px; }
+.gw-st-h:first-child { margin-top: 0; }
+.gw-stack .gw-total { margin-top: 10px; border-top: 3px double var(--ink); padding-top: 14px; }
+.gw-stack .gw-total span { font-weight: 700; }
+
+/* Program on velvet keeps its card stock */
+.gw-program { margin-top: 22px; }
+.gw-program .act h3 { font-size: 21px; }
+
+/* Second prize ticket */
+.gw-second { max-width: 620px; margin: 22px auto 0; padding: 30px 30px 26px; }
+.gw-second .num { white-space: normal; font-size: clamp(24px, 3vw, 34px); }
+.gw-second .lbl { font-size: 18px; }
+
+/* FAQ */
+.gw-faq { background: #fbf1d6; margin-top: 12px; box-shadow: 0 0 0 2px var(--ink); border-radius: 2px; }
+.gw-faq summary { cursor: pointer; list-style: none; padding: 14px 48px 14px 18px; font-weight: 700; font-size: 19px; position: relative; min-height: 44px; }
+.gw-faq summary::-webkit-details-marker { display: none; }
+.gw-faq summary::after { content: "\2605"; position: absolute; right: 18px; top: 13px; color: var(--red); transition: transform .2s; }
+.gw-faq[open] summary::after { transform: rotate(72deg); }
+.gw-faq p { padding: 0 18px 16px; font-size: 18px; }
+
+/* Legal line */
+.gw-legal { font-size: 14px; line-height: 1.55; max-width: 760px; margin: 18px auto 0; color: #f3dfc0; }
+.paper .gw-legal { color: #4a3a2e; }
+.paper .gw-legal a { color: var(--red); }
+
+/* Entry modal (extends .gm-modal / .gm-dialog from lbm.css) */
+html.gw-lock, html.gw-lock body { overflow: hidden; }
+.gw-dialog { max-width: 480px; max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+.gw-dialog h2 { margin-bottom: 10px; }
+.gw-dialog select, .gw-dialog textarea { width: 100%; font: inherit; font-size: 18px; padding: 11px 12px; border: 2px solid var(--ink); background: #fffaf0; border-radius: 3px; color: var(--ink); }
+.gw-dialog textarea { resize: vertical; min-height: 140px; line-height: 1.5; }
+.gw-dialog label { line-height: 1.35; }
+.gw-lede { font-size: 17px; line-height: 1.5; margin: 0 0 6px; }
+.gw-choice { border: 0; margin: 12px 0 0; padding: 0; }
+.gw-choice legend { font-weight: 700; font-size: 16px; margin-bottom: 6px; line-height: 1.35; }
+.gw-dialog .gw-opt { display: flex; align-items: center; gap: 10px; margin: 6px 0 0; padding: 10px 12px; min-height: 46px; border: 2px solid rgba(29,19,13,.35); border-radius: 4px; background: #fffaf0; font-weight: 400; font-size: 17px; cursor: pointer; }
+.gw-dialog .gw-opt input { width: 20px; height: 20px; flex: 0 0 auto; accent-color: var(--red); margin: 0; padding: 0; }
+.gw-dialog .gw-opt:has(input:checked) { border-color: var(--red); background: #fff3d6; box-shadow: inset 0 0 0 1px var(--red); }
+.gw-hint { font-size: 14px; font-style: italic; color: #5a463a; margin: 6px 0 0; display: flex; justify-content: space-between; gap: 10px; }
+.gw-chars { white-space: nowrap; font-style: normal; }
+.gw-back { display: block; margin: 10px auto 0; background: none; border: 0; font: inherit; font-size: 16px; color: var(--ink); text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0 16px; }
+.gw-dialog .gm-next:disabled { opacity: .7; cursor: wait; }
+
+/* Thank-you */
+.gw-ty .marquee h1 { font-family: 'Rye', Georgia, serif; font-weight: 400; font-size: clamp(34px, 5.6vw, 64px); color: var(--gold-hi); line-height: 1.1; margin: 8px 0 10px; text-shadow: 0 3px 0 #4f070c; }
+.gw-ty .marquee .lede { margin: 0 auto; color: #fff3d6; }
+.gw-claim .btn { margin-top: 18px; }
+.gw-claim .note { font-style: italic; font-size: 16px; margin-top: 12px; }
+.gw-share { max-width: 640px; margin: 18px auto 0; }
+.gw-linkrow { display: flex; gap: 8px; margin-top: 10px; }
+.gw-linkrow input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 11px 12px; border: 2px solid var(--ink); background: #fffaf0; border-radius: 3px; color: var(--ink); }
+.gw-linkrow .btn { padding: 12px 18px; font-size: 17px; white-space: nowrap; }
+.gw-sharebtns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+.gw-sharebtns a { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 20px; font-size: 17px; }
+.paper .btn-ghost { color: var(--velvet-2); box-shadow: inset 0 0 0 2px var(--velvet-2); background: transparent; }
+.paper .btn-ghost:hover { background: var(--velvet-2); color: var(--gold-hi); }
+.gw-full { background: var(--red); color: #fff3d6; text-align: center; padding: 10px 16px; font-weight: 700; }
+.gw-full[hidden] { display: none; }
+
+/* Rules page */
+.gw-rules { padding: 28px 0 40px; }
+.gw-rules h1 { font-size: clamp(30px, 4.2vw, 46px); margin: 4px 0 6px; }
+.gw-rules .updated { font-style: italic; font-size: 15px; margin-bottom: 18px; }
+.gw-rule { padding: 0; }
+.gw-rule h2 { font-size: 22px; margin: 22px 0 6px; }
+.gw-rule p { font-size: 17px; line-height: 1.6; margin: 0 0 10px; }
+
+/* Staging badge: mock mode only */
+.gw-stage { position: fixed; left: 8px; top: 74px; z-index: 300; background: #1a73e8; color: #fff; font: 700 12px/1.3 system-ui, sans-serif; padding: 6px 10px; border-radius: 4px; max-width: 260px; opacity: .92; pointer-events: none; }
+
+/* Phase visibility */
+[data-show-phase] { display: none; }
+body[data-phase="before"] [data-show-phase~="before"],
+body[data-phase="open"] [data-show-phase~="open"],
+body[data-phase="closed"] [data-show-phase~="closed"],
+body[data-phase="announced"] [data-show-phase~="announced"] { display: block; }
+
+@media (max-width: 880px) {
+  .gw-cd-cell { min-width: 64px; }
+  .gw-stack { padding: 26px 18px; }
+  .gw-stack .row { font-size: 16px; }
+  .gw-stack .row b { font-size: 17px; }
+}
+@media (max-width: 400px) {
+  .gw-cd-row { gap: 6px; }
+  .gw-cd-cell { min-width: 0; flex: 1; padding: 7px 2px 5px; }
+  .gw-cd-unit { font-size: 12px; }
+  .gw-linkrow { flex-direction: column; }
+  .gw-stack .row { flex-wrap: wrap; }
+  .gw-stack .row span::after { display: none; }
+}
+
+[data-cta][hidden] { display: none !important; }
+
+/* Value stack item lines */
+.gw-it { display: flex; flex-direction: column; min-width: 0; }
+.gw-it-n { font-weight: 700; font-size: 18px; line-height: 1.3; }
+.gw-it-d { font-size: 15px; line-height: 1.35; color: #5a463a; }
+.gw-stack .row { align-items: flex-end; }
+.gw-stack .row > span { min-width: 0; }
+.gw-it-v { font-family: 'Libre Caslon Text', Georgia, serif; font-weight: 700; }
+.gw-total b { color: var(--red); font-size: 30px !important; }
+body:not(.gw-ready) [data-k]:empty { visibility: hidden; }
+.gw-fine { font-size: 13px; line-height: 1.5; color: #5a463a; max-width: 680px; margin: 14px auto 0; text-align: center; }
+.velvet .gw-fine { color: #f1e2bd; }
+/* Program card sits on card stock even inside velvet sections: force ink text */
+.velvet .gw-program, .velvet .gw-program p, .velvet .gw-program h3, .velvet .gw-program .psub { color: var(--ink, #1d130d); }
+.gw-lock .gw-stage { display: none; }
+
+.gw-cd-num { font-family: 'Libre Caslon Text', Georgia, serif !important; font-weight: 700; }
+@media (min-width: 880px) { .gw-hero h1 .s2 { font-size: clamp(38px, 5.6vw, 72px); } }

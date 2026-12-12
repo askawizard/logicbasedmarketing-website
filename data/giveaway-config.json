@@ -1,0 +1,705 @@
+{
+  "_readme": "GIVEAWAY 001: THE ONE CONFIG. Every word, date, number and endpoint for giveaway.html, giveaway-thanks.html and giveaway-rules.html. Change copy here and only here. Key map + who owns what: Offer-Product/GIVEAWAY_001/02_TECH_RUNBOOK.md section 4. Tokens usable in any string: {{open}} {{close}} {{winner}} {{claim}} (long, Pacific), {{openShort}} {{closeShort}} {{winnerShort}} {{claimShort}}, {{grandPrize}} {{grandPrizeName}} {{secondPrize}} {{referralPrize}} {{totalValue}} {{arv}} {{cap}} {{sponsor}} {{sponsorEmail}} {{voidStates}}, and in HTML-allowed strings {{rulesLink}} {{privacyLink}}. No em dashes. Dollar figures allowed ONLY in valueStack (Tyler ruling 2026-12-12) and the Official Rules ARV.",
+  "_open_items": [
+    "TYLER: lbm-brand renamed 4 stack items to hide method (Drumroll, Curtain Call, Ad Build, Quick Answer) and rewrote 5 descriptions. Confirm or rename.",
+    "TYLER: spots-left line is OFF (page.counterLeft empty): compliance allows only one scarcity claim (one company per industry). Cap still enforced and in rule 6.",
+    "TYLER + LAWYER: the Runner-Up Credit's dollar amount ($4,500) is kept OFF the rules page per the no-prices ruling; the lawyer may need it stated in rule 8. Copy doc decision #6.",
+    "TYLER: clock times. Set: 12:00 AM PT open (coordinator 2026-12-12), 11:59 PM close, 12:00 PM draw, 11:59 PM claim.",
+    "TYLER: entry cap (cap). 400 is a placeholder from the Prime launch.",
+    "TYLER: referrer's prize (prizes.referral.name / arv).",
+    "TYLER: confirm the 18 item names + bonus 4 (valueStack).",
+    "TYLER: sponsor legal entity + mailing address for the rules.",
+    "LAWYER: whole rules block, consent wording, winner-costs fix (offer doc 7.3), credit wording (7.4), CT.",
+    "LAWYER (Tyler ruling 2026-12-12, Vegas first): eligibility is now businesses located in Clark County, Nevada only, void everywhere else (replaces void NY/FL). Confirm rules 1 and 5, residency vs business-location test, and the Nevada-only promotion rules."
+  ],
+  "id": "GIVEAWAY_001",
+  "slug": "giveaway-001",
+  "version": "2026-12-12-stage-3",
+  "timezone": "America/Los_Angeles",
+  "tzLabel": "Pacific Time",
+  "dates": {
+    "_note": "Dates LOCKED by Tyler 2026-12-12. Clock times = offer doc proposal, Tyler confirms.",
+    "open": "2027-01-05T00:00:00-08:00",
+    "close": "2027-01-12T23:59:00-08:00",
+    "winner": "2027-01-13T12:00:00-08:00",
+    "claim": "2027-01-20T23:59:00-08:00"
+  },
+  "api": {
+    "_note": "Live = the lbm-chatbot Worker with the giveaway routes added at launch (runbook step 3). On localhost, or any URL with ?gw_mock=1, the page runs in mock mode: entries stay in that browser, no network calls.",
+    "base": "https://lbm-chatbot.thewizard-dd8.workers.dev",
+    "enter": "/api/giveaway/enter",
+    "count": "/api/giveaway/count",
+    "mockHosts": [
+      "localhost",
+      "127.0.0.1"
+    ]
+  },
+  "bookingUrl": "https://koalendar.com/e/giveaway-call",
+  "rulesUrl": "/giveaway-rules.html",
+  "siteUrl": "https://logicbasedmarketing.com",
+  "landingPath": "/giveaway.html",
+  "thanksPath": "/giveaway-thanks.html",
+  "cap": 400,
+  "counter": {
+    "_note": "Real count only, from Mailchimp tag giveaway-001-entered via the Worker. 'N companies entered' shows once the count reaches showEnteredAt; 'spots left' shows whenever cap is set. null cap = no spots line.",
+    "refreshSeconds": 30,
+    "showEnteredAt": 25
+  },
+  "voidStates": "every location outside Clark County, Nevada",
+  "prizes": {
+    "grand": {
+      "name": "The Full Calendar Year",
+      "short": "a full year of B2B giveaways",
+      "line": "Four B2B giveaways for your company, one every quarter, run for you all year.",
+      "acts": [
+        {
+          "no": "Act I",
+          "t": "Quarter 1",
+          "d": "Your first giveaway. Your sales calendar fills with booked, qualified sales calls."
+        },
+        {
+          "no": "Act II",
+          "t": "Quarter 2",
+          "d": "Your second giveaway. A bigger list, a cheaper lead, another full week."
+        },
+        {
+          "no": "Act III",
+          "t": "Quarter 3",
+          "d": "Your third giveaway. Your sales team stays busy all quarter."
+        },
+        {
+          "no": "Act IV",
+          "t": "Quarter 4",
+          "d": "Your fourth giveaway. Next year's calendar is already filling."
+        }
+      ],
+      "arv": 18000,
+      "_arv_note": "Official Rules ARV = retail price, what the 1099 reports (offer doc 1). The $70,887 stack total is labeled 'value if bought separately'.",
+      "included": "Sponsor's planning, setup and management of four (4) B2B giveaway campaigns for the winner's company, one per calendar quarter, over twelve (12) months, plus the bonuses listed on the giveaway page.",
+      "notIncluded": "The winner's own advertising budget, the prizes the winner's company gives away in its campaigns, and the winner's own sales staff are not included."
+    },
+    "second": {
+      "name": "The Runner-Up Credit",
+      "label": "The Runner-Up Credit",
+      "line": "Every company that enters and doesn't win gets The Runner-Up Credit toward The Full Calendar Year.",
+      "claim": "Book your call by {{claimShort}}, 11:59 PM PT to claim it.",
+      "rulesLine": "Every eligible entrant who is not the Grand Prize winner will be offered a credit toward Sponsor's B2B giveaway services (the \"Runner-Up Credit\"), usable only on a call booked by the claim deadline. The Runner-Up Credit is a credit toward a purchase, not a prize, and has no cash value."
+    },
+    "referral": {
+      "on": true,
+      "name": "TODO TYLER: the referrer's prize",
+      "line": "Send your link to a business owner you know. If the company you send wins, you win too.",
+      "arv": null
+    }
+  },
+  "valueStack": {
+    "_note": "Tai Lopez 10-8 stack from 01_OFFER_AND_PROOF.md section 1. value = whole US dollars for the YEAR (core items x4 giveaways, ad build counted once). value null = shown as 'Included' (unpriced bonus). Total is computed by the page, never typed.",
+    "head": "Everything the winner gets.",
+    "lede": "Every value below is the low end of what the market charges for it. Four giveaways, item by item.",
+    "coreLabel": "The Main Show",
+    "bonusLabel": "The Bonus Acts",
+    "totalLabel": "Total value of the grand prize",
+    "includedLabel": "Priceless",
+    "heroLine": "A {{totalValue}} grand prize",
+    "core": [
+      {
+        "name": "The Spotlight Page",
+        "d": "Your giveaway's own show-bill page, built to pull entries",
+        "value": 8000
+      },
+      {
+        "name": "The Clean Hands Rules Kit",
+        "d": "Every giveaway runs clean, so the fine print never keeps you up at night",
+        "value": 8000
+      },
+      {
+        "name": "The Prize Picker",
+        "d": "A grand prize your buyers can't ignore, built around what you sell",
+        "value": 12000
+      },
+      {
+        "name": "The Judge's Table",
+        "d": "Your winner picked for you, every quarter",
+        "value": 11996
+      },
+      {
+        "name": "The Drumroll",
+        "d": "Buyers keep coming back until the doors close",
+        "value": 4000
+      },
+      {
+        "name": "The Curtain Call",
+        "d": "Your winner reveal, then a sales calendar that fills with booked calls",
+        "value": 4000
+      },
+      {
+        "name": "The Ad Build",
+        "d": "Your giveaway ads, built once and ready all year",
+        "value": 1975
+      },
+      {
+        "name": "The Ad Pilot",
+        "d": "Your ads run and watched every giveaway month",
+        "value": 3900
+      },
+      {
+        "name": "The Quick Answer",
+        "d": "Every new buyer lands on your calendar while they still want it",
+        "value": 3600
+      },
+      {
+        "name": "The Closer's Card",
+        "d": "One page your team reads on every call, so buyers say yes",
+        "value": 400
+      }
+    ],
+    "bonus": [
+      {
+        "name": "The Winner Film",
+        "d": "A film of your winner's reaction, every quarter",
+        "value": 400
+      },
+      {
+        "name": "The Nightly Scoreboard",
+        "d": "Entries, booked calls and cost per lead on your phone every night",
+        "value": 1228
+      },
+      {
+        "name": "The Referral Engine",
+        "d": "Your entrants send you their friends, all year",
+        "value": 2388
+      },
+      {
+        "name": "The Year-Round Follow-Up",
+        "d": "Buyers who say \"not yet\" hear from you in the month they said they'd be ready",
+        "value": 9000
+      },
+      {
+        "name": "Your Real Lead Cost",
+        "d": "Your true cost per lead, worked out for you",
+        "value": 0,
+        "label": "Priceless"
+      },
+      {
+        "name": "Your Industry, Locked",
+        "d": "One company per industry. No competitor of yours gets a giveaway from me all year",
+        "value": 0,
+        "label": "Priceless"
+      },
+      {
+        "name": "The Encore Guarantee",
+        "d": "I will cut your paid lead cost in half. If I don't, I work with you for free until I do.",
+        "value": 0,
+        "label": "Priceless"
+      },
+      {
+        "name": "The Encore Plan",
+        "d": "A report after every giveaway and next quarter's plan",
+        "value": 0,
+        "label": "Priceless"
+      }
+    ],
+    "fine": "Value if bought separately, at the low end of market rates. The Encore Guarantee is measured against your own cost per lead over the last 90 days. You bring the prize and the ad budget, and someone answers when buyers call."
+  },
+  "page": {
+    "title": "Win The Full Calendar Year: a $70,887 B2B Giveaway | Logic Based Marketing",
+    "navCta": "Enter Free",
+    "hero": {
+      "billing": "Tyler the Wizard, Master of Marketing, King of B2B Giveaways",
+      "presents": "PRESENTS:",
+      "s1": "The Greatest B2B Giveaways on Earth",
+      "s2": "Giveaway No. 001",
+      "s3": "Win The Full Calendar Year",
+      "sub": "One B2B company wins four giveaways, one every quarter, run for them all year. Win it, and four times this year you open your sales calendar on a Monday morning and find it full.",
+      "cta": "Enter Free",
+      "note": "Free to enter. Open to Las Vegas businesses. Your answer wins it."
+    },
+    "countdown": {
+      "beforeOpen": "Doors open in",
+      "open": "Entries close in",
+      "closed": "Entries are closed. The winner is announced in",
+      "announced": "The winner has been announced.",
+      "labels": [
+        "Days",
+        "Hours",
+        "Minutes",
+        "Seconds"
+      ]
+    },
+    "counterEntered": "{{n}} B2B companies entered",
+    "counterLeft": "",
+    "counterFull": "Every spot is taken.",
+    "prizeHead": "The grand prize: {{grandPrize}}.",
+    "prizeLede": "Four B2B giveaways for your company, one every quarter. Open your calendar on four Mondays this year and find it full, every slot a qualified buyer who already told you who they are and what they need.",
+    "secondHead": "Enter, and you walk away with something either way.",
+    "howHead": "How to win.",
+    "how": [
+      {
+        "no": "Act I",
+        "t": "Enter free",
+        "d": "Tell me about your company and answer one question in your own words. About five minutes."
+      },
+      {
+        "no": "Act II",
+        "t": "I judge every entry",
+        "d": "The best answer from the best-fit company wins. No luck, no random draw. Winner announced {{winnerShort}} at 12 PM PT."
+      },
+      {
+        "no": "Act III",
+        "t": "Everyone else gets a credit",
+        "d": "Every company that enters and doesn't win gets {{secondPrize}} toward The Full Calendar Year. Book your call by {{claimShort}} to claim it."
+      }
+    ],
+    "fitHead": "This is for the owner who keeps saying, \"We need more leads.\"",
+    "fitLede": "You're a fit if you have:",
+    "fit": [
+      "A sales team to handle a sales calendar packed full of qualified sales calls",
+      "Room for a flood of new buyers who already want what you sell",
+      "Someone who can close them, you or your team"
+    ],
+    "proofHead": "Every number here came from a real client.",
+    "proof": [
+      {
+        "admit": "B2B equipment seller",
+        "num": "150 calls",
+        "lbl": "qualified sales calls at $23 each. 2 sales reps booked solid in 2 hours."
+      },
+      {
+        "admit": "B2B real estate design agency",
+        "num": "$140 to $7",
+        "lbl": "per lead. 20 leads for the price of 1."
+      },
+      {
+        "admit": "B2B weighing scale company",
+        "num": "$100 to $8.50",
+        "lbl": "per lead, with 4x the leads."
+      },
+      {
+        "admit": "Air purifier brand",
+        "num": "$107,517 to $1,191,993",
+        "lbl": "in revenue, same number of days."
+      },
+      {
+        "admit": "Las Vegas entertainment business",
+        "num": "47 calls",
+        "lbl": "at $13.74 each on a $646 budget."
+      },
+      {
+        "admit": "Las Vegas entertainment business",
+        "num": "203 sign-ups",
+        "lbl": "in 7 days at $3.18 each."
+      }
+    ],
+    "referralHead": "Know a company that needs this?",
+    "faqHead": "Questions.",
+    "faq": [
+      {
+        "q": "What's the catch?",
+        "a": "I'm building more B2B case studies, and a year of giveaways for one company is the best show I can put on. You enter free. One company wins the year. Everyone else gets a credit they can use or ignore."
+      },
+      {
+        "q": "Is this real?",
+        "a": "Yes. The winner's name goes up on this page on {{winnerShort}}. I only contact the winner by phone and by email from {{sponsorEmail}}. I never contact winners over social media."
+      },
+      {
+        "q": "Do I have to buy anything?",
+        "a": "No. Free to enter, no purchase needed, and buying won't help you win. The winner pays nothing for the grand prize."
+      },
+      {
+        "q": "How is the winner picked?",
+        "a": "It's a contest of skill. I score every entry on fit and on your written answer, using the judging rules in the {{rulesLink}}, and a named judge makes the final pick. There's no random draw."
+      },
+      {
+        "q": "What if I don't win?",
+        "a": "You get {{secondPrize}} toward The Full Calendar Year. Book your call by {{claimShort}} to claim it. If it doesn't fit, ignore it."
+      },
+      {
+        "q": "We already have someone running our ads. Can we still enter?",
+        "a": "Yes. Keep them. The calendar fills either way, and your call doubles as a free second opinion on what you're paying per lead today."
+      },
+      {
+        "q": "What if my competitor enters?",
+        "a": "I only run one company per industry. If your competitor wins, your industry is closed for the year. That's the best reason to enter today."
+      },
+      {
+        "q": "Who can enter?",
+        "a": "Las Vegas businesses. The business needs a physical location in Clark County, Nevada. Owners, leaders and employees with the owner's OK, 18 or older, one entry per company. Details are in the {{rulesLink}}."
+      }
+    ],
+    "finalHead": "One company wins the year.",
+    "finalLede": "Entries close {{closeShort}} at 11:59 PM PT. Is it yours?",
+    "stickyCta": "Enter Free",
+    "legalLine": "Free to enter. No purchase needed. Buying won't improve your chances. This is a skill contest: every entry is judged on merit and there's no random draw. Open to Las Vegas businesses (Clark County, Nevada), entered by an owner or someone with the owner's consent, 18 or older. Entries close {{close}}. {{rulesLink}}",
+    "description": "Tyler the Wizard, King of B2B Giveaways, gives one B2B company four giveaways this year, a $70,887 grand prize. Free to enter. Entries close {{closeShort}}.",
+    "ogTitle": "One B2B company wins a full year of giveaways. $70,887 in value.",
+    "secondBody": "One company wins The Full Calendar Year. Every other company that enters gets The Runner-Up Credit toward it. Your credit is good until {{claimShort}} at 11:59 PM PT. Book your call to claim it.",
+    "mondayHead": "Picture your Monday.",
+    "mondayBody": "You open your sales calendar Monday morning, and it's full. Every slot is a qualified buyer who already told you who they are and what they need. They're waiting when you join. It runs all week. Your team stays busy all quarter. Next quarter, it happens again."
+  },
+  "form": {
+    "_note": "Data-driven: steps render in order. type = choice | text | email | tel | select | textarea. key = the field name sent to the Worker (see runbook section 5 for the Mailchimp mapping). The step with capture:true sends a partial contact (tag giveaway-001-started) the moment it's done. waitlistKeys = the only fields asked before doors open or after the cap. Consent is a disclosure line under the button, no checkboxes (Tyler, memory feedback_no_exposed_forms).",
+    "smsVerify": false,
+    "_smsVerify_note": "Tyler ruling 2026-12-10: text-code phone check ON. Needs a verify provider on the Worker (runbook 3.6). Until then false.",
+    "steps": [
+      {
+        "id": "timing",
+        "title": "Two quick taps.",
+        "fields": [
+          {
+            "key": "timing",
+            "type": "choice",
+            "label": "When do you need more booked sales calls?",
+            "opts": [
+              "This month",
+              "This quarter",
+              "This year",
+              "Just researching"
+            ]
+          },
+          {
+            "key": "still_want",
+            "type": "choice",
+            "label": "If you don't win, do you still want a giveaway this year?",
+            "opts": [
+              "Yes",
+              "No"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Who's entering?",
+        "capture": true,
+        "fields": [
+          {
+            "key": "name",
+            "type": "text",
+            "label": "Your name",
+            "ac": "name"
+          },
+          {
+            "key": "email",
+            "type": "email",
+            "label": "Email",
+            "ac": "email"
+          },
+          {
+            "key": "phone",
+            "type": "tel",
+            "label": "Phone",
+            "ac": "tel"
+          },
+          {
+            "key": "role",
+            "type": "choice",
+            "label": "You're entering as:",
+            "opts": [
+              "The owner",
+              "A leader, with my company's OK",
+              "An employee, with my company's OK"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "company",
+        "title": "Tell me about your company.",
+        "fields": [
+          {
+            "key": "company",
+            "type": "text",
+            "label": "Company name",
+            "ac": "organization"
+          },
+          {
+            "key": "city_zip",
+            "type": "text",
+            "label": "Business city or ZIP",
+            "hint": "This one is for Las Vegas businesses.",
+            "ac": "off",
+            "area": "clark"
+          },
+          {
+            "key": "industry",
+            "type": "select",
+            "label": "Industry",
+            "placeholder": "Pick your industry",
+            "source": "industries"
+          },
+          {
+            "key": "size",
+            "type": "choice",
+            "label": "How many people work there?",
+            "opts": [
+              "Just me",
+              "2 to 10",
+              "11 to 50",
+              "51 or more"
+            ]
+          },
+          {
+            "key": "sales_team",
+            "type": "choice",
+            "label": "How many people sell?",
+            "opts": [
+              "Just me",
+              "2 to 3",
+              "4 to 10",
+              "11 or more"
+            ]
+          },
+          {
+            "key": "cpl",
+            "type": "choice",
+            "label": "What do you pay per lead today?",
+            "opts": [
+              "Under $25",
+              "$25 to $75",
+              "$75 to $150",
+              "$150 to $300",
+              "Over $300",
+              "Not sure"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "answers",
+        "title": "Your answer wins it.",
+        "fields": [
+          {
+            "key": "problem",
+            "type": "textarea",
+            "label": "What's your biggest lead problem right now?",
+            "hint": "A sentence or two, in your own words.",
+            "min": 15,
+            "max": 500,
+            "rows": 3
+          },
+          {
+            "key": "answer",
+            "type": "textarea",
+            "label": "In your own words: if your sales calendar filled with qualified sales calls every quarter this year, what would that change for your company?",
+            "hint": "This is the answer I judge. Specific beats long.",
+            "min": 40,
+            "max": 1000,
+            "rows": 6
+          }
+        ]
+      }
+    ],
+    "waitlistKeys": [
+      "name",
+      "email",
+      "phone"
+    ],
+    "next": "Next",
+    "back": "Back",
+    "submit": "Enter the Giveaway",
+    "err": "Please answer each question on this step.",
+    "errEmail": "Please use a real email.",
+    "errPhone": "Please add a phone number we can text.",
+    "errShort": "Please write a little more.",
+    "waitlist": {
+      "title": "Doors open {{openShort}}.",
+      "lede": "Leave your details and I'll tell you the minute they open.",
+      "submit": "Tell Me When It Opens",
+      "doneHead": "You're on the list.",
+      "doneLede": "I'll text and email you the minute the doors open."
+    },
+    "full": {
+      "title": "Every spot is taken.",
+      "lede": "Leave your details and you're first in line for the next giveaway.",
+      "submit": "Put Me First in Line",
+      "doneHead": "You're first in line.",
+      "doneLede": "I'll text and email you before the next giveaway opens to anyone else."
+    },
+    "sending": "Sending...",
+    "sendErr": "Something went wrong. Please try again in a minute.",
+    "stepLabel": "Step {{n}} of {{total}}",
+    "consent": "By entering, you agree to the {{rulesLink}} and that Logic Based Marketing may email, call and text you about this giveaway, your credit and our offers, including with automated systems, AI and AI-generated or prerecorded voice. Consent isn't required to enter or buy. Msg and data rates may apply. Reply STOP to opt out. {{privacyLink}}",
+    "consentVersion": "email+call+text, AI/prerecorded voice, giveaway-001 rules + publicity, v2026-12-12",
+    "outOfArea": {
+      "title": "This one is for Las Vegas businesses.",
+      "lede": "Want to hear when we come to your city?",
+      "yes": "Yes, Tell Me",
+      "no": "No thanks",
+      "doneHead": "You're on the list.",
+      "doneLede": "When a giveaway opens near you, you'll hear first."
+    },
+    "_area_note": "Tyler ruling 2026-12-12: Vegas first. Field city_zip with area:'clark' runs the Clark County check (ZIP 89002-89199 minus non-Clark ZIPs, or a Clark County city name) when leaving its step. Outside: soft message, optional opt-in sends stage 'out_of_area' (Worker tags OUT_OF_AREA, no entry). The Worker repeats the check server side."
+  },
+  "thanks": {
+    "title": "You're In | Giveaway No. 001",
+    "head": "You're in, {{first}}.",
+    "headNoName": "You're in.",
+    "sub": "Your entry for {{grandPrize}} is locked in. The winner is announced {{winnerShort}} at 12 PM PT.",
+    "secondHead": "Your credit is already waiting.",
+    "secondLede": "{{secondLine}} Book your call now and it's held for you. If you win the year, you still get the year.",
+    "creditAdmit": "Your credit",
+    "navCta": "Claim My Credit",
+    "bookCta": "Book Your Call to Claim It",
+    "bookNote": "Claim it by {{claimShort}}, 11:59 PM PT. Pick any open time. About 15 minutes on Google Meet.",
+    "countdownHead": "The winner is announced in",
+    "shareHead": "Send it to a business owner you know.",
+    "shareLede": "{{referralLine}}",
+    "shareLinkLabel": "Your personal link",
+    "copy": "Copy My Link",
+    "copied": "Copied",
+    "email": "Email",
+    "text": "Text",
+    "linkedin": "LinkedIn",
+    "shareSubject": "Win a full year of B2B giveaways",
+    "shareBody": "One B2B company wins four giveaways this year, free to enter, closes {{closeShort}}: {{link}}",
+    "noEntry": "Haven't entered yet? Enter first, then come back for your link.",
+    "fullNotice": "Every spot was taken before your entry came in. You're first in line for the next giveaway.",
+    "antiScam": "I only contact the winner by phone and email. Never over social media."
+  },
+  "sponsor": "Logic Based Marketing (Tyler Sass)",
+  "sponsorAddress": "2601 South Grand Canyon Dr, Apt. 1127, Las Vegas, NV 89117",
+  "sponsorEmail": "tyler@logicbasedmarketing.com",
+  "rules": {
+    "_note": "DRAFT for the lawyer (GIVEAWAY_KB/05 must-haves + offer doc section 7). Rules cannot change once entries open.",
+    "title": "Official Rules: Giveaway No. 001",
+    "updated": "Draft of 2026-12-12. These rules cannot change once entries open.",
+    "sections": [
+      {
+        "h": "1. No purchase necessary",
+        "p": [
+          "NO PURCHASE NECESSARY TO ENTER OR WIN. A purchase will not improve your chances of winning. Open only to businesses located in Clark County, Nevada. Void everywhere else and where prohibited."
+        ]
+      },
+      {
+        "h": "2. Sponsor",
+        "p": [
+          "{{sponsor}}, {{sponsorAddress}} (\"Sponsor\")."
+        ]
+      },
+      {
+        "h": "3. Type of promotion",
+        "p": [
+          "Giveaway No. 001 (the \"Contest\") is a skill contest. The winner is picked on the merit of the entry and the written answer, judged by the published criteria in Section 7. There is no random drawing or random step at any stage."
+        ]
+      },
+      {
+        "h": "4. Entry period",
+        "p": [
+          "The Contest begins {{open}} and ends {{close}} (the \"Entry Period\"). Sponsor's clock is the official clock."
+        ]
+      },
+      {
+        "h": "5. Eligibility",
+        "p": [
+          "Open to individuals 18 or older who enter on behalf of a business located in Clark County, Nevada (the Las Vegas metro area), and who own that business or have the owner's permission to enter. The business must have a physical location in Clark County, Nevada, at the time of entry. Sponsor may ask for proof of the business address.",
+          "Not open to Sponsor, its employees and contractors, their immediate families and households, or any company Sponsor currently provides giveaway services to. Void outside Clark County, Nevada and where prohibited."
+        ]
+      },
+      {
+        "h": "6. How to enter",
+        "p": [
+          "Visit {{siteUrl}}{{landingPath}} during the Entry Period, open the entry form, and complete every required question, including a written answer to \"If your sales calendar filled with qualified sales calls every quarter this year, what would that change for your company?\". Entries may also come from Sponsor's Facebook and Instagram lead forms during the Entry Period; those entries must include the same written answer.",
+          "Limit: one (1) entry per company and one (1) entry per person. Extra entries from the same company or person are disqualified. Entries made with bots, scripts or false information are void. Entries must be received by the end of the Entry Period. Sponsor is not responsible for lost, late or incomplete entries.",
+          "If the number of entries reaches {{cap}} before the end of the Entry Period, the entry form closes early and later entries are not accepted."
+        ]
+      },
+      {
+        "h": "7. Judging",
+        "p": [
+          "Sponsor will judge all eligible entries on or about {{winner}} using these criteria and weights: (a) the written answer: clarity, specificity and how well it shows what a full sales calendar would change for the company, 40%; (b) fit: the company has a sales team that can handle a calendar full of qualified sales calls, 40%; (c) readiness: the company's stated timing and lead problem, 20%.",
+          "Sponsor may use software, including artificial intelligence, to help read and score entries. A named human judge makes every final decision from the five highest-scoring entries using the same published criteria. Ties are broken by the highest score on criterion (a), then criterion (b). Judges' decisions are final."
+        ]
+      },
+      {
+        "h": "8. Prizes",
+        "p": [
+          "One (1) Grand Prize: {{grandPrizeName}}. {{grandIncluded}} {{grandNotIncluded}} Approximate retail value (ARV): {{arv}}. The figure of {{totalValue}} shown on the giveaway page is the value of the items if bought separately, not the ARV.",
+          "Total ARV of all prizes: {{totalArv}}.",
+          "The Grand Prize must be used within twelve (12) months of the winner's confirmation. It has no cash value, cannot be transferred or exchanged for cash, and Sponsor may substitute a prize of equal or greater value. Receiving the Grand Prize does not require any purchase.",
+          "{{referralRule}}",
+          "{{secondRule}}"
+        ]
+      },
+      {
+        "h": "9. Winner notification",
+        "p": [
+          "The potential winner will be contacted by email and phone on or about {{winner}} and must respond within forty-eight (48) hours and sign an affidavit of eligibility, a liability release and, where lawful, a publicity release, plus an IRS Form W-9, within five (5) days. If a potential winner cannot be reached, does not respond or is found ineligible, the prize is forfeited and Sponsor may award it to the next-highest-scoring eligible entry."
+        ]
+      },
+      {
+        "h": "10. Publicity and recording",
+        "p": [
+          "Except where prohibited by law, the winner agrees that Sponsor may use the winner's name, company name, city, state, likeness, voice and statements about the Contest for advertising and promotion without further pay. Calls with the winner may be recorded; every recorded call is announced as recorded at the start."
+        ]
+      },
+      {
+        "h": "11. Taxes",
+        "p": [
+          "The winner is solely responsible for all taxes on the prize. Sponsor will issue an IRS Form 1099-MISC for the ARV where required."
+        ]
+      },
+      {
+        "h": "12. Release and limits of liability",
+        "p": [
+          "By entering, entrants agree to these Official Rules and to Sponsor's decisions, and release Sponsor from any liability arising from the Contest or any prize. Sponsor may cancel, change or suspend the Contest if fraud, technical failure or any other cause beyond its control affects it, and in that case may judge the eligible entries received before the event."
+        ]
+      },
+      {
+        "h": "13. Social platforms",
+        "p": [
+          "This Contest is in no way sponsored, endorsed or administered by, or associated with, Facebook, Instagram, Meta, LinkedIn, Google or YouTube. Entrants release each of them from any liability. Sharing, tagging or posting is never required to enter or win."
+        ]
+      },
+      {
+        "h": "14. Privacy and contact",
+        "p": [
+          "Information collected is used to run the Contest and as described in Sponsor's Privacy Policy at {{siteUrl}}/privacy.html. Consent to calls and texts is not required to enter. Reply STOP to any text to opt out."
+        ]
+      },
+      {
+        "h": "15. Disputes",
+        "p": [
+          "These rules are governed by the laws of the State of Nevada. Any dispute will be resolved individually, without class action, in the state or federal courts located in Clark County, Nevada."
+        ]
+      },
+      {
+        "h": "16. Winner's name",
+        "p": [
+          "For the winner's name, email {{sponsorEmail}} with the subject \"Giveaway No. 001 Winner\" within sixty (60) days after {{winner}}."
+        ]
+      }
+    ]
+  },
+  "tracking": {
+    "_note": "dataLayer event names. GTM maps them to GA4 + Meta (runbook section 7). Nothing is hardcoded in the HTML.",
+    "events": {
+      "view": "giveaway_view",
+      "formOpen": "form_open",
+      "formStep": "form_step",
+      "submit": "lead_submit",
+      "booking": "booking_click",
+      "share": "share_click",
+      "confirmed": "giveaway_entry_confirmed",
+      "countdownEnd": "giveaway_countdown_end"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "clickKeys": [
+      "fbclid",
+      "gclid",
+      "li_fat_id"
+    ],
+    "defaultCampaign": "giveaway_001"
+  },
+  "footer": {
+    "tagline": "The Greatest B2B Giveaways on Earth. A tribute to P.T. Barnum, the Godfather of Giveaways.",
+    "disc": "Results referenced on this site reflect specific client engagements. Individual results vary. Prize values are what the items cost if bought separately."
+  },
+  "rulesLinkText": "Official Rules (Las Vegas businesses only)",
+  "eligibleArea": "Las Vegas businesses (Clark County, Nevada)"
+}
