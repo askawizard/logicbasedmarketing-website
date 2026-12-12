@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lbm.css?v=20261209g">
-<link rel="stylesheet" href="/assets/giveaway.css?v=20261212c">
+<link rel="stylesheet" href="/assets/giveaway.css?v=20261212f">
 </head>
 <body data-page="landing">
 <!-- Google Tag Manager (noscript) -->
@@ -86,23 +86,21 @@
   </div>
 </section>
 
-<section class="paper" id="second">
-  <div class="wrap center">
-    <h2 class="poster" data-k="page.secondHead"></h2>
-    <div class="ticket gw-second">
-      <div class="admit">Everyone else who enters</div>
-      <div class="num" data-k="prizes.second.label"></div>
-      <div class="lbl" data-k="page.secondBody"></div>
-    </div>
-  </div>
-</section>
-
 <section class="velvet" id="how">
   <div class="wrap center">
     <h2 class="poster" data-k="page.howHead"></h2>
     <div class="program gw-program"><div id="gwHow"></div></div>
     <div class="gw-cd" data-countdown="phase"></div>
     <p><button type="button" class="btn btn-red" data-cta="how">Enter Free</button></p>
+  </div>
+</section>
+
+<section class="paper" id="judges">
+  <div class="wrap center">
+    <h2 class="poster" data-k="page.judges.head"></h2>
+    <p class="lede" data-k="page.judges.lede"></p>
+    <div class="gw-judges" id="gwJudges"></div>
+    <p class="gw-judges-note" data-kh="page.judges.note"></p>
   </div>
 </section>
 
@@ -170,7 +168,7 @@
   if (sessionStorage.getItem('lbmCurtain')) { document.body.classList.add('open','seen'); } else { sessionStorage.setItem('lbmCurtain','1'); requestAnimationFrame(function () { setTimeout(function () { document.body.classList.add('open'); }, 150); }); }
 </script>
 <script src="/data/cpl_industries.js"></script>
-<script src="/assets/giveaway.js?v=20261212e"></script>
+<script src="/assets/giveaway.js?v=20261212f"></script>
 <script src="/abandon-tracking.js" defer></script>
 </body>
 </html>

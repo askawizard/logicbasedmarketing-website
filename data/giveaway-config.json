@@ -6,11 +6,12 @@
     "TYLER + LAWYER: the Runner-Up Credit's dollar amount ($4,500) is kept OFF the rules page per the no-prices ruling; the lawyer may need it stated in rule 8. Copy doc decision #6.",
     "TYLER: clock times. Set: 12:00 AM PT open (coordinator 2026-12-12), 11:59 PM close, 12:00 PM draw, 11:59 PM claim.",
     "TYLER: entry cap (cap). 400 is a placeholder from the Prime launch.",
-    "TYLER: referrer's prize (prizes.referral.name / arv).",
     "TYLER: confirm the 18 item names + bonus 4 (valueStack).",
     "TYLER: sponsor legal entity + mailing address for the rules.",
     "LAWYER: whole rules block, consent wording, winner-costs fix (offer doc 7.3), credit wording (7.4), CT.",
-    "LAWYER (Tyler ruling 2026-12-12, Vegas first): eligibility is now businesses located in Clark County, Nevada only, void everywhere else (replaces void NY/FL). Confirm rules 1 and 5, residency vs business-location test, and the Nevada-only promotion rules."
+    "LAWYER (Tyler ruling 2026-12-12, Vegas first): eligibility is now businesses located in Clark County, Nevada only, void everywhere else (replaces void NY/FL). Confirm rules 1 and 5, residency vs business-location test, and the Nevada-only promotion rules.",
+    "TYLER (2026-12-12 rulings applied): referrer prize = A Second Full Calendar Year, ARV $18,000, total ARV $36,000. Decide: may the referrer's company be in the SAME industry as the winner (conflicts with one company per industry)?",
+    "LAWYER: rule 7 now describes nine AI judge personas + Tyler as named human judge from the top 5; rule 8 adds the Referral Prize, its ARV and odds. Consent line no longer mentions the credit (version bumped)."
   ],
   "id": "GIVEAWAY_001",
   "slug": "giveaway-001",
@@ -87,9 +88,10 @@
     },
     "referral": {
       "on": true,
-      "name": "TODO TYLER: the referrer's prize",
-      "line": "Send your link to a business owner you know. If the company you send wins, you win too.",
-      "arv": null
+      "name": "A Second Full Calendar Year",
+      "line": "Send your link to a Las Vegas business owner you know. If their company wins the year, you win a full year too.",
+      "arv": 18000,
+      "rulesLine": "Referral Prize: if the Grand Prize winner entered through an eligible entrant's personal referral link, that referring entrant wins one (1) Referral Prize: A Second Full Calendar Year, the same services described for the Grand Prize, for the referring entrant's own company (ARV: {{referralArv}}). The referring entrant must be eligible under Section 5 and must meet the notification and release terms in Section 9. Only one Referral Prize is awarded, and only if the Grand Prize winner entered through a referral link. Referrals are never part of the judging score."
     }
   },
   "valueStack": {
@@ -182,7 +184,7 @@
       },
       {
         "name": "Your Industry, Locked",
-        "d": "One company per industry. No competitor of yours gets a giveaway from me all year",
+        "d": "One company per industry. No competitor of yours in Las Vegas gets a giveaway from me all year",
         "value": 0,
         "label": "Priceless"
       },
@@ -212,7 +214,7 @@
       "s3": "Win The Full Calendar Year",
       "sub": "One B2B company wins four giveaways, one every quarter, run for them all year. Win it, and four times this year you open your sales calendar on a Monday morning and find it full.",
       "cta": "Enter Free",
-      "note": "Free to enter. Open to Las Vegas businesses. Your answer wins it."
+      "note": "One company wins the year. Many will enter, many will win. Free to enter, open to Las Vegas businesses."
     },
     "countdown": {
       "beforeOpen": "Doors open in",
@@ -231,7 +233,6 @@
     "counterFull": "Every spot is taken.",
     "prizeHead": "The grand prize: {{grandPrize}}.",
     "prizeLede": "Four B2B giveaways for your company, one every quarter. Open your calendar on four Mondays this year and find it full, every slot a qualified buyer who already told you who they are and what they need.",
-    "secondHead": "Enter, and you walk away with something either way.",
     "howHead": "How to win.",
     "how": [
       {
@@ -241,13 +242,18 @@
       },
       {
         "no": "Act II",
-        "t": "I judge every entry",
-        "d": "The best answer from the best-fit company wins. No luck, no random draw. Winner announced {{winnerShort}} at 12 PM PT."
+        "t": "Nine judges score it",
+        "d": "Nine AI judges, each built to think like a Las Vegas owner, score every entry: your answer 40%, fit 40%, readiness 20%. No luck, no random draw."
       },
       {
         "no": "Act III",
-        "t": "Everyone else gets a credit",
-        "d": "Every company that enters and doesn't win gets {{secondPrize}} toward The Full Calendar Year. Book your call by {{claimShort}} to claim it."
+        "t": "I pick the winner",
+        "d": "The five highest scores land on my desk. I pick the one company that wins the year and announce it {{winnerShort}} at 12 PM PT."
+      },
+      {
+        "no": "Act IV",
+        "t": "Many will win",
+        "d": "Every company that enters and doesn't win the year gets {{secondPrize}} toward The Full Calendar Year. Book your call by {{claimShort}} to claim it."
       }
     ],
     "fitHead": "This is for the owner who keeps saying, \"We need more leads.\"",
@@ -290,7 +296,7 @@
         "lbl": "in 7 days at $3.18 each."
       }
     ],
-    "referralHead": "Know a company that needs this?",
+    "referralHead": "Send in the winner. You win a year too.",
     "faqHead": "Questions.",
     "faq": [
       {
@@ -307,7 +313,7 @@
       },
       {
         "q": "How is the winner picked?",
-        "a": "It's a contest of skill. I score every entry on fit and on your written answer, using the judging rules in the {{rulesLink}}, and a named judge makes the final pick. There's no random draw."
+        "a": "It's a contest of skill. Nine AI judges score every entry on your written answer, your fit and your readiness, using the criteria and weights in the {{rulesLink}}. The five highest scores come to me, and I pick the winner. There's no random draw."
       },
       {
         "q": "What if I don't win?",
@@ -319,7 +325,7 @@
       },
       {
         "q": "What if my competitor enters?",
-        "a": "I only run one company per industry. If your competitor wins, your industry is closed for the year. That's the best reason to enter today."
+        "a": "I only run one company per industry in Las Vegas. If your competitor wins, your industry is closed for the year. That's the best reason to enter today."
       },
       {
         "q": "Who can enter?",
@@ -327,14 +333,57 @@
       }
     ],
     "finalHead": "One company wins the year.",
-    "finalLede": "Entries close {{closeShort}} at 11:59 PM PT. Is it yours?",
+    "finalLede": "Many will enter, many will win. Is the year yours? Entries close {{closeShort}} at 11:59 PM PT.",
     "stickyCta": "Enter Free",
     "legalLine": "Free to enter. No purchase needed. Buying won't improve your chances. This is a skill contest: every entry is judged on merit and there's no random draw. Open to Las Vegas businesses (Clark County, Nevada), entered by an owner or someone with the owner's consent, 18 or older. Entries close {{close}}. {{rulesLink}}",
     "description": "Tyler the Wizard, King of B2B Giveaways, gives one B2B company four giveaways this year, a $70,887 grand prize. Free to enter. Entries close {{closeShort}}.",
     "ogTitle": "One B2B company wins a full year of giveaways. $70,887 in value.",
-    "secondBody": "One company wins The Full Calendar Year. Every other company that enters gets The Runner-Up Credit toward it. Your credit is good until {{claimShort}} at 11:59 PM PT. Book your call to claim it.",
     "mondayHead": "Picture your Monday.",
-    "mondayBody": "You open your sales calendar Monday morning, and it's full. Every slot is a qualified buyer who already told you who they are and what they need. They're waiting when you join. It runs all week. Your team stays busy all quarter. Next quarter, it happens again."
+    "mondayBody": "You open your sales calendar Monday morning, and it's full. Every slot is a qualified buyer who already told you who they are and what they need. They're waiting when you join. It runs all week. Your team stays busy all quarter. Next quarter, it happens again.",
+    "judges": {
+      "head": "Meet the nine judges.",
+      "lede": "Nine made-up characters, all AI, each built to think like a Las Vegas owner you'd know. Every score they give counts.",
+      "note": "Every judge scores every entry on the same criteria and weights in the {{rulesLink}}. The top five come to me, and I pick the winner.",
+      "list": [
+        {
+          "name": "Iron Earl",
+          "who": "Sold heavy equipment off a Vegas lot for thirty years."
+        },
+        {
+          "name": "Dusty",
+          "who": "The trailer dealer who knows which month buyers show up."
+        },
+        {
+          "name": "Ray",
+          "who": "Runs a fleet of HVAC trucks through every Vegas summer."
+        },
+        {
+          "name": "Gloria",
+          "who": "Built a salon from one chair to a full book."
+        },
+        {
+          "name": "Vince",
+          "who": "The sales manager who wants every lead called back in five minutes."
+        },
+        {
+          "name": "The Ledger",
+          "who": "A CFO who trusts the math and nothing else."
+        },
+        {
+          "name": "Nico",
+          "who": "The marketer who asks who the buyer is and what they want."
+        },
+        {
+          "name": "Hank",
+          "who": "The business club president who knows every owner in town."
+        },
+        {
+          "name": "The Ringmaster",
+          "who": "An old-time showman who asks if your story would pull a crowd."
+        }
+      ],
+      "_note": "Tyler ruling 2026-12-12: judging = game show. Must match Offer-Product/GIVEAWAY_001/judges/judges.json. Made-up AI characters, no real people."
+    }
   },
   "form": {
     "_note": "Data-driven: steps render in order. type = choice | text | email | tel | select | textarea. key = the field name sent to the Worker (see runbook section 5 for the Mailchimp mapping). The step with capture:true sends a partial contact (tag giveaway-001-started) the moment it's done. waitlistKeys = the only fields asked before doors open or after the cap. Consent is a disclosure line under the button, no checkboxes (Tyler, memory feedback_no_exposed_forms).",
@@ -481,7 +530,7 @@
             "key": "answer",
             "type": "textarea",
             "label": "In your own words: if your sales calendar filled with qualified sales calls every quarter this year, what would that change for your company?",
-            "hint": "This is the answer I judge. Specific beats long.",
+            "hint": "This is the answer the judges score. Specific beats long.",
             "min": 40,
             "max": 1000,
             "rows": 6
@@ -518,8 +567,8 @@
     "sending": "Sending...",
     "sendErr": "Something went wrong. Please try again in a minute.",
     "stepLabel": "Step {{n}} of {{total}}",
-    "consent": "By entering, you agree to the {{rulesLink}} and that Logic Based Marketing may email, call and text you about this giveaway, your credit and our offers, including with automated systems, AI and AI-generated or prerecorded voice. Consent isn't required to enter or buy. Msg and data rates may apply. Reply STOP to opt out. {{privacyLink}}",
-    "consentVersion": "email+call+text, AI/prerecorded voice, giveaway-001 rules + publicity, v2026-12-12",
+    "consent": "By entering, you agree to the {{rulesLink}} and that Logic Based Marketing may email, call and text you about this giveaway and our offers, including with automated systems, AI and AI-generated or prerecorded voice. Consent isn't required to enter or buy. Msg and data rates may apply. Reply STOP to opt out. {{privacyLink}}",
+    "consentVersion": "email+call+text, AI/prerecorded voice, giveaway-001 rules + publicity, v2026-12-12b",
     "outOfArea": {
       "title": "This one is for Las Vegas businesses.",
       "lede": "Want to hear when we come to your city?",
@@ -542,7 +591,7 @@
     "bookCta": "Book Your Call to Claim It",
     "bookNote": "Claim it by {{claimShort}}, 11:59 PM PT. Pick any open time. About 15 minutes on Google Meet.",
     "countdownHead": "The winner is announced in",
-    "shareHead": "Send it to a business owner you know.",
+    "shareHead": "Send it to a Las Vegas business owner you know.",
     "shareLede": "{{referralLine}}",
     "shareLinkLabel": "Your personal link",
     "copy": "Copy My Link",
@@ -551,7 +600,7 @@
     "text": "Text",
     "linkedin": "LinkedIn",
     "shareSubject": "Win a full year of B2B giveaways",
-    "shareBody": "One B2B company wins four giveaways this year, free to enter, closes {{closeShort}}: {{link}}",
+    "shareBody": "Thought of you. One Las Vegas business wins four B2B giveaways this year, free to enter. Closes {{closeShort}}: {{link}}",
     "noEntry": "Haven't entered yet? Enter first, then come back for your link.",
     "fullNotice": "Every spot was taken before your entry came in. You're first in line for the next giveaway.",
     "antiScam": "I only contact the winner by phone and email. Never over social media."
@@ -606,8 +655,9 @@
       {
         "h": "7. Judging",
         "p": [
-          "Sponsor will judge all eligible entries on or about {{winner}} using these criteria and weights: (a) the written answer: clarity, specificity and how well it shows what a full sales calendar would change for the company, 40%; (b) fit: the company has a sales team that can handle a calendar full of qualified sales calls, 40%; (c) readiness: the company's stated timing and lead problem, 20%.",
-          "Sponsor may use software, including artificial intelligence, to help read and score entries. A named human judge makes every final decision from the five highest-scoring entries using the same published criteria. Ties are broken by the highest score on criterion (a), then criterion (b). Judges' decisions are final."
+          "All eligible entries will be judged on or about {{winner}} using these criteria and weights: (a) the written answer: clarity, specificity and how well it shows what a full sales calendar would change for the company, 40%; (b) fit: the company has a sales team that can handle a calendar full of qualified sales calls, 40%; (c) readiness: the company's stated timing and lead problem, 20%.",
+          "Scoring panel: Sponsor uses nine artificial intelligence judges. Each is a fictional character described on the giveaway page, not a real person. Each AI judge scores every eligible entry from 1 to 100, using only the information in the entry: the judge scores criteria (a), (b) and (c) from 1 to 100 each and weights them as above, so the judge's score is 40% of (a), plus 40% of (b), plus 20% of (c). An entry's panel score is the average of the nine judges' scores, out of 100. A judge's character affects only the wording of its comments, never the criteria or weights. Referrals have no effect on any score.",
+          "Final decision: Sponsor's named human judge, Tyler Sass, reviews the five entries with the highest panel scores and selects the winner from those five using the same published criteria. Ties in panel score are broken by the highest average score on criterion (a), then criterion (b); a tie that still remains is decided by the human judge on the published criteria. The human judge's decision is final. Sponsor may publish the judges' scores and comments for a finalist who signs a publicity release."
         ]
       },
       {
@@ -617,6 +667,7 @@
           "Total ARV of all prizes: {{totalArv}}.",
           "The Grand Prize must be used within twelve (12) months of the winner's confirmation. It has no cash value, cannot be transferred or exchanged for cash, and Sponsor may substitute a prize of equal or greater value. Receiving the Grand Prize does not require any purchase.",
           "{{referralRule}}",
+          "Odds: the Grand Prize is awarded on skill. The odds of winning depend on the number and quality of eligible entries received. The odds of winning the Referral Prize depend on whether the Grand Prize winner entered through your referral link.",
           "{{secondRule}}"
         ]
       },

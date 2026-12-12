@@ -140,3 +140,11 @@ body:not(.gw-ready) [data-k]:empty { visibility: hidden; }
 
 .gw-cd-num { font-family: 'Libre Caslon Text', Georgia, serif !important; font-weight: 700; }
 @media (min-width: 880px) { .gw-hero h1 .s2 { font-size: clamp(38px, 5.6vw, 72px); } }
+
+/* Meet the judges (Tyler ruling 2026-12-12: nine AI judges, game show) */
+.gw-judges { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; max-width: 1040px; margin: 22px auto 0; text-align: left; }
+.gw-judge { position: relative; background: #fbf1d6; box-shadow: 0 0 0 2px var(--ink, #1d130d); border-radius: 2px; padding: 16px 18px 14px; }
+.gw-judge h3 { margin: 0 44px 4px 0; font-family: 'Libre Caslon Text', Georgia, serif; font-weight: 700; font-size: 23px; line-height: 1.25; text-wrap: balance; color: var(--ink, #1d130d); }
+.gw-judge p { margin: 0; font-size: 17px; line-height: 1.5; }
+.gw-ai { position: absolute; top: 12px; right: 12px; font: 700 12px/1 'Libre Caslon Text', Georgia, serif; letter-spacing: .08em; color: #fbe08a; background: #4f070c; border: 1px solid #e0a32a; border-radius: 2px; padding: 5px 7px; }
+.gw-judges-note { max-width: 760px; margin: 18px auto 0; font-size: 17px; font-style: italic; }

@@ -62,8 +62,9 @@
       siteUrl: C.siteUrl, landingPath: C.landingPath, rulesUrl: C.rulesUrl, bookingUrl: C.bookingUrl,
       grandIncluded: C.prizes.grand.included, grandNotIncluded: C.prizes.grand.notIncluded,
       secondRule: C.prizes.second.rulesLine,
+      referralArv: refArv ? money(refArv) : 'TODO',
       referralRule: C.prizes.referral.on
-        ? 'Referral Prize: if the Grand Prize winner entered through an eligible entrant\'s personal referral link, that referring entrant wins ' + C.prizes.referral.name + ' (ARV: ' + (refArv ? money(refArv) : 'TODO') + '). Referrals are never part of the judging score.'
+        ? (C.prizes.referral.rulesLine || ('Referral Prize: if the Grand Prize winner entered through an eligible entrant\'s personal referral link, that referring entrant wins ' + C.prizes.referral.name + ' (ARV: ' + (refArv ? money(refArv) : 'TODO') + '). Referrals are never part of the judging score.'))
         : ''
     };
     var HTMLTOK = {
@@ -188,6 +189,8 @@
       if ($('#gwProof')) $('#gwProof').innerHTML = C.page.proof.map(function (p) { return '<div class="ticket"><div class="admit">' + esc(p.admit) + '</div><div class="num">' + esc(p.num) + '</div><div class="lbl">' + esc(p.lbl) + '</div></div>'; }).join('');
       if ($('#gwFaq')) $('#gwFaq').innerHTML = C.page.faq.map(function (f) { return '<details class="gw-faq"><summary>' + esc(T(f.q)) + '</summary><p>' + H(f.a) + '</p></details>'; }).join('');
       if (!C.prizes.referral.on) $$('[data-referral]').forEach(function (el) { el.hidden = true; });
+      var jg = $('#gwJudges'), J = C.page.judges;
+      if (jg && J && J.list) jg.innerHTML = J.list.map(function (j) { return '<div class="gw-judge"><span class="gw-ai">AI</span><h3>' + esc(j.name) + '</h3><p>' + esc(j.who) + '</p></div>'; }).join('');
     }
 
     /* ---------------- entry modal (built from config.form.steps) ---------------- */
