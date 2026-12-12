@@ -17,7 +17,7 @@
   ],
   "id": "GIVEAWAY_001",
   "slug": "giveaway-001",
-  "version": "2026-12-12-stage-4-funnel-ruling",
+  "version": "2026-12-13-phone-first",
   "timezone": "America/Los_Angeles",
   "tzLabel": "Pacific Time",
   "dates": {
@@ -53,27 +53,27 @@
     "grand": {
       "name": "A Year of Giveaways",
       "short": "a full year of B2B giveaways",
-      "line": "Four B2B giveaways for your company, one every quarter, run for you all year.",
+      "line": "Four B2B giveaways, one every quarter, run for you.",
       "acts": [
         {
           "no": "Act I",
           "t": "Quarter 1",
-          "d": "Your first giveaway. Your sales calendar fills with booked, qualified sales calls."
+          "d": "Monday morning, your calendar's full of qualified buyers."
         },
         {
           "no": "Act II",
           "t": "Quarter 2",
-          "d": "Your second giveaway. A bigger list, a cheaper lead, another full week."
+          "d": "A bigger list, a cheaper lead, another full week."
         },
         {
           "no": "Act III",
           "t": "Quarter 3",
-          "d": "Your third giveaway. Your sales team stays busy all quarter."
+          "d": "Your sales team stays booked all quarter."
         },
         {
           "no": "Act IV",
           "t": "Quarter 4",
-          "d": "Your fourth giveaway. Next year's calendar is already filling."
+          "d": "Next year's calendar is already filling."
         }
       ],
       "arv": 18000,
@@ -93,7 +93,7 @@
     "referral": {
       "on": true,
       "name": "A Second Year of Giveaways",
-      "line": "Send your link to a Las Vegas business owner you know. If their company wins the year, you win a full year too.",
+      "line": "Refer a Las Vegas business with your link. If they win the year, you win a year too.",
       "arv": 18000,
       "rulesLine": "Referral Prize: each eligible entrant receives a personal referral link. If the Grand Prize winner's entry was submitted through that link, as shown in Sponsor's entry records at the time of entry, the entrant who owns the link wins one (1) Referral Prize: A Second Year of Giveaways, the same services described for the Grand Prize, for that entrant's own company (ARV: {{referralArv}}). The two companies must be different and unaffiliated (no common owner), and no one may refer their own company. The referring entrant must be eligible under Section 5, must have entered during the Entry Period, and must meet Section 9. Only one Referral Prize is awarded, and only if the Grand Prize winner entered through a referral link. The Referral Prize is not judged on skill. Whether it is awarded depends on which entry wins the Grand Prize. Referrals never affect any score."
     },
@@ -104,128 +104,151 @@
   },
   "valueStack": {
     "_note": "Tai Lopez 10-8 stack from 01_OFFER_AND_PROOF.md section 1. value = whole US dollars for the YEAR (core items x4 giveaways, ad build counted once). value null = shown as 'Included' (unpriced bonus). Total is computed by the page, never typed. Legal review 2026-12-12: every dollar value needs a market source on file; The Prize Picker shows 'Included'. Total now $58,887.",
-    "head": "Everything the winner gets.",
-    "lede": "Every value below is the low end of what the market charges for it. Four giveaways, item by item.",
+    "head": "Everything the winner gets, run for you.",
+    "lede": "Low-end market value, item by item, for all four giveaways.",
     "coreLabel": "The Main Show",
     "bonusLabel": "The Bonus Acts",
-    "totalLabel": "Total value of the grand prize",
+    "totalLabel": "Total value",
     "includedLabel": "Priceless",
-    "heroLine": "A {{totalValue}} grand prize",
+    "heroLine": "",
     "core": [
       {
         "name": "The Spotlight Page",
-        "d": "Your giveaway's own show-bill page, built to pull entries",
-        "value": 8000
+        "d": "Your giveaway's own show-bill page",
+        "value": 8000,
+        "plain": "Your giveaway page, built"
       },
       {
         "name": "The Clean Hands Rules Kit",
-        "d": "Every giveaway runs clean, so the fine print never keeps you up at night",
-        "value": 8000
+        "d": "Fine print handled, every giveaway",
+        "value": 8000,
+        "plain": "Official rules, written for you"
       },
       {
         "name": "The Prize Picker",
-        "d": "A grand prize your buyers can't ignore, built around what you sell",
+        "d": "A grand prize your buyers can't ignore",
         "value": 0,
         "label": "Included",
-        "_note": "No dollar value until a market source exists (legal review 2026-12-12 SHOULD FIX 1)."
+        "plain": "Your prize, chosen with you"
       },
       {
         "name": "The Judge's Table",
         "d": "Your winner picked for you, every quarter",
-        "value": 11996
+        "value": 11996,
+        "plain": "Your winner judged, every quarter"
       },
       {
         "name": "The Drumroll",
-        "d": "Buyers keep coming back until the doors close",
-        "value": 4000
+        "d": "Buyers keep coming back until doors close",
+        "value": 4000,
+        "plain": "Follow-ups until doors close"
       },
       {
         "name": "The Curtain Call",
-        "d": "Your winner reveal, then a sales calendar that fills with booked calls",
-        "value": 4000
+        "d": "Your winner reveal, then booked calls",
+        "value": 4000,
+        "plain": "Your winner reveal"
       },
       {
         "name": "The Ad Build",
-        "d": "Your giveaway ads, built once and ready all year",
-        "value": 1975
+        "d": "Your giveaway ads, built once for the year",
+        "value": 1975,
+        "plain": "Your giveaway ads, built"
       },
       {
         "name": "The Ad Pilot",
-        "d": "Your ads run and watched every giveaway month",
-        "value": 3900
+        "d": "Your ads run and watched every giveaway",
+        "value": 3900,
+        "plain": "Your ads, run and watched"
       },
       {
         "name": "The Quick Answer",
-        "d": "Every new buyer lands on your calendar while they still want it",
-        "value": 3600
+        "d": "New buyers booked while they still want it",
+        "value": 3600,
+        "plain": "Buyers booked fast"
       },
       {
         "name": "The Closer's Card",
-        "d": "One page your team reads on every call, so buyers say yes",
-        "value": 400
-      }
-    ],
-    "bonus": [
-      {
-        "name": "The Winner Film",
-        "d": "A film of your winner's reaction, every quarter",
-        "value": 400
-      },
-      {
-        "name": "The Nightly Scoreboard",
-        "d": "Entries, booked calls and cost per lead on your phone every night",
-        "value": 1228
-      },
-      {
-        "name": "The Referral Engine",
-        "d": "Your entrants send you their friends, all year",
-        "value": 2388
-      },
-      {
-        "name": "The Year-Round Follow-Up",
-        "d": "Buyers who say \"not yet\" hear from you in the month they said they'd be ready",
-        "value": 9000
-      },
-      {
-        "name": "Your Real Lead Cost",
-        "d": "Your true cost per lead, worked out for you",
-        "value": 0,
-        "label": "Priceless"
+        "d": "One page your team reads so buyers say yes",
+        "value": 400,
+        "plain": "A one-page call script"
       },
       {
         "name": "Your Industry, Locked",
-        "d": "One company per industry wins a giveaway year. No other Las Vegas company in your industry wins a year of giveaways from me this year",
+        "d": "No Vegas rival in your industry gets a year",
         "value": 0,
-        "label": "Priceless"
+        "label": "Priceless",
+        "keep": true,
+        "plain": "Your industry, locked"
       },
       {
         "name": "The Encore Guarantee",
         "d": "I will cut your paid lead cost in half. If I don't, I work with you for free until I do.",
         "value": 0,
-        "label": "Priceless"
+        "label": "Priceless",
+        "keep": true,
+        "plain": "The Encore Guarantee",
+        "f": "Measured against your own cost per lead over the last 90 days."
+      }
+    ],
+    "bonus": [
+      {
+        "name": "The Winner Film",
+        "d": "Your winner's reaction on film, every quarter",
+        "value": 400,
+        "plain": "A video of your winner"
+      },
+      {
+        "name": "The Nightly Scoreboard",
+        "d": "Entries, calls and lead cost, every night",
+        "value": 1228,
+        "plain": "Your results, texted nightly"
+      },
+      {
+        "name": "The Referral Engine",
+        "d": "Entrants send you their friends all year",
+        "value": 2388,
+        "plain": "Entrants refer their friends"
+      },
+      {
+        "name": "The Year-Round Follow-Up",
+        "d": "\"Not yet\" buyers hear from you when ready",
+        "value": 9000,
+        "plain": "Follow-up for \"not yet\" buyers"
+      },
+      {
+        "name": "Your Real Lead Cost",
+        "d": "Your true cost per lead, worked out",
+        "value": 0,
+        "label": "Priceless",
+        "plain": "Your true cost per lead"
       },
       {
         "name": "The Encore Plan",
-        "d": "A report after every giveaway and next quarter's plan",
+        "d": "A report and next quarter's plan, every time",
         "value": 0,
-        "label": "Priceless"
+        "label": "Priceless",
+        "plain": "A report and next quarter's plan"
       }
     ],
-    "fine": "Value if bought separately, at the low end of market rates. The Encore Guarantee is measured against your own cost per lead over the last 90 days. You bring the prize and the ad budget, and someone answers when buyers call. Full terms in your agreement.",
-    "disclosure": "One grand prize. Approximate retail value {{arv}}; {{totalValue}} is the value of the items if bought separately. Odds depend on the number and quality of entries. Every prize, including the referral prize and second-place prizes, is in the {{rulesLink}}."
+    "fine": "Value if bought separately, at low-end market rates. The Encore Guarantee is measured against your own cost per lead over the last 90 days. You bring the prize and the ad budget, and someone answers when buyers call.",
+    "disclosure": "One grand prize. Retail value for the Official Rules (ARV): {{arv}}. {{totalValue}} is the total value if bought separately. Odds depend on the number and quality of entries. Every prize, including referral and second-place prizes, is in the {{rulesLink}}.",
+    "bonusToggle": "See the {{n}} bonuses"
   },
   "page": {
-    "title": "Win A Year of Giveaways: $58,887 in value | Logic Based Marketing",
+    "title": "Win A Year of B2B Giveaways | Logic Based Marketing",
     "navCta": "Enter Free",
     "hero": {
       "billing": "Tyler the Wizard, Master of Marketing, King of B2B Giveaways",
       "presents": "PRESENTS:",
       "s1": "The Greatest B2B Giveaways on Earth",
-      "s2": "Giveaway No. 001",
+      "s2": "",
       "s3": "Win A Year of Giveaways",
-      "sub": "One B2B company wins four giveaways, one every quarter, run for them all year. Win it, and four times this year you open your sales calendar on a Monday morning and find it full.",
+      "sub": "Four B2B giveaways, one every quarter, run for you. Your sales calendar fills all year.",
       "cta": "Enter Free",
-      "note": "One company wins the year. Many will enter, many will win. Free to enter, open to Las Vegas businesses."
+      "note": "One winner takes the year. Refer a business: if they win, you win a year too. Many will enter, many will win.",
+      "proof": "One giveaway: 150 qualified sales calls at $23 each. 2 reps booked solid in 2 hours.",
+      "pays": "You bring the prize (something you already sell), an ad budget of any size, and someone to take the calls. I run the rest."
     },
     "countdown": {
       "beforeOpen": "Doors open in",
@@ -242,33 +265,34 @@
     "counterEntered": "{{n}} B2B companies entered",
     "counterLeft": "",
     "counterFull": "Every spot is taken.",
-    "prizeHead": "The grand prize: {{grandPrize}}.",
-    "prizeLede": "Four B2B giveaways for your company, one every quarter. Open your calendar on four Mondays this year and find it full, every slot a qualified buyer who already told you who they are and what they need.",
+    "prizeHead": "Four quarters. Four full sales calendars.",
+    "prizeLede": "You open your calendar Monday morning, and it's full. Every quarter, all year.",
     "howHead": "How to win.",
     "how": [
       {
         "no": "Act I",
         "t": "Enter free",
-        "d": "Tell me about your company and answer one question in your own words. About five minutes."
+        "d": "Answer one question in your own words. Free, about five minutes.",
+        "q": "If your sales calendar filled with qualified sales calls every quarter this year, what would that change for your company?"
       },
       {
         "no": "Act II",
         "t": "Nine judges score it",
-        "d": "Nine AI judges, each built to think like a Las Vegas owner, score every entry: your answer 40%, fit 40%, readiness 20%. No luck, no random draw."
+        "d": "Nine AI judges score every entry (answer 40%, fit 40%, readiness 20%) and narrow it to a top five."
       },
       {
         "no": "Act III",
         "t": "I pick the winner",
-        "d": "The five highest scores land on my desk. I pick the one company that wins the year and announce it {{winnerShort}} at 12 PM PT."
+        "d": "I pick the winner from those five. Announced {{winnerShort}} at 12 PM PT. No random draw."
       },
       {
         "no": "Act IV",
         "t": "Every entry gets a free AI audit",
-        "d": "I show you my estimate of what your business could save with AI over the next 12 months, and I'll reach out after the winner is announced {{winnerShort}} to set it up. On the same call I'll show you how we could work together. You never have to buy."
+        "d": "What AI could save you in 12 months. Free, win or lose."
       }
     ],
     "fitHead": "This is for the owner who keeps saying, \"We need more leads.\"",
-    "fitLede": "You're a fit if you have:",
+    "fitLede": "",
     "fit": [
       "A sales team to handle a sales calendar packed full of qualified sales calls",
       "Room for a flood of new buyers who already want what you sell",
@@ -278,8 +302,8 @@
     "proof": [
       {
         "admit": "B2B equipment seller",
-        "num": "150 calls",
-        "lbl": "qualified sales calls at $23 each. 2 sales reps booked solid in 2 hours."
+        "num": "150 qualified calls",
+        "lbl": "at $23 each. 2 reps booked solid in 2 hours."
       },
       {
         "admit": "B2B real estate design agency",
@@ -292,116 +316,126 @@
         "lbl": "per lead, with 4x the leads."
       },
       {
-        "admit": "Air purifier brand",
-        "num": "$107,517 to $1,191,993",
-        "lbl": "in revenue, same number of days."
-      },
-      {
         "admit": "Las Vegas entertainment business",
-        "num": "47 calls",
+        "num": "47 sales calls",
         "lbl": "at $13.74 each on a $646 budget."
       },
       {
         "admit": "Las Vegas entertainment business",
         "num": "203 sign-ups",
         "lbl": "in 7 days at $3.18 each."
+      },
+      {
+        "admit": "Air purifier brand",
+        "num": "$107,517 to $1,191,993",
+        "lbl": "in revenue, same number of days."
       }
     ],
-    "referralHead": "Send in the winner. You win a year too.",
+    "referralHead": "",
     "faqHead": "Questions.",
     "faq": [
       {
         "q": "What's the catch?",
-        "a": "I'm building more B2B case studies, and a year of giveaways for one company is the best show I can put on. You enter free. One company wins the year. Everyone who enters gets a free AI audit."
+        "a": "I'm building B2B case studies, and a winner makes the best show. One winner takes the year, and every entry gets a free AI audit."
       },
       {
         "q": "Is this real?",
-        "a": "Yes. The winner's name goes up on this page on {{winnerShort}}. I only contact the winner by phone and by email from {{sponsorEmail}}. I never contact winners over social media."
+        "a": "Yes. The winner is announced here {{winnerShort}}. I only contact winners by phone and from {{sponsorEmail}}, never over social media."
       },
       {
         "q": "Do I have to buy anything?",
-        "a": "No. Free to enter, no purchase needed, and buying won't help you win. The winner pays nothing for the grand prize."
+        "a": "No. Free to enter, buying won't help you win, and the winner pays nothing for the grand prize."
+      },
+      {
+        "q": "If I win, what do I pay for?",
+        "a": "The prize you give away (something you already sell), your ad budget (any size; one client ran on $646) and someone to take the calls. I run the giveaway, free."
       },
       {
         "q": "How is the winner picked?",
-        "a": "It's a contest of skill. Nine AI judges score every entry on your written answer, your fit and your readiness, using the criteria and weights in the {{rulesLink}}. The five highest scores come to me, and I pick the winner. There's no random draw."
+        "a": "It's a skill contest, no random draw. Nine AI judges score every entry using the {{rulesLink}}, and I pick the winner from the top five."
       },
       {
         "q": "What's the free AI audit?",
-        "a": "I go through your business and show you my estimate of everything you could save with AI over the next 12 months. Every company that enters gets one, and it has no effect on judging. I'll reach out after the winner is announced {{winnerShort}} to set it up. On the same call I'll show you how we could work together. You never have to buy."
+        "a": "My estimate of what AI could save you in 12 months. No charge, win or lose. On the call I'll show how we could work together; you never have to buy."
       },
       {
-        "q": "What if I don't win?",
-        "a": "You still get your free AI audit, and I'll reach out after the winner is announced to set it up. Every prize is listed in the {{rulesLink}}."
-      },
-      {
-        "q": "We already have someone running our ads. Can we still enter?",
-        "a": "Yes. Keep them. The calendar fills either way, and your free AI audit shows you my estimate of what else you could stop paying for."
+        "q": "We already run ads. Can we still enter?",
+        "a": "Yes, keep them. Your free AI audit shows what else you could stop paying for."
       },
       {
         "q": "What if my competitor enters?",
-        "a": "One company per industry wins the year. If your competitor wins it, they get the year in your industry, and you don't. That's the best reason to enter today."
+        "a": "One company per industry gets the year. If your competitor wins, they hold your industry all year, so enter."
       },
       {
         "q": "Who can enter?",
-        "a": "Las Vegas businesses. The business needs a physical location in Clark County, Nevada. Owners, leaders and employees with the owner's OK, 18 or older, one entry per company. Details are in the {{rulesLink}}."
+        "a": "Las Vegas businesses with a location in Clark County, Nevada. Owners, or staff with the owner's OK, 18 or older, one entry per company. Details in the {{rulesLink}}."
       }
     ],
-    "finalHead": "One company wins the year.",
-    "finalLede": "Many will enter, many will win. Is the year yours? Entries close {{closeShort}} at 11:59 PM PT.",
+    "finalHead": "One winner takes the year.",
+    "finalLede": "Refer a business: if they win, you win a year too. Entries close {{closeShort}} at 11:59 PM PT.",
     "stickyCta": "Enter Free",
-    "legalLine": "Free to enter. No purchase needed. Buying won't improve your chances. This is a skill contest: every entry is judged on merit and there's no random draw. Open to Las Vegas businesses (Clark County, Nevada), entered by an owner or someone with the owner's consent, 18 or older. Entries close {{close}}. {{rulesLink}}",
-    "description": "Tyler the Wizard, King of B2B Giveaways, gives one Las Vegas business four B2B giveaways this year. Win A Year of Giveaways: $58,887 in value. Free to enter. Entries close {{closeShort}}.",
-    "ogTitle": "Win A Year of Giveaways: $58,887 in value. One Las Vegas business wins four B2B giveaways this year.",
-    "mondayHead": "Picture your Monday.",
-    "mondayBody": "You open your sales calendar Monday morning, and it's full. Every slot is a qualified buyer who already told you who they are and what they need. They're waiting when you join. It runs all week. Your team stays busy all quarter. Next quarter, it happens again.",
+    "legalLine": "Free to enter. No purchase needed, and buying won't improve your chances. Skill contest judged on merit, no random draw. Open to Las Vegas businesses (Clark County, Nevada), entered by the owner or with the owner's consent, 18 or older. Entries close {{close}}. {{rulesLink}}",
+    "description": "Tyler the Wizard, King of B2B Giveaways, gives away a year of B2B giveaways. One winner takes the year. Refer a business: if they win, you win a year too. Free for Las Vegas businesses. Closes {{closeShort}}.",
+    "ogTitle": "Win A Year of Giveaways: four B2B giveaways for one Las Vegas business.",
+    "mondayHead": "",
+    "mondayBody": "",
     "judges": {
       "head": "Meet the nine judges.",
-      "lede": "Nine made-up characters, all AI, each built to think like a Las Vegas owner you'd know. Every score they give counts.",
-      "note": "Every judge scores every entry on the same criteria and weights in the {{rulesLink}}. The top five come to me, and I pick the winner.",
+      "lede": "Nine made-up AI characters, each built to think like a Vegas owner.",
+      "note": "Same criteria for every entry, in the {{rulesLink}}.",
       "list": [
         {
           "name": "Iron Earl",
-          "who": "Sold heavy equipment off a Vegas lot for thirty years."
+          "who": "Sold heavy equipment off a Vegas lot for thirty years.",
+          "tag": "Sold heavy equipment 30 years"
         },
         {
           "name": "Dusty",
-          "who": "The trailer dealer who knows which month buyers show up."
+          "who": "The trailer dealer who knows which month buyers show up.",
+          "tag": "Trailer dealer, knows the season"
         },
         {
           "name": "Ray",
-          "who": "Runs a fleet of HVAC trucks through every Vegas summer."
+          "who": "Runs a fleet of HVAC trucks through every Vegas summer.",
+          "tag": "Runs HVAC trucks in Vegas heat"
         },
         {
           "name": "Gloria",
-          "who": "Built a salon from one chair to a full book."
+          "who": "Built a salon from one chair to a full book.",
+          "tag": "Salon owner, full book"
         },
         {
           "name": "Vince",
-          "who": "The sales manager who wants every lead called back in five minutes."
+          "who": "The sales manager who wants every lead called back in five minutes.",
+          "tag": "Wants every lead called fast"
         },
         {
           "name": "The Ledger",
-          "who": "A CFO who trusts the math and nothing else."
+          "who": "A CFO who trusts the math and nothing else.",
+          "tag": "CFO who trusts only math"
         },
         {
           "name": "Nico",
-          "who": "The marketer who asks who the buyer is and what they want."
+          "who": "The marketer who asks who the buyer is and what they want.",
+          "tag": "Marketer: who's the buyer?"
         },
         {
           "name": "Hank",
-          "who": "The business club president who knows every owner in town."
+          "who": "The business club president who knows every owner in town.",
+          "tag": "Knows every owner in town"
         },
         {
           "name": "The Ringmaster",
-          "who": "An old-time showman who asks if your story would pull a crowd."
+          "who": "An old-time showman who asks if your story would pull a crowd.",
+          "tag": "Showman: will it pull a crowd?"
         }
       ],
       "_note": "Tyler ruling 2026-12-12: judging = game show. Must match Offer-Product/GIVEAWAY_001/judges/judges.json. Made-up AI characters, no real people."
     },
     "audit": {
-      "line": "Every entry gets a free AI audit: my estimate of what your business could save with AI over the next 12 months."
-    }
+      "line": "Every entry gets a free AI audit: what AI could save you in 12 months. No charge, win or lose."
+    },
+    "prizePays": "You bring the prize (something you already sell), an ad budget of any size, and someone to take the calls. I run the rest."
   },
   "form": {
     "_note": "Data-driven: steps render in order. type = choice | text | email | tel | select | textarea. key = the field name sent to the Worker (see runbook section 5 for the Mailchimp mapping). The step with capture:true sends a partial contact (tag giveaway-001-started) the moment it's done. waitlistKeys = the only fields asked before doors open or after the cap. Consent is a disclosure line under the button, no checkboxes (Tyler, memory feedback_no_exposed_forms).",
@@ -410,7 +444,7 @@
     "steps": [
       {
         "id": "timing",
-        "title": "Two quick taps.",
+        "title": "Two quick questions.",
         "fields": [
           {
             "key": "timing",
@@ -433,7 +467,7 @@
             ]
           }
         ],
-        "lede": "Four quick steps, about five minutes. Every entry gets a free AI audit."
+        "lede": "Five quick steps, about five minutes. Every entry gets a free AI audit."
       },
       {
         "id": "contact",
@@ -494,7 +528,13 @@
             "label": "Industry",
             "placeholder": "Pick your industry",
             "source": "industries"
-          },
+          }
+        ]
+      },
+      {
+        "id": "team",
+        "title": "Three quick taps.",
+        "fields": [
           {
             "key": "size",
             "type": "choice",
@@ -605,10 +645,10 @@
     "submitEmail": "Enter, Email Only"
   },
   "thanks": {
-    "title": "You're In | Giveaway No. 001",
+    "title": "You're In | Logic Based Marketing",
     "head": "You're in, {{first}}.",
     "headNoName": "You're in.",
-    "sub": "Your entry for {{grandPrize}} is locked in. The winner is announced {{winnerShort}} at 12 PM PT. Watch your inbox that day.",
+    "sub": "You're entered for {{grandPrize}}. The winner is announced {{winnerShort}} at 12 PM PT.",
     "navCta": "See the Grand Prize",
     "countdownHead": "The winner is announced in",
     "shareHead": "Send in the winner. You win a year too.",
@@ -627,10 +667,13 @@
     "auditHead": "Your entry comes with a free AI audit.",
     "auditAdmit": "Every entry gets one",
     "auditNum": "Free AI Audit",
-    "auditLbl": "My estimate of what your business could save with AI over the next 12 months.",
-    "auditNote": "I'll reach out after the winner is announced {{winnerShort}} to set it up. It has no effect on judging. On the same call I'll show you how we could work together. You never have to buy.",
+    "auditLbl": "What AI could save your business in 12 months.",
+    "auditNote": "I'll set it up after {{winnerShort}}. It won't affect judging, and you never have to buy.",
     "prizeLink": "See everything the winner gets",
-    "_note": "Tyler funnel ruling 2026-12-12 night: no booking and no credit on this page. Free AI audit ticket + grand prize link + referral share. Booking opens only after the reveal (e18)."
+    "_note": "Tyler funnel ruling 2026-12-12 night: no booking and no credit on this page. Free AI audit ticket + grand prize link + referral share. Booking opens only after the reveal (e18).",
+    "headNoEntry": "You're one step away.",
+    "subNoEntry": "Enter free first, then come back here for your referral link.",
+    "navCtaEntered": "Get My Link"
   },
   "sponsor": "Logic Based Marketing (Tyler Sass)",
   "sponsorAddress": "2601 South Grand Canyon Dr, Apt. 1127, Las Vegas, NV 89117",
@@ -638,7 +681,17 @@
   "rules": {
     "_note": "DRAFT for the lawyer (GIVEAWAY_KB/05 must-haves + offer doc section 7). Rules cannot change once entries open.",
     "title": "Official Rules: Giveaway No. 001",
-    "updated": "Draft of 2026-12-12. These rules cannot change once entries open.",
+    "updated": "Effective January 5, 2027. These rules cannot change once entries open.",
+    "summaryHead": "The short version",
+    "summary": [
+      "Free to enter. No purchase needed, and buying won't help you win.",
+      "Open to businesses in Clark County, Nevada. 18 or older, the owner or with the owner's OK. One entry per company.",
+      "Enter {{openShort}} through {{closeShort}} at 11:59 PM PT.",
+      "Skill contest, no random draw. Nine AI judges score every entry: answer 40%, fit 40%, readiness 20%. Tyler picks the winner from the top five.",
+      "One winner takes A Year of Giveaways (ARV {{arv}}). Refer a business: if they win, you win a year too (ARV {{referralArv}}).",
+      "Winner announced {{winnerShort}} at 12 PM PT. I only contact winners by phone and from {{sponsorEmail}}."
+    ],
+    "summaryNote": "This summary is not the rules. The full Official Rules below control.",
     "sections": [
       {
         "h": "1. No purchase necessary",
@@ -797,16 +850,16 @@
   "booked": {
     "title": "Your Call Is Booked | Logic Based Marketing",
     "head": "Your call is booked.",
-    "sub": "The time and the Google Meet link are in your inbox. Watch the video below before we talk, and we'll spend the whole call on your sales calendar.",
+    "sub": "Your Google Meet link is in your inbox. Watch the video, then we talk about your calendar.",
     "vslHead": "Watch this before we talk.",
-    "vslNote": "Watch it before the call, and we skip the basics and go straight to your numbers.",
+    "vslNote": "Watch it first, and we go straight to your numbers.",
     "vslPlaceholder": "Your video is on its way. Check back here before your call.",
     "proofHead": "Every number here came from a real client.",
     "proof": [
       {
         "admit": "B2B equipment seller",
-        "num": "150 calls",
-        "lbl": "qualified sales calls at $23 each. 2 sales reps booked solid in 2 hours."
+        "num": "150 qualified calls",
+        "lbl": "at $23 each. 2 reps booked solid in 2 hours."
       },
       {
         "admit": "B2B real estate design agency",
@@ -827,11 +880,11 @@
       "What you sell, and what one new customer is worth to you",
       "Who on your team takes the sales calls"
     ],
-    "entrantLine": "Entered Giveaway No. 001? Your free AI audit, and your prize if you won one, are both covered on this same call.",
+    "entrantLine": "Entered the giveaway? Your free AI audit, and any prize you won, are covered on this call.",
     "footNote": "Need a new time? Use the link in your confirmation email.",
-    "guaranteeNote": "Measured against your own cost per lead over the last 90 days. You bring the prize and the ad budget, and someone answers when buyers call. Full terms in your agreement.",
-    "prizeLine": "Won $4,500 off in Giveaway No. 001? Bring it to the call, and we'll apply it there.",
+    "guaranteeNote": "Measured against your own cost per lead over the last 90 days. You bring the prize and the ad budget, and someone answers when buyers call.",
+    "prizeLine": "Won $4,500 off in the giveaway? Bring it, and we'll apply it on this call.",
     "_note": "call-booked.html = the Koalendar giveaway-call redirect (all bookings). Copy by lbm-copy. Video from vsl.url. Before the winner announcement the page shows entrantLinePre and hides prizeLine (no prize talk pre-reveal).",
-    "entrantLinePre": "Entered Giveaway No. 001? Your free AI audit is covered on this same call."
+    "entrantLinePre": "Entered the giveaway? Your free AI audit is covered on this call."
   }
 }

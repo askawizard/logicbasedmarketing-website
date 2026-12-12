@@ -7,11 +7,11 @@
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WWQCMM9');</script>
 <!-- End Google Tag Manager -->
-<title>Win A Year of Giveaways: a $58,887 B2B Giveaway | Logic Based Marketing</title>
+<title>Win A Year of B2B Giveaways | Logic Based Marketing</title>
 <!-- Static copies for link scrapers (Facebook, LinkedIn and Google don't run JS). Keep in step with page.* in data/giveaway-config.json. -->
-<meta name="description" content="Tyler the Wizard, King of B2B Giveaways, gives one B2B company four giveaways this year, a $58,887 grand prize. Free to enter for Las Vegas businesses. Entries close January 12.">
-<meta property="og:title" content="One B2B company wins a full year of giveaways. $58,887 in value.">
-<meta property="og:description" content="The Greatest B2B Giveaways on Earth. Giveaway No. 001. Free to enter. One company wins the year.">
+<meta name="description" content="Tyler the Wizard, King of B2B Giveaways, gives away a year of B2B giveaways. One winner takes the year. Refer a business: if they win, you win a year too. Free for Las Vegas businesses. Closes January 12.">
+<meta property="og:title" content="Win A Year of Giveaways: four B2B giveaways for one Las Vegas business.">
+<meta property="og:description" content="The Greatest B2B Giveaways on Earth. Free to enter. One winner takes the year. Refer a business: if they win, you win a year too.">
 <meta property="og:url" content="https://logicbasedmarketing.com/giveaway.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://logicbasedmarketing.com/images/headshot.jpg">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lbm.css?v=20261209g">
-<link rel="stylesheet" href="/assets/giveaway.css?v=20261212g">
+<link rel="stylesheet" href="/assets/giveaway.css?v=20261213a">
 </head>
 <body data-page="landing">
 <!-- Google Tag Manager (noscript) -->
@@ -52,11 +52,11 @@
       <div class="flourish">&#9733; &#9733; &#9733;</div>
       <h1>
         <span class="s1" data-k="page.hero.s1"></span>
-        <span class="s2" data-k="page.hero.s2"></span>
         <span class="s3" data-k="page.hero.s3"></span>
       </h1>
-      <p class="gw-value" id="gwHeroValue"></p>
       <p class="sub" data-k="page.hero.sub"></p>
+      <p class="gw-heroproof" data-k="page.hero.proof"></p>
+      <p class="gw-pays" data-k="page.hero.pays"></p>
       <div class="gw-cd" data-countdown="phase"></div>
       <p class="gw-counter" data-counter hidden></p>
       <div class="ctas"><button type="button" class="btn btn-red" data-cta="hero">Enter Free</button></div>
@@ -69,13 +69,8 @@
 <section class="velvet" id="prize">
   <div class="wrap center">
     <h2 class="poster" data-k="page.prizeHead"></h2>
-    <p class="lede" data-k="page.prizeLede"></p>
-    <div class="program gw-program">
-      <p class="ptitle" data-k="prizes.grand.name"></p>
-      <p class="psub" data-k="prizes.grand.line"></p>
-      <div id="gwActs"></div>
-    </div>
-    <p class="gw-fine" data-kh="valueStack.disclosure"></p>
+    <p class="lede gw-prizelede" data-k="page.prizeLede"></p>
+    <div class="program gw-program gw-year"><div id="gwActs"></div></div>
   </div>
 </section>
 
@@ -84,22 +79,26 @@
     <h2 class="poster" data-k="valueStack.head"></h2>
     <p class="lede" data-k="valueStack.lede"></p>
     <div class="ledger gw-stack" id="gwStack"></div>
-    <p class="gw-fine" data-k="valueStack.fine"></p>
     <p class="gw-fine" data-kh="valueStack.disclosure"></p>
+    <p class="gw-cta"><button type="button" class="btn btn-red" data-cta="value">Enter Free</button></p>
   </div>
 </section>
 
-<section class="velvet" id="how">
+<section class="velvet" id="proof">
+  <div class="wrap center">
+    <h2 class="poster" data-k="page.proofHead"></h2>
+    <div class="tickets gw-tickets" id="gwProof"></div>
+  </div>
+</section>
+
+<section class="paper" id="how">
   <div class="wrap center">
     <h2 class="poster" data-k="page.howHead"></h2>
-    <div class="program gw-program"><div id="gwHow"></div></div>
-    <div class="gw-cd" data-countdown="phase"></div>
-    <p><button type="button" class="btn btn-red" data-cta="how">Enter Free</button></p>
-    <p class="gw-audit" data-k="page.audit.line"></p>
+    <div class="program gw-program gw-how"><div id="gwHow"></div></div>
   </div>
 </section>
 
-<section class="paper" id="judges">
+<section class="velvet" id="judges">
   <div class="wrap center">
     <h2 class="poster" data-k="page.judges.head"></h2>
     <p class="lede" data-k="page.judges.lede"></p>
@@ -111,29 +110,7 @@
 <section class="paper" id="fit">
   <div class="narrow">
     <h2 class="poster" data-k="page.fitHead"></h2>
-    <p class="lede" data-k="page.fitLede"></p>
     <ul class="checks" id="gwFit"></ul>
-  </div>
-</section>
-
-<section class="velvet" id="proof">
-  <div class="wrap center">
-    <h2 class="poster" data-k="page.proofHead"></h2>
-    <div class="tickets" id="gwProof"></div>
-  </div>
-</section>
-
-<section class="paper" id="monday">
-  <div class="narrow center">
-    <h2 class="poster" data-k="page.mondayHead"></h2>
-    <p class="lede" data-k="page.mondayBody"></p>
-  </div>
-</section>
-
-<section class="paper" id="refer" data-referral>
-  <div class="narrow center">
-    <h2 class="poster" data-k="page.referralHead"></h2>
-    <p class="lede" data-k="prizes.referral.line"></p>
   </div>
 </section>
 
@@ -152,7 +129,6 @@
       <div class="gw-cd" data-countdown="phase"></div>
       <p class="gw-counter" data-counter hidden></p>
       <button type="button" class="btn btn-red" data-cta="final">Enter Free</button>
-      <p class="gw-audit" data-k="page.audit.line"></p>
       <p class="gw-legal" data-kh="page.legalLine"></p>
     </div>
   </div>
@@ -173,7 +149,7 @@
   if (sessionStorage.getItem('lbmCurtain')) { document.body.classList.add('open','seen'); } else { sessionStorage.setItem('lbmCurtain','1'); requestAnimationFrame(function () { setTimeout(function () { document.body.classList.add('open'); }, 150); }); }
 </script>
 <script src="/data/cpl_industries.js"></script>
-<script src="/assets/giveaway.js?v=20261212g"></script>
+<script src="/assets/giveaway.js?v=20261213a"></script>
 <script src="/abandon-tracking.js" defer></script>
 </body>
 </html>

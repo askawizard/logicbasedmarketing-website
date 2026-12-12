@@ -5,7 +5,7 @@
    from a button (memory: no exposed forms). Honeypot + 3 second time guard on submit. */
 (function () {
   'use strict';
-  var CONFIG_URL = '/data/giveaway-config.json?v=20261212g';
+  var CONFIG_URL = '/data/giveaway-config.json?v=20261213a';
   var doc = document, PAGE = doc.body.getAttribute('data-page') || 'landing';
   var qs = new URLSearchParams(location.search);
   window.dataLayer = window.dataLayer || [];
@@ -170,19 +170,21 @@
     renderCounter();
 
     /* ---------------- landing lists ---------------- */
-    function acts(list) { return list.map(function (a) { return '<div class="act"><div class="no">' + esc(a.no) + '</div><div><h3>' + esc(a.t) + '</h3><p>' + esc(T(a.d)) + '</p></div></div>'; }).join(''); }
+    function acts(list) { return list.map(function (a) { return '<div class="act"><div class="no">' + esc(a.no) + '</div><div><h3>' + esc(a.t) + '</h3><p>' + esc(T(a.d)) + '</p>' + (a.q ? '<blockquote class="gw-q">&ldquo;' + esc(T(a.q)) + '&rdquo;</blockquote>' : '') + '</div></div>'; }).join(''); }
     if (PAGE === 'landing') {
-      var hv = $('#gwHeroValue'); if (hv) { if (totalValue) hv.textContent = T(stack.heroLine); else hv.hidden = true; }
+      var hv = $('#gwHeroValue'); if (hv) { if (totalValue && stack.heroLine) hv.textContent = T(stack.heroLine); else hv.hidden = true; }
       if ($('#gwActs')) $('#gwActs').innerHTML = acts(C.prizes.grand.acts);
       if ($('#gwHow')) $('#gwHow').innerHTML = acts(C.page.how);
       var vs = $('#gwStack');
       if (vs) {
         var row = function (it) {
-          return '<div class="row"><span><span class="gw-it"><b class="gw-it-n">' + esc(it.name) + '</b>' + ((it.d || it.note) ? '<em class="gw-it-d">' + esc(it.d || it.note) + '</em>' : '') + '</span></span>' +
+          return '<div class="row' + (it.keep ? ' gw-keep' : '') + '"><span><span class="gw-it"><b class="gw-it-n">' + esc(it.name) + '</b>' + (it.plain ? '<b class="gw-it-p">' + esc(it.plain) + '</b>' : '') + '' + ((it.d || it.note) ? '<em class="gw-it-d">' + esc(it.d || it.note) + '</em>' : '') + (it.f ? '<small class="gw-it-f">' + esc(it.f) + '</small>' : '') + '</span></span>' +
             '<b class="gw-it-v">' + (it.value ? money(it.value) : esc(it.label || stack.includedLabel || 'Priceless')) + '</b></div>';
         };
         vs.innerHTML = '<p class="gw-st-h">' + esc(stack.coreLabel) + '</p>' + stack.core.map(row).join('') +
+          '<details class="gw-bonus"><summary>' + esc(T(stack.bonusToggle || stack.bonusLabel, { n: stack.bonus.length })) + '</summary>' +
           '<p class="gw-st-h">' + esc(stack.bonusLabel) + '</p>' + stack.bonus.map(row).join('') +
+          (stack.fine ? '<p class="gw-fine gw-bonus-fine">' + esc(T(stack.fine)) + '</p>' : '') + '</details>' +
           '<div class="row win gw-total"><span>' + esc(stack.totalLabel) + '</span><b>' + (totalValue ? money(totalValue) : 'TODO') + '</b></div>';
       }
       if ($('#gwFit')) $('#gwFit').innerHTML = C.page.fit.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
@@ -190,7 +192,7 @@
       if ($('#gwFaq')) $('#gwFaq').innerHTML = C.page.faq.map(function (f) { return '<details class="gw-faq"><summary>' + esc(T(f.q)) + '</summary><p>' + H(f.a) + '</p></details>'; }).join('');
       if (!C.prizes.referral.on) $$('[data-referral]').forEach(function (el) { el.hidden = true; });
       var jg = $('#gwJudges'), J = C.page.judges;
-      if (jg && J && J.list) jg.innerHTML = J.list.map(function (j) { return '<div class="gw-judge"><span class="gw-ai">AI</span><h3>' + esc(j.name) + '</h3><p>' + esc(j.who) + '</p></div>'; }).join('');
+      if (jg && J && J.list) jg.innerHTML = J.list.map(function (j) { return '<div class="gw-judge"><span class="gw-ai">AI</span><h3>' + esc(j.name) + '</h3><p>' + esc(j.tag || j.who) + '</p></div>'; }).join('');
     }
 
     /* ---------------- entry modal (built from config.form.steps) ---------------- */
@@ -406,7 +408,9 @@
     if (PAGE === 'thanks') {
       var entry = null;
       try { entry = JSON.parse(sessionStorage.getItem('lbm_gw_entry') || 'null'); } catch (e) {}
-      var h = $('#gwTyHead'); if (h) h.textContent = entry && entry.first ? T(C.thanks.head, { first: entry.first }) : C.thanks.headNoName;
+      var h = $('#gwTyHead'); if (h) h.textContent = !entry && C.thanks.headNoEntry ? C.thanks.headNoEntry : entry && entry.first ? T(C.thanks.head, { first: entry.first }) : C.thanks.headNoName;
+      var tnav = $('nav.top .btn[data-k="thanks.navCta"]'); if (tnav && entry && entry.refcode && C.thanks.navCtaEntered) { tnav.removeAttribute('data-k'); tnav.textContent = C.thanks.navCtaEntered; tnav.setAttribute('href', '#gwShare'); }
+      var tsub = $('[data-k="thanks.sub"]'); if (tsub && !entry && C.thanks.subNoEntry) tsub.textContent = T(C.thanks.subNoEntry);
       if (entry && entry.status === 'entered') {
         var flag = 'lbm_gw_confirmed_' + entry.eventId;
         try { if (!localStorage.getItem(flag)) { push(EV.confirmed, { event_id: entry.eventId + '-cr' }); localStorage.setItem(flag, '1'); } } catch (e) {}
@@ -414,7 +418,7 @@
       var box = $('#gwShare');
       if (box && !C.prizes.referral.on) box.hidden = true;
       else if (box && (!entry || !entry.refcode)) {
-        $('#gwShareInner').innerHTML = '<p class="lede">' + esc(C.thanks.noEntry) + '</p><p style="margin-top:16px"><a class="btn btn-red" href="' + esc(C.landingPath) + '">' + esc(C.page.hero.cta) + '</a></p>';
+        $('#gwShareInner').innerHTML = '<p class="lede">' + esc(entry ? C.thanks.noEntry : '') + '</p><p style="margin-top:16px"><a class="btn btn-red" href="' + esc(C.landingPath) + '">' + esc(C.page.hero.cta) + '</a></p>';
       } else if (box) {
         var link = C.siteUrl + C.landingPath + '?ref=' + encodeURIComponent(entry.refcode) + '&utm_source=referral&utm_medium=entrant_share&utm_campaign=giveaway_001';
         $('#gwLink').value = link;
@@ -443,11 +447,19 @@
 
     /* ---------------- rules page ---------------- */
     if (PAGE === 'rules' && $('#gwRules')) {
-      $('#gwRules').innerHTML = C.rules.sections.map(function (s) {
-        var ps = s.p.map(function (p) { return T(p); }).filter(function (p) { return p.trim(); });
-        if (!C.cap) ps = ps.filter(function (p) { return p.indexOf('closes early') === -1; });
-        return '<section class="gw-rule"><h2>' + esc(s.h) + '</h2>' + ps.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</section>';
-      }).join('');
+      var lead = function (p) { // bold a short lead-in label ("Odds:", "Referral Prize:") so long legal paragraphs scan
+        var m = /^([A-Z][A-Za-z' ]{1,28}):\s/.exec(p);
+        return m && m[1].split(' ').length <= 4 ? '<b>' + esc(m[1]) + ':</b> ' + esc(p.slice(m[0].length)) : esc(p);
+      };
+      var R = C.rules, secs = R.sections.map(function (s, i) { return { id: 'r' + (i + 1), s: s }; });
+      $('#gwRules').innerHTML =
+        (R.summary && R.summary.length ? '<div class="gw-rsum"><h2>' + esc(R.summaryHead || 'The short version') + '</h2><ul>' + R.summary.map(function (b) { return '<li>' + esc(T(b)) + '</li>'; }).join('') + '</ul><p class="gw-rsum-note">' + esc(T(R.summaryNote || '')) + '</p></div>' : '') +
+        '<nav class="gw-rtoc" aria-label="Sections">' + secs.map(function (x) { return '<a href="#' + x.id + '">' + esc(x.s.h) + '</a>'; }).join('') + '</nav>' +
+        secs.map(function (x) {
+          var ps = x.s.p.map(function (p) { return T(p); }).filter(function (p) { return p.trim(); });
+          if (!C.cap) ps = ps.filter(function (p) { return p.indexOf('closes early') === -1; });
+          return '<section class="gw-rule" id="' + x.id + '"><h2>' + esc(x.s.h) + '</h2>' + ps.map(function (p) { return '<p>' + lead(p) + '</p>'; }).join('') + '</section>';
+        }).join('');
     }
 
     /* ---------------- booked-call page (Koalendar redirect) ---------------- */
@@ -484,7 +496,7 @@
     var st = $('.sticky-cta'); // hide the sticky button while the hero or another primary button is on screen
     if (st && 'IntersectionObserver' in window) {
       var vis = new Set(), io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); }); st.classList.toggle('away', vis.size > 0); });
-      $$('.hero, [data-cta]:not(.sticky-cta):not([data-cta="nav"]), .gw-claim .btn').forEach(function (el) { io.observe(el); });
+      $$('.hero, [data-cta]:not(.sticky-cta):not([data-cta="nav"]), .gw-claim .btn, .gw-total, .gw-keep').forEach(function (el) { io.observe(el); });
     }
     doc.body.classList.add('gw-ready');
     push(PAGE === 'landing' ? EV.view : 'giveaway_' + PAGE + '_view', { giveaway_phase: PH, utm_source: ATTR.utm_source || '', utm_medium: ATTR.utm_medium || '', utm_campaign: ATTR.utm_campaign || '', referred: ATTR.ref ? 'yes' : 'no' });
