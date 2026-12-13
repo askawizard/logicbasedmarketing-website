@@ -1,10 +1,10 @@
 {
-  "_readme": "GIVEAWAY 001: THE ONE CONFIG. Every word, date, number and endpoint for giveaway.html, giveaway-thanks.html and giveaway-rules.html. Change copy here and only here. Key map + who owns what: Offer-Product/GIVEAWAY_001/02_TECH_RUNBOOK.md section 4. Tokens usable in any string: {{open}} {{close}} {{winner}} {{claim}} (long, Pacific), {{openShort}} {{closeShort}} {{winnerShort}} {{claimShort}}, {{grandPrize}} {{grandPrizeName}} {{secondPrize}} {{referralPrize}} {{totalValue}} {{arv}} {{cap}} {{sponsor}} {{sponsorEmail}} {{voidStates}}, and in HTML-allowed strings {{rulesLink}} {{privacyLink}}. No em dashes. Dollar figures allowed ONLY in valueStack (Tyler ruling 2026-12-12) and the Official Rules ARV.",
+  "_readme": "GIVEAWAY 001: THE ONE CONFIG. Every word, date, number and endpoint for giveaway.html, giveaway-thanks.html and giveaway-rules.html. Change copy here and only here. Key map + who owns what: Offer-Product/GIVEAWAY_001/02_TECH_RUNBOOK.md section 4. Tokens usable in any string: {{open}} {{close}} {{winner}} {{claim}} (long, Pacific), {{openShort}} {{closeShort}} {{winnerShort}} {{claimShort}}, {{grandPrize}} {{grandPrizeName}} {{secondPrize}} {{referralPrize}} {{totalValue}} {{arv}} {{cap}} {{sponsor}} {{sponsorEmail}} {{voidStates}}, and in HTML-allowed strings {{rulesLink}} {{privacyLink}}. No em dashes. Dollar figures allowed ONLY in valueStack (Tyler ruling 2026-12-12), the Official Rules ARV, and the hero.sub value + ogTitle (Hormozi review 2026-12-13).",
   "_open_items": [
     "TYLER: lbm-brand renamed 4 stack items to hide method (Drumroll, Curtain Call, Ad Build, Quick Answer) and rewrote 5 descriptions. Confirm or rename.",
     "TYLER: spots-left line is OFF (page.counterLeft empty): compliance allows only one scarcity claim (one company per industry). Cap still enforced and in rule 6.",
     "TYLER: clock times. Set: 12:00 AM PT open (coordinator 2026-12-12), 11:59 PM close, 12:00 PM winner announcement, 11:59 PM claim.",
-    "TYLER: entry cap (cap). 400 is a placeholder from the Prime launch.",
+    "TYLER: entry cap (cap). 230 set by the Hormozi review 2026-12-13 (was a 400 placeholder from the Prime launch); Tyler to confirm.",
     "TYLER: confirm the 18 item names + bonus 4 (valueStack).",
     "TYLER: sponsor legal entity + mailing address for the rules.",
     "TYLER (2026-12-12 rulings applied): referrer prize = A Second Year of Giveaways, ARV $18,000, total ARV $36,000. Decide: may the referrer's company be in the SAME industry as the winner (conflicts with one company per industry)?",
@@ -43,7 +43,7 @@
   "siteUrl": "https://logicbasedmarketing.com",
   "landingPath": "/giveaway.html",
   "thanksPath": "/giveaway-thanks.html",
-  "cap": 400,
+  "cap": 230,
   "counter": {
     "_note": "Real count only, from Mailchimp tag giveaway-001-entered via the Worker. 'N companies entered' shows once the count reaches showEnteredAt; 'spots left' shows whenever cap is set. null cap = no spots line.",
     "refreshSeconds": 30,
@@ -245,7 +245,7 @@
       "s1": "The Greatest B2B Giveaways on Earth",
       "s2": "",
       "s3": "Win A Year of Giveaways",
-      "sub": "Four B2B giveaways, one every quarter, run for you. Your sales calendar fills all year.",
+      "sub": "Four B2B giveaways, one every quarter, run for you: {{totalValue}} in value. Your sales calendar fills all year.",
       "cta": "Enter Free",
       "note": "One winner takes the year. Refer a business: if they win, you win a year too. Many will enter, many will win.",
       "proof": "One giveaway: 150 qualified sales calls at $23 each. 2 reps booked solid in 2 hours.",
@@ -377,7 +377,7 @@
     "stickyCta": "Enter Free",
     "legalLine": "Free to enter. No purchase needed, and buying won't improve your chances. Skill contest judged on merit, no random draw. Open to Las Vegas businesses (Clark County, Nevada), entered by the owner or with the owner's consent, 18 or older. Entries close {{close}}. {{rulesLink}}",
     "description": "Tyler the Wizard, King of B2B Giveaways, gives away a year of B2B giveaways. One winner takes the year. Refer a business: if they win, you win a year too. Free for Las Vegas businesses. Closes {{closeShort}}.",
-    "ogTitle": "Win A Year of Giveaways: four B2B giveaways for one Las Vegas business.",
+    "ogTitle": "Win A Year of Giveaways: $58,887 in value for one Las Vegas business.",
     "mondayHead": "",
     "mondayBody": "",
     "judges": {
@@ -567,7 +567,7 @@
       },
       {
         "id": "team",
-        "title": "Three quick taps.",
+        "title": "Four quick taps.",
         "fields": [
           {
             "key": "size",
@@ -601,6 +601,18 @@
               "$75 to $150",
               "$150 to $300",
               "Over $300",
+              "Not sure"
+            ]
+          },
+          {
+            "key": "customer_value",
+            "type": "choice",
+            "label": "What's one new customer worth to you?",
+            "opts": [
+              "Under $1,000",
+              "$1,000 to $5,000",
+              "$5,000 to $25,000",
+              "Over $25,000",
               "Not sure"
             ]
           }
@@ -701,7 +713,7 @@
     "auditHead": "Your entry comes with a free AI audit.",
     "auditAdmit": "Every entry gets one",
     "auditNum": "Free AI Audit",
-    "auditLbl": "What AI could save your business in 12 months.",
+    "auditLbl": "Your real paid lead cost, and what AI could save your business in 12 months.",
     "auditNote": "I'll set it up after {{winnerShort}}. It won't affect judging, and you never have to buy.",
     "prizeLink": "See everything the winner gets",
     "_note": "Tyler funnel ruling 2026-12-12 night: no booking and no credit on this page. Free AI audit ticket + grand prize link + referral share. Booking opens only after the reveal (e18).",
