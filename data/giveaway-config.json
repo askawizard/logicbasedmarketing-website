@@ -8,13 +8,13 @@
     "TYLER: confirm the 18 item names + bonus 4 (valueStack).",
     "TYLER: sponsor legal entity + mailing address for the rules.",
     "TYLER (2026-12-12 rulings applied): referrer prize = A Second Year of Giveaways, ARV $18,000, total ARV $36,000. Decide: may the referrer's company be in the SAME industry as the winner (conflicts with one company per industry)?",
-    "TYLER RULING 2026-12-12 night (funnel): pre-reveal = grand prize only. The runner-up offer (up to $4,500 off, 25%) is never shown on the landing page, thank-you page, lead form or pre-reveal emails/texts; it is revealed only in e18 ('You won a prize') after the winner reveal, claim by call before {{claim}}. Rules 8A keep a neutral disclosure with no amount.",
+    "TYLER RULING 2026-12-12 night (funnel), wording updated 2026-12-13: pre-reveal = grand prize only. The Qualified Entrant Credit ($4,500 toward A Year of Giveaways) is never shown on the landing page, thank-you page, lead form or pre-reveal emails/texts; it is revealed only in e18 ('your answers qualified you for a $4,500 credit') after the winner reveal, claim by call before {{claim}}. Rule 8 names it in neutral terms.",
     "TYLER RULING 2026-12-12 night: every eligible entry gets a free AI audit (a bonus for all, not a prize, no purchase), scheduled after the reveal on the same call as the prize claim. Rules 8A.",
     "VSL: vsl.url is empty, so call-booked.html shows the placeholder. Paste the Content Director's video URL (https embed or .mp4) into vsl.url; nothing else changes.",
     "LEGAL REVIEW FINAL (Tyler 2026-12-12): 10_LEGAL_REVIEW.md applied: rules 3, 5, 7, 8 (referral, odds, winner costs, industry), 8A (option b thank-you offers), 9, 10, 11; two-button consent v2026-12-12c; NRS 598.137 disclosure next to the prize; Prize Picker value removed; e18 = compliant thank-you email only. Attorney-confirm items took the safer option (see 02 runbook).",
-    "TYLER: sponsor address stays (his call on a PO Box/PMB). Sponsor = Ask a Wizard LLC dba Logic Based Marketing (lawyer 2026-12-13); file the Clark County fictitious firm name for 'Logic Based Marketing' (NRS 602) if not on file.",
+    "TYLER 2026-12-13: sponsor = Ask a Wizard LLC (business name Ask a Wizard; no DBA filing needed). Sponsor address stays (his call on a PO Box/PMB). Callback number 714-408-8759 decided.",
     "LAWYER 2026-12-13 (10_LEGAL_REVIEW.md, AI calls + texts): consent v2026-12-13d (seller named, AI voice + AI text replies, recorded/transcribed), rule 2 sponsor, rule 14 opt-out paths. Re-run tools/prerender_rules.py.",
-    "TYLER 2026-12-12 night: Second Place Prize ($4,500 off A Year of Giveaways, ARV $4,500, many winners selected by Tyler) is in rule 8. NOTE for Tyler: the legal review (Change 1, NRS 598.092(7)) flags any 'you won a prize' notice whose prize can only be used by buying; selecting winners fixes the 'everyone wins' problem (598.136 10% rule: keep winners under 10% of entries considered) but not the purchase condition. Tyler's call, applied as ruled."
+    "TYLER 2026-12-13: the old Second Place Prize is now the Qualified Entrant Credit (rule 8): Hormozi wording, 'your answers qualified your business for a $4,500 credit', chosen by Sponsor, more than one entrant can receive it, not cash, not transferable, claim within 7 days. Texts avoid prize-notice words (Twilio 30945). Legal note in 10_LEGAL_REVIEW.md item 6."
   ],
   "id": "GIVEAWAY_001",
   "slug": "giveaway-001",
@@ -83,12 +83,12 @@
       "notIncluded": "The winner's own advertising budget, the prizes the winner's company gives away in its campaigns, and the winner's own sales staff are not included."
     },
     "second": {
-      "name": "Second Place Prize",
-      "label": "Second Place Prize",
-      "line": "Second place: many companies I pick after the winner is announced win $4,500 off A Year of Giveaways.",
+      "name": "Qualified Entrant Credit",
+      "label": "Qualified Entrant Credit",
+      "line": "After the winner is announced, entrants whose answers qualify can get a $4,500 credit toward A Year of Giveaways.",
       "claim": "Book your call by {{claimShort}}, 11:59 PM PT to claim it.",
-      "rulesLine": "Second Place Prizes: after the Grand Prize winner is announced, Sponsor's human judge, Tyler Sass, will select Second Place Prize winners from the eligible entries, after removing entries that are incomplete, not genuine, or from businesses that do not fit criteria (b) and (c) in Section 7. The number of Second Place Prizes is at Sponsor's discretion. Each Second Place Prize is $4,500 off Sponsor's A Year of Giveaways package (ARV: $4,500), usable only toward a purchase of that package agreed on a call booked by {{claim}}. It requires that purchase to be used, has no cash value, cannot be transferred, exchanged for cash or combined with other offers, and expires if not used by that date. Second Place Prizes are open to companies in any industry.",
-      "_note": "Tyler 2026-12-12 night (final): SECOND PLACE = $4,500 off A Year of Giveaways, framed as value (stack, then price, then the $4,500 off). MANY winners, selected by Tyler after filtering out junk entries; NOT every entrant. Never '25%' in public words. Lead-up never mentions it (rules only). Winners get e18 'You won a prize' (tag giveaway-001-second-place); everyone else gets e18b (free AI audit). $18,000 never on a site page.",
+      "rulesLine": "Qualified Entrant Credit: after the winner is announced, Sponsor may give a $4,500 credit toward A Year of Giveaways to entrants whose answers qualify, chosen by Sponsor. More than one entrant can receive it. The credit is not cash, can't be transferred, and must be claimed within 7 days (by {{claim}}).",
+      "_note": "Tyler 2026-12-13 (Hormozi $100M Money Models wording): QUALIFIED ENTRANT CREDIT = a $4,500 credit toward A Year of Giveaways for entrants Tyler picks because their answers qualified their business; NOT every entrant, never 'because you entered', never 'won' or 'prize' for the credit. Cost-to-value: $58,887 in value for $13,500. 7 days to claim. Lead-up never mentions it (rules only). Picked entrants get e18 (tag giveaway-001-qualified-credit); everyone else gets e18b (free AI audit). $18,000 never on a site page.",
       "valueOff": 4500
     },
     "referral": {
@@ -780,13 +780,13 @@
         "h": "8. Prizes",
         "p": [
           "One (1) Grand Prize: {{grandPrizeName}}. {{grandIncluded}} {{grandNotIncluded}} Approximate retail value (ARV): {{arv}}. The figure of {{totalValue}} shown on the giveaway page is the value of the items if bought separately, not the ARV.",
-          "Total ARV of the Grand Prize and the Referral Prize: {{totalArv}}, plus $4,500 for each Second Place Prize awarded.",
+          "Total ARV of the Grand Prize and the Referral Prize: {{totalArv}}, plus $4,500 for each Qualified Entrant Credit given.",
           "The Grand Prize must be used within twelve (12) months of the winner's confirmation. It has no cash value, cannot be transferred or exchanged for cash, and Sponsor may substitute a prize of equal or greater value. Receiving the Grand Prize does not require any purchase.",
           "{{referralRule}}",
           "{{secondRule}}",
-          "Odds: the Grand Prize is awarded on skill, so the odds depend on the number and quality of eligible entries. Whether you win the Referral Prize depends on whether an entry made through your referral link wins the Grand Prize. The number of Second Place Prizes, and the odds of receiving one, depend on how many eligible entries the human judge finds complete, genuine and a fit.",
+          "Odds: the Grand Prize is awarded on skill, so the odds depend on the number and quality of eligible entries. Whether you win the Referral Prize depends on whether an entry made through your referral link wins the Grand Prize. The number of Qualified Entrant Credits, and the odds of receiving one, depend on how many eligible entries Sponsor finds qualify.",
           "Winner's costs: the Grand Prize can run on any advertising budget the winner picks, including a small one. The winner's own ad budget and the prizes its campaigns give away are the winner's choice and are not required to receive the services.",
-          "Industry: Sponsor assigns each entrant's company to one industry from the entry form's list, in good faith. While the Grand Prize is delivered, Sponsor will not run a Grand Prize or Referral Prize year for any other Clark County company in the Grand Prize winner's industry. The Referral Prize cannot go to a company in the Grand Prize winner's industry; if the referring entrant's company is in that industry, no Referral Prize is awarded. Second Place Prizes and the free AI audit (Section 8A) are open to companies in any industry."
+          "Industry: Sponsor assigns each entrant's company to one industry from the entry form's list, in good faith. While the Grand Prize is delivered, Sponsor will not run a Grand Prize or Referral Prize year for any other Clark County company in the Grand Prize winner's industry. The Referral Prize cannot go to a company in the Grand Prize winner's industry; if the referring entrant's company is in that industry, no Referral Prize is awarded. Qualified Entrant Credits and the free AI audit (Section 8A) are open to companies in any industry."
         ]
       },
       {
@@ -914,11 +914,11 @@
       "What you sell, and what one new customer is worth to you",
       "Who on your team takes the sales calls"
     ],
-    "entrantLine": "Entered the giveaway? Your free AI audit, and any prize you won, are covered on this call.",
+    "entrantLine": "Entered the giveaway? Your free AI audit, and any credit you qualified for, are covered on this call.",
     "footNote": "Need a new time? Use the link in your confirmation email.",
     "guaranteeNote": "Measured against your own cost per lead over the last 90 days. You bring the prize and the ad budget, and someone answers when buyers call.",
-    "prizeLine": "Won $4,500 off in the giveaway? Bring it, and we'll apply it on this call.",
-    "_note": "call-booked.html = the Koalendar giveaway-call redirect (all bookings). Copy by lbm-copy. Video from vsl.url. Before the winner announcement the page shows entrantLinePre and hides prizeLine (no prize talk pre-reveal).",
+    "prizeLine": "Qualified for a $4,500 credit in the giveaway? Bring it, and we'll apply it on this call.",
+    "_note": "call-booked.html = the Koalendar giveaway-call redirect (all bookings). Copy by lbm-copy. Video from vsl.url. Before the winner announcement the page shows entrantLinePre and hides prizeLine (no credit talk pre-reveal).",
     "entrantLinePre": "Entered the giveaway? Your free AI audit is covered on this call."
   }
 }
