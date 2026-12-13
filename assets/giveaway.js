@@ -188,6 +188,7 @@
           '<div class="row win gw-total"><span>' + esc(stack.totalLabel) + '</span><b>' + (totalValue ? money(totalValue) : 'TODO') + '</b></div>';
       }
       if ($('#gwFit')) $('#gwFit').innerHTML = C.page.fit.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
+      if ($('#gwStar') && C.page.proofStar) { var S = C.page.proofStar; $('#gwStar').innerHTML = '<div class="gw-star-admit">' + esc(S.admit) + '</div><div class="gw-star-head">' + esc(S.head) + '</div><div class="gw-star-grid">' + S.stats.map(function (x) { return '<div class="gw-stat"><b>' + esc(x.num) + '</b><span>' + esc(x.lbl) + '</span></div>'; }).join('') + '</div>'; }
       if ($('#gwProof')) $('#gwProof').innerHTML = C.page.proof.map(function (p) { return '<div class="ticket"><div class="admit">' + esc(p.admit) + '</div><div class="num">' + esc(p.num) + '</div><div class="lbl">' + esc(p.lbl) + '</div></div>'; }).join('');
       if ($('#gwFaq')) $('#gwFaq').innerHTML = C.page.faq.map(function (f) { return '<details class="gw-faq"><summary>' + esc(T(f.q)) + '</summary><p>' + H(f.a) + '</p></details>'; }).join('');
       if (!C.prizes.referral.on) $$('[data-referral]').forEach(function (el) { el.hidden = true; });

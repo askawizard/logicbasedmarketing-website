@@ -247,7 +247,7 @@
       "sub": "Four B2B giveaways, one every quarter, run for you. Your sales calendar fills all year.",
       "cta": "Enter Free",
       "note": "One winner takes the year. Refer a business: if they win, you win a year too. Many will enter, many will win.",
-      "proof": "One giveaway: 150 qualified sales calls at $23 each. 2 reps booked solid in 2 hours.",
+      "proof": "One giveaway: 380 leads at $9 each, then 150 sales calls in 2 hours.",
       "pays": "You bring the prize (something you already sell), an ad budget of any size, and someone to take the calls. I run the rest."
     },
     "countdown": {
@@ -298,27 +298,17 @@
       "Room for a flood of new buyers who already want what you sell",
       "Someone who can close them, you or your team"
     ],
-    "proofHead": "Every number here came from a real client.",
+    "proofHead": "One giveaway. Here's what it did.",
     "proof": [
       {
-        "admit": "B2B equipment seller",
-        "num": "150 qualified calls",
-        "lbl": "at $23 each. 2 reps booked solid in 2 hours."
-      },
-      {
-        "admit": "B2B real estate design agency",
-        "num": "$140 to $7",
-        "lbl": "per lead. 20 leads for the price of 1."
-      },
-      {
-        "admit": "B2B weighing scale company",
+        "admit": "B2B scale company",
         "num": "$100 to $8.50",
         "lbl": "per lead, with 4x the leads."
       },
       {
-        "admit": "Las Vegas entertainment business",
-        "num": "47 sales calls",
-        "lbl": "at $13.74 each on a $646 budget."
+        "admit": "B2B real estate design agency",
+        "num": "$140 to $7",
+        "lbl": "per lead. The $7 leads bought just as often."
       },
       {
         "admit": "Las Vegas entertainment business",
@@ -326,9 +316,19 @@
         "lbl": "in 7 days at $3.18 each."
       },
       {
+        "admit": "Las Vegas entertainment business",
+        "num": "47 sales calls",
+        "lbl": "at $13.74 each on a $646 budget."
+      },
+      {
+        "admit": "B2B scale company",
+        "num": "$53,890 to $244,752",
+        "lbl": "in Google Shopping sales, same 8 months, year over year."
+      },
+      {
         "admit": "Air purifier brand",
         "num": "$107,517 to $1,191,993",
-        "lbl": "in revenue, same number of days."
+        "lbl": "in paid search sales. 11x in the same number of days, no extra ad spend."
       }
     ],
     "referralHead": "",
@@ -435,7 +435,40 @@
     "audit": {
       "line": "Every entry gets a free AI audit: what AI could save you in 12 months. No charge, win or lose."
     },
-    "prizePays": "You bring the prize (something you already sell), an ad budget of any size, and someone to take the calls. I run the rest."
+    "prizePays": "You bring the prize (something you already sell), an ad budget of any size, and someone to take the calls. I run the rest.",
+    "guarantee": {
+      "name": "The Encore Guarantee",
+      "line": "I will cut your paid lead cost in half. If I don't, I work with you for free until I do.",
+      "fine": "Measured against your own cost per lead over the last 90 days."
+    },
+    "proofLede": "A B2B company, one week of entries, one winner announced at noon.",
+    "proofStar": {
+      "admit": "B2B scale company",
+      "head": "One giveaway, start to finish",
+      "stats": [
+        {
+          "num": "380 leads",
+          "lbl": "in 7 days, at $9 each"
+        },
+        {
+          "num": "150 sales calls",
+          "lbl": "in 2 hours: 90 booked online, 60 called in"
+        },
+        {
+          "num": "1 hour",
+          "lbl": "to fill both sales reps' calendars"
+        },
+        {
+          "num": "$100,000+",
+          "lbl": "quoted from the 60 call-ins alone"
+        },
+        {
+          "num": "$4.20 back",
+          "lbl": "for every $1 spent, so far"
+        }
+      ]
+    },
+    "proofMoreHead": "And it keeps happening. Every number came from a real client."
   },
   "form": {
     "_note": "Data-driven: steps render in order. type = choice | text | email | tel | select | textarea. key = the field name sent to the Worker (see runbook section 5 for the Mailchimp mapping). The step with capture:true sends a partial contact (tag giveaway-001-started) the moment it's done. waitlistKeys = the only fields asked before doors open or after the cap. Consent is a disclosure line under the button, no checkboxes (Tyler, memory feedback_no_exposed_forms).",
@@ -680,7 +713,7 @@
   "sponsorEmail": "tyler@logicbasedmarketing.com",
   "rules": {
     "_note": "DRAFT for the lawyer (GIVEAWAY_KB/05 must-haves + offer doc section 7). Rules cannot change once entries open.",
-    "title": "Official Rules: Giveaway No. 001",
+    "title": "Official Rules: Win A Year of Giveaways",
     "updated": "Effective January 5, 2027. These rules cannot change once entries open.",
     "summaryHead": "The short version",
     "summary": [
@@ -708,7 +741,7 @@
       {
         "h": "3. Type of promotion",
         "p": [
-          "Giveaway No. 001 (the \"Contest\") is a contest of skill. The Grand Prize winner is selected on the merit of the entry, judged on the published criteria in Section 7. There is no random drawing, and ties are never broken at random."
+          "The Win A Year of Giveaways contest (the \"Contest\") is a contest of skill. The Grand Prize winner is selected on the merit of the entry, judged on the published criteria in Section 7. There is no random drawing, and ties are never broken at random."
         ]
       },
       {
@@ -806,7 +839,7 @@
       {
         "h": "16. Winner's name",
         "p": [
-          "For the winner's name, email {{sponsorEmail}} with the subject \"Giveaway No. 001 Winner\" within sixty (60) days after {{winner}}."
+          "For the winner's name, email {{sponsorEmail}} with the subject \"Year of Giveaways Winner\" within sixty (60) days after {{winner}}."
         ]
       }
     ]
@@ -857,17 +890,17 @@
     "proofHead": "Every number here came from a real client.",
     "proof": [
       {
-        "admit": "B2B equipment seller",
-        "num": "150 qualified calls",
-        "lbl": "at $23 each. 2 reps booked solid in 2 hours."
+        "admit": "B2B scale company",
+        "num": "150 sales calls",
+        "lbl": "in 2 hours from one giveaway. 380 leads at $9 each."
       },
       {
         "admit": "B2B real estate design agency",
         "num": "$140 to $7",
-        "lbl": "per lead. 20 leads for the price of 1."
+        "lbl": "per lead. The $7 leads bought just as often."
       },
       {
-        "admit": "B2B weighing scale company",
+        "admit": "B2B scale company",
         "num": "$100 to $8.50",
         "lbl": "per lead, with 4x the leads."
       }

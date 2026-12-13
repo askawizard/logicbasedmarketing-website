@@ -349,3 +349,26 @@ footer .wrap p { text-wrap: balance; }
   footer { padding-bottom: 100px; }
 }
 .gw-hero .gw-pays { margin-top: 0; }
+
+/* 2026-12-13b: guarantee certificate + headliner proof */
+.gw-guar { margin: 96px auto 56px; }
+.gw-guar-name { font-family: 'Rye', Georgia, serif; color: var(--red); font-size: 20px; margin-top: 4px; }
+.gw-proofhead { margin-top: 8px; }
+.gw-star { max-width: 880px; margin: 24px auto 0; padding: 26px 28px 30px; border: 2px solid var(--gold); background: rgba(0,0,0,.22); }
+.gw-star-admit { font-family: 'Rye', Georgia, serif; color: var(--gold-hi); font-size: 15px; }
+.gw-star-head { font-family: 'Rye', Georgia, serif; color: #fff7e0; font-size: clamp(22px, 3vw, 30px); margin: 6px 0 18px; }
+.gw-star-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 22px; }
+.gw-stat { display: grid; gap: 4px; }
+.gw-stat b { font-family: 'Rye', Georgia, serif; font-weight: 400; color: var(--gold-hi); font-size: clamp(24px, 3vw, 34px); line-height: 1.1; }
+.gw-stat span { color: #fff7e0; font-size: 16px; line-height: 1.35; }
+.gw-more { font-family: 'Rye', Georgia, serif; font-weight: 400; color: #fff7e0; font-size: clamp(19px, 2.4vw, 24px); margin: 40px auto 0; max-width: 640px; }
+@media (max-width: 640px) {
+  .gw-guar { margin: 84px auto 40px; }
+  .gw-star { padding: 20px 16px 22px; }
+  .gw-star-grid { grid-template-columns: 1fr 1fr; gap: 16px 14px; }
+  .gw-stat:first-child { grid-column: 1 / -1; }
+  .gw-stat b { font-size: 24px; }
+  .gw-stat span { font-size: 14.5px; }
+  .gw-more { margin-top: 30px; }
+}
+.gw-stat { align-content: start; }

@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lbm.css?v=20261209g">
-<link rel="stylesheet" href="/assets/giveaway.css?v=20261213a">
+<link rel="stylesheet" href="/assets/giveaway.css?v=20261213b">
 </head>
 <body data-page="landing">
 <!-- Google Tag Manager (noscript) -->
@@ -86,8 +86,18 @@
 
 <section class="velvet" id="proof">
   <div class="wrap center">
-    <h2 class="poster" data-k="page.proofHead"></h2>
+    <div class="cert gw-guar" id="guarantee">
+      <div class="rosette"><span>Iron<br>clad</span></div>
+      <p class="gw-guar-name" data-k="page.guarantee.name"></p>
+      <p class="poster" data-k="page.guarantee.line"></p>
+      <p class="fine" data-k="page.guarantee.fine"></p>
+    </div>
+    <h2 class="poster gw-proofhead" data-k="page.proofHead"></h2>
+    <p class="lede" data-k="page.proofLede"></p>
+    <div class="gw-star" id="gwStar"></div>
+    <h3 class="gw-more" data-k="page.proofMoreHead"></h3>
     <div class="tickets gw-tickets" id="gwProof"></div>
+    <p class="gw-cta"><button type="button" class="btn btn-red" data-cta="proof">Enter Free</button></p>
   </div>
 </section>
 
@@ -149,7 +159,7 @@
   if (sessionStorage.getItem('lbmCurtain')) { document.body.classList.add('open','seen'); } else { sessionStorage.setItem('lbmCurtain','1'); requestAnimationFrame(function () { setTimeout(function () { document.body.classList.add('open'); }, 150); }); }
 </script>
 <script src="/data/cpl_industries.js"></script>
-<script src="/assets/giveaway.js?v=20261213a"></script>
+<script src="/assets/giveaway.js?v=20261213b"></script>
 <script src="/abandon-tracking.js" defer></script>
 </body>
 </html>
