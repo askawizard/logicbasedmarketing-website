@@ -247,7 +247,7 @@
       "sub": "Four B2B giveaways, one every quarter, run for you. Your sales calendar fills all year.",
       "cta": "Enter Free",
       "note": "One winner takes the year. Refer a business: if they win, you win a year too. Many will enter, many will win.",
-      "proof": "One giveaway: 380 leads at $9 each, then 150 sales calls in 2 hours.",
+      "proof": "One giveaway: 150 qualified sales calls at $23 each. 2 reps booked solid in 2 hours.",
       "pays": "You bring the prize (something you already sell), an ad budget of any size, and someone to take the calls. I run the rest."
     },
     "countdown": {
@@ -452,7 +452,7 @@
         },
         {
           "num": "150 sales calls",
-          "lbl": "in 2 hours: 90 booked online, 60 called in"
+          "lbl": "at $23 each, in 2 hours: 90 booked online, 60 called in"
         },
         {
           "num": "1 hour",
@@ -891,8 +891,8 @@
     "proof": [
       {
         "admit": "B2B scale company",
-        "num": "150 sales calls",
-        "lbl": "in 2 hours from one giveaway. 380 leads at $9 each."
+        "num": "150 qualified calls",
+        "lbl": "at $23 each. 2 reps booked solid in 2 hours."
       },
       {
         "admit": "B2B real estate design agency",
