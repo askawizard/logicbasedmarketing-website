@@ -663,8 +663,8 @@
     "sending": "Sending...",
     "sendErr": "Something went wrong. Please try again in a minute.",
     "stepLabel": "Step {{n}} of {{total}}",
-    "consent": "By entering, you agree to the {{rulesLink}} and to emails from Logic Based Marketing about this giveaway and our offers (unsubscribe anytime). Enter and Text Me also means you agree that Logic Based Marketing may send marketing texts and calls to the number above, including with automated systems and AI-generated or prerecorded voice. That's never required to enter, win or buy. Msg and data rates may apply. Msg frequency varies. Reply STOP to opt out, HELP for help. {{privacyLink}}",
-    "consentVersion": "giveaway-001 v2026-12-12c two-button (email+rules always; texts/calls only with Enter and Text Me)",
+    "consent": "By entering, you agree to the {{rulesLink}} and to emails from Logic Based Marketing about this giveaway and our offers (unsubscribe anytime). Enter and Text Me also means you agree that Logic Based Marketing (Ask a Wizard LLC, including Tyler Sass) may send marketing texts and calls to the number above, including with automated systems and AI-generated or prerecorded voice. That's never required to enter, win or buy. Msg and data rates may apply. Msg frequency varies. Reply STOP to opt out, HELP for help. {{privacyLink}}",
+    "consentVersion": "giveaway-001 v2026-12-12c two-button (email+rules always; texts/calls only with Enter and Text Me); v2026-12-13 names Ask a Wizard LLC",
     "outOfArea": {
       "title": "This one is for Las Vegas businesses.",
       "lede": "Want to hear when we come to your city?",
