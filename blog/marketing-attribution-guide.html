@@ -1,412 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WWQCMM9');</script>
 <!-- End Google Tag Manager -->
-    <meta name="description" content="Attribution is broken since iOS 14. Multi-touch, last-click, first-click don't work anymore. Skip attribution. Calculate real CAC from accounting instead. Bank account doesn't lie.">
-    <meta name="keywords" content="marketing attribution broken, iOS 14 attribution, real CAC calculation, customer acquisition cost, attribution model, accounting-based CAC, All-In CAC, revenue leak, marketing metrics">
-    <title>Marketing Attribution Is Broken. Here's What to Use Instead.</title>
-    <meta property="og:title" content="Marketing Attribution Is Broken. Here's What to Use Instead.">
-    <meta property="og:description" content="Attribution broke in 2021 and it's still broken. Skip the attribution tools. Calculate your real CAC from accounting data instead. Your bank account doesn't lie.">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://logicbasedmarketing.com/blog/marketing-attribution-guide.html">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Marketing Attribution Is Broken. Here's What to Use Instead.">
-    <meta name="twitter:description" content="Attribution broke in 2021 and it's still broken. Skip the attribution tools. Calculate your real CAC from accounting data instead. Your bank account doesn't lie.">
-    <meta name="author" content="Tyler Sass">
-    <link rel="canonical" href="https://logicbasedmarketing.com/blog/marketing-attribution-guide.html">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Attribution Is Broken. Here's What to Use Instead.</title>
+<meta name="description" content="Attribution is broken since iOS 14. Multi-touch, last-click, first-click don't work anymore. Skip attribution. Calculate real CAC from accounting instead. Bank account doesn't lie.">
+<link rel="canonical" href="https://logicbasedmarketing.com/blog/marketing-attribution-guide.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%239b1c1c'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='20' fill='%23e0a32a' font-family='Georgia'>L</text></svg>">
+<link rel="preload" href="/assets/fonts/LibreCaslonText-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Rye-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/lbm.css?v=20261209g">
+<link rel="stylesheet" href="/assets/preview.css?v=20261218a">
 
-        :root {
-            --black: #0a0a0a;
-            --dark: #111111;
-            --card: #161616;
-            --border: #1e1e1e;
-            --accent: #c8f65a;
-            --red: #ff5252;
-            --text: #efefef;
-            --muted: #6b6b6b;
-            --white: #ffffff;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--black);
-            color: var(--text);
-            line-height: 1.6;
-        }
-
-        header {
-            background-color: var(--dark);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-weight: 700;
-            font-size: 1.25rem;
-            text-decoration: none;
-            color: var(--text);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text);
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        .article-header {
-            margin-bottom: 3rem;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: var(--text);
-        }
-
-        h2 {
-            font-size: 1.75rem;
-            font-weight: 700;
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
-            color: var(--text);
-        }
-
-        h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-top: 1.5rem;
-            margin-bottom: 0.75rem;
-            color: var(--text);
-        }
-
-        p {
-            font-size: 1rem;
-            line-height: 1.8;
-            margin-bottom: 1.25rem;
-            color: var(--text);
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .meta {
-            font-size: 0.9rem;
-            color: var(--muted);
-            margin-bottom: 2rem;
-        }
-
-        article {
-            font-size: 1.05rem;
-            line-height: 1.8;
-        }
-
-        .bold-hook {
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--accent);
-            margin-bottom: 1.5rem;
-            padding: 1.5rem;
-            background-color: rgba(200, 246, 90, 0.08);
-            border-left: 4px solid var(--accent);
-            border-radius: 4px;
-        }
-
-        .toc {
-            background-color: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            margin: 2.5rem 0;
-        }
-
-        .toc h3 {
-            margin-top: 0;
-            margin-bottom: 1.5rem;
-        }
-
-        .toc ol {
-            margin-left: 1.5rem;
-        }
-
-        .toc li {
-            margin-bottom: 0.75rem;
-        }
-
-        .toc a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        .stat-box {
-            background-color: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            margin: 2rem 0;
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-description {
-            font-size: 1rem;
-            color: var(--text);
-            margin-bottom: 1rem;
-        }
-
-        .stat-source {
-            font-size: 0.85rem;
-            color: var(--muted);
-        }
-
-        .cta-box {
-            background: var(--card);
-            border: 1px solid var(--accent);
-            border-radius: 12px;
-            padding: 2.5rem;
-            margin: 3rem 0;
-            text-align: center;
-        }
-
-        .cta-box-label {
-            color: var(--accent);
-            font-weight: 600;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.5rem;
-        }
-
-        .cta-box-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 0.75rem;
-            color: var(--text);
-        }
-
-        .cta-box-text {
-            color: var(--muted);
-            margin-bottom: 1.5rem;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: var(--accent);
-            color: var(--black);
-            padding: 1rem 2rem;
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-
-        .cta-button:hover {
-            opacity: 0.9;
-            text-decoration: none;
-        }
-
-        .section-end {
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            padding: 2rem 0;
-            margin: 3rem 0;
-        }
-
-        .callout {
-            background-color: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        .callout-title {
-            font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 0.75rem;
-        }
-
-        .callout p {
-            margin-bottom: 0;
-        }
-
-        .cta-section {
-            background: var(--card);
-            border-radius: 16px;
-            padding: 3rem;
-            text-align: center;
-            margin-top: 3rem;
-        }
-
-        .cta-section h2 {
-            margin-top: 0;
-        }
-
-        .cta-section p {
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .secondary-cta {
-            display: inline-block;
-            background: transparent;
-            color: var(--accent);
-            padding: 1rem 2rem;
-            border: 1px solid var(--accent);
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s;
-            margin-left: 1rem;
-        }
-
-        .secondary-cta:hover {
-            background: rgba(200, 246, 90, 0.1);
-            text-decoration: none;
-        }
-
-        ol, ul {
-            margin-left: 1.5rem;
-            margin-bottom: 1.25rem;
-        }
-
-        li {
-            margin-bottom: 0.75rem;
-        }
-
-        footer {
-            background-color: var(--dark);
-            border-top: 1px solid var(--border);
-            padding: 3rem 2rem;
-            margin-top: 4rem;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-            margin-top: 1.5rem;
-        }
-
-        .footer-links a {
-            color: var(--muted);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-links a:hover {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        .bold-text {
-            font-weight: 700;
-            color: var(--text);
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-
-            h2 {
-                font-size: 1.5rem;
-            }
-
-            .container {
-                padding: 1.5rem;
-            }
-
-            .cta-section {
-                padding: 2rem;
-            }
-
-            .secondary-cta {
-                display: block;
-                margin-left: 0;
-                margin-top: 1rem;
-            }
-        }
-    </style>
 </head>
-<body>
-    <header>
-        <nav>
-            <a href="/" class="logo">Logic Based Marketing</a>
-            <ul class="nav-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="/blog.html">Blog</a></li>
-                <li><a href="/calculator.html">Calculator</a></li>
-                <li><a href="/calculator">Use the Free Calculator</a></li>
-            </ul>
-        </nav>
-    </header>
+<body class="post-page">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WWQCMM9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<nav class="top">
+  <div class="wrap">
+    <a href="/" class="logo">Logic <em>Based</em> Marketing</a>
+    <div class="nav-links">
+      <a href="/gauntlet.html">Watch</a>
+      <a href="/case-studies.html">Proof</a>
+      <a href="/calculator.html">Giveaway Math</a>
+      <a href="/true-cac.html">Real Lead Cost</a>
+      <a href="/booking.html" class="btn btn-red">Book a Call</a>
+    </div>
+  </div>
+</nav>
+<main class="paper"><article class="post narrow">
+<p class="post-kicker"><a href="/blog.html">The Lead Cost Guides</a></p>
 
-    <div class="container">
-        <article>
             <div class="article-header">
                 <h1>Marketing Attribution Is Broken. Here's What to Use Instead.</h1>
                 <div class="meta">By Tyler Sass | Updated March 2026 | 8 min read</div>
@@ -442,7 +70,7 @@
 
             <p>After 2021, you lose 40 to 60% of your data. Maybe more. Your platforms tell you one story. Your business tells you another. And you don't know which is real.</p>
 
-            <p>That gap isn't shrinking. It's growing.</p>
+            <p>That gap is growing.</p>
 
             <h2 id="why-tools-fail">Why Attribution Tools Can't Fix a Data Problem</h2>
 
@@ -472,15 +100,14 @@
 
             <p>And you don't know it's wrong until you look at your actual financial results. By then, you've already wasted three months of budget.</p>
 
-            <p>The founder who skips the tool and looks at their bank account isn't as fancy. But they're right more often. And they know the difference between what they know and what they're guessing.</p>
+            <p>The founder who skips the tool and looks at their bank account is right more often. And they know the difference between what they know and what they're guessing.</p>
 
             <!-- Mid-Article CTA -->
-            <div class="cta-box">
-                <div class="cta-box-label">FREE TOOL</div>
-                <div class="cta-box-title">Skip attribution. See your real CAC.</div>
-                <div class="cta-box-text">The calculator uses your actual business numbers, not platform data. 90 seconds.</div>
-                <a href="/calculator.html" class="cta-button">Run the Free Calculator</a>
-            </div>
+            <div class="post-cta">
+  <h3>What does one lead really cost you?</h3>
+  <p>Ad dashboards guess. Your books know. Drop in one expense report and see your real lead cost. Your files stay on your computer.</p>
+  <a href="/true-cac.html" class="btn btn-red">Find My Real Lead Cost</a>
+</div>
 
             <h2 id="accounting-works">The Alternative: Accounting-Based CAC</h2>
 
@@ -494,7 +121,7 @@
 
             <p><span class="bold-text">Total Expenses (from your P&L) / New Customers Acquired = CAC</span></p>
 
-            <p>Not just ad spend. Not just marketing. Everything on the P&L that touches customer acquisition: ad spend, payroll, software, tools, overhead. All of it.</p>
+            <p>Everything on the P&L that touches customer acquisition: ad spend, payroll, software, tools, overhead. All of it.</p>
 
             <p>Your accounting system shows you the total expenses. Your CRM or ecommerce platform shows you the customers. The division is your real CAC.</p>
 
@@ -502,7 +129,7 @@
 
             <h2 id="how-it-works">How All-In CAC Actually Works</h2>
 
-            <p>The problem most founders face isn't calculating CAC. It's deciding which customers count.</p>
+            <p>The hard part for most founders is deciding which customers count.</p>
 
             <p>Did the customer from three months ago count against this month's budget? What about deals that took six months to close? What about customers who came back because of a referral?</p>
 
@@ -528,7 +155,7 @@
 
             <p>Real CAC was $2,800.</p>
 
-            <p>That's a 15 to 1 difference. Not 10%. Not a margin of error. A completely different number.</p>
+            <p>That's a 15 to 1 difference. A completely different number.</p>
 
             <p>Why? The platform data was only capturing 30% of their customer acquisitions. Phone sales, repeat customers, channel partners, inbound leads with no UTM data. All invisible to the platforms.</p>
 
@@ -554,7 +181,7 @@
 
             <p>That's it. Three colors. One number per channel. No attribution models. No guesses.</p>
 
-            <p>You get this data directly from your accounting records, your CRM, and your payment processor. Not from platforms. Not from tools. From your actual business data.</p>
+            <p>You get this data directly from your accounting records, your CRM, and your payment processor.</p>
 
             <p>Most founders can build this scorecard in an afternoon. Update it monthly. Make decisions in 15 minutes.</p>
 
@@ -584,7 +211,7 @@
 
             <p>Clarity. Time. Money. In that order.</p>
 
-            <p><span class="bold-text">Clarity:</span> You know what your customers actually cost. Not guesses. Not estimates. Facts.</p>
+            <p><span class="bold-text">Clarity:</span> You know what your customers actually cost.</p>
 
             <p><span class="bold-text">Time:</span> No more wrestling with attribution tools. No more waiting for reports. You have the answer in minutes using a spreadsheet.</p>
 
@@ -597,7 +224,7 @@
             <h2 id="faq">Frequently Asked Questions</h2>
 
             <h3>What if I don't have good CRM data?</h3>
-            <p>Most founders don't. Start with what you have. If your CRM is bad, your sales process is worse. Fix the CRM first. In the meantime, count customers from your accounting records. It's not perfect, but it's better than guessing.</p>
+            <p>Most founders don't. Start with what you have. If your CRM is bad, your sales process is worse. Fix the CRM first. In the meantime, count customers from your accounting records. It beats guessing.</p>
 
             <h3>What about indirect customers or channel partners?</h3>
             <p>Count them. They came in during your acquisition window. They count toward your marketing efficiency. If partners are dragging your CAC up, that's useful information. You can adjust the deal or the partnership.</p>
@@ -616,44 +243,25 @@
 
             <div class="section-end">
                 <h2>Stop Trusting Platforms. Start Trusting Math.</h2>
-                <p>Attribution was built on a lie. The lie was that you could trust platform data. That's not true anymore. It wasn't really true before, either.</p>
+                <p>Attribution was built on a lie. The lie was that you could trust platform data. You never really could.</p>
                 <p>Your accounting system is boring. Your spreadsheet is ugly. But they're right.</p>
                 <p>That's better than any tool that looks good and tells lies.</p>
             </div>
 
             <!-- Final CTA -->
-            <div class="cta-section">
-                <h2>Stop Guessing. Start Counting.</h2>
-                <p>The calculator shows you what your business is actually paying per customer. No attribution model needed. Just math.</p>
-                <a href="/calculator.html" class="cta-button">Run the Free Revenue Leak Calculator</a>
-                <p style="margin-top: 1.5rem; color: var(--muted);">Or <a href="/calculator" style="color: var(--accent);">use the free calculator</a> to find your number in 90 seconds.</p>
-            </div>
-        </article>
-    </div>
-
-    <footer>
-        <div class="footer-content">
-            <p>&copy; 2026 <a href="https://logicbasedmarketing.com" style="color: inherit; text-decoration: none;">Logic Based Marketing</a>. All rights reserved.</p>
-            <p>Built for founders and operators who care about unit economics.</p>
-            <p style="font-size: 0.85rem; color: var(--muted); margin-top: 1rem;">Results referenced on this site reflect specific client engagements. Individual results vary based on industry, data quality, and business model.</p>
-            <div class="footer-links">
-                <a href="/">Home</a>
-                <a href="/blog.html">Blog</a>
-                <a href="/calculator.html">Calculator</a>
-                <a href="/privacy.html">Privacy</a>
-                <a href="/calculator">Use the Free Calculator</a>
-                <a href="https://www.facebook.com/profile.php?id=61586913237446" target="_blank">Facebook</a>
-                <a href="https://x.com/TheWizardSpoke" target="_blank">X</a>
-                <a href="https://www.linkedin.com/in/tyler-sass-85237b97/" target="_blank">LinkedIn</a>
-            </div>
-        </div>
-    </footer>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WWQCMM9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-
-<script src="/chat-widget.js" defer></script>
-<script src="/email-popup.js" defer></script>
-<script src="/abandon-tracking.js" defer></script>
+            
+        
+</article></main>
+<footer class="paper">
+  <div class="wrap">
+    <a href="/" class="logo">Logic <em>Based</em> Marketing</a>
+    <p>The Greatest B2B Giveaways on Earth. A tribute to P.T. Barnum, the Godfather of Giveaways.</p>
+    <p style="margin-top:10px;"><a href="/booking.html">Book a Call</a> &nbsp;&#9733;&nbsp; <a href="/gauntlet.html">Watch</a> &nbsp;&#9733;&nbsp; <a href="/calculator.html">Giveaway Math</a> &nbsp;&#9733;&nbsp; <a href="/true-cac.html">Real Lead Cost</a> &nbsp;&#9733;&nbsp; <a href="/blog.html">Guides</a></p>
+    <p style="margin-top:10px;"><a href="https://www.facebook.com/profile.php?id=61586913237446" target="_blank" rel="noopener">Facebook</a> &nbsp;&#9733;&nbsp; <a href="https://www.linkedin.com/in/tyler-sass-85237b97/" target="_blank" rel="noopener">LinkedIn</a></p>
+    <p style="margin-top:14px;">&copy; 2026 Logic Based Marketing, Tyler Sass &nbsp;&#9733;&nbsp; <a href="/privacy.html">Privacy Policy</a></p>
+    <p class="disc">Results referenced on this site reflect specific client engagements. Individual results vary.</p>
+  </div>
+</footer>
+<script src="/chat-widget.js?v=20261217a" defer></script>
 </body>
 </html>

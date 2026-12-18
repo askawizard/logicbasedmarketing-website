@@ -44,3 +44,5 @@ RewriteRule ^(.*)$ $1.html [L]
     Header set X-Robots-Tag "noindex"
   </FilesMatch>
 </IfModule>
+Redirect 301 /blog/revenue-leak-report.html /blog.html
+Redirect 301 /blog/revenue-leak-audit-process.html /blog.html

@@ -17,10 +17,11 @@
 <meta property="og:image" content="https://logicbasedmarketing.com/images/headshot.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%239b1c1c'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-weight='bold' font-size='20' fill='%23f5eedf'>L</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rye&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/LibreCaslonText-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Rye-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/lbm.css?v=20261209g">
+<link rel="stylesheet" href="/assets/preview.css?v=20261218a">
 <link rel="stylesheet" href="/assets/book.css?v=20261209e">
 </head>
 <body>
@@ -31,9 +32,8 @@
   <div class="wrap">
     <a href="/" class="logo">Logic <em>Based</em> Marketing</a>
     <div class="nav-links">
-      <a href="/case-studies.html" aria-current="page">Case Studies</a>
-      <a href="/who-am-i.html">Who Am I</a>
-      <a href="/#guarantee">The Guarantee</a>
+      <a href="/gauntlet.html">Watch</a>
+      <a href="/case-studies.html">Proof</a>
       <a href="/calculator.html">Giveaway Math</a>
       <a href="/true-cac.html">Real Lead Cost</a>
       <a href="/booking.html" class="btn btn-red">Book a Call</a>
@@ -265,7 +265,8 @@
         <div class="case-tag">Your business</div>
         <h2>Your case file is next.</h2>
         <p>I will cut your paid lead cost in half. If I don&apos;t, I work with you for free until I do. I take one company per industry. When it&apos;s gone, it&apos;s gone.</p>
-        <p style="margin-top:22px;"><a href="/booking.html" class="btn btn-red">Book a Call</a></p>
+        <p style="margin-top:22px;"><a href="/booking.html" class="btn btn-red">Book a Call</a>
+      <p class="second-door">Not ready to book? <a href="/gauntlet.html">Watch the Giveaway Gauntlet</a> first.</p></p>
       </div>
     </div>
 
@@ -295,5 +296,6 @@
   if (sessionStorage.getItem('lbmCurtain')) { document.body.classList.add('open','seen'); } else { sessionStorage.setItem('lbmCurtain','1'); requestAnimationFrame(function () { setTimeout(function () { document.body.classList.add('open'); }, 150); }); }
 </script>
 <script src="/abandon-tracking.js?v=20261218" defer></script>
+<script src="/chat-widget.js?v=20261217a" defer></script>
 </body>
 </html>

@@ -1,391 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WWQCMM9');</script>
 <!-- End Google Tag Manager -->
-<title>Revenue Operations Blog | B2B Data & Guides</title>
-<meta name="description" content="Data-driven guides on revenue operations, customer acquisition cost, and marketing attribution. Why small businesses with serious ad spend lose $50K to $200K/month.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c8f65a'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='20' fill='%230a0a0a'>L</text></svg>">
-<meta property="og:image" content="https://logicbasedmarketing.com/images/headshot.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --black: #0a0a0a; --dark: #111111; --card: #161616;
-    --border: #1e1e1e; --accent: #c8f65a;
-    --accent-dim: rgba(200,246,90,0.10); --red: #ff5252;
-    --text: #efefef; --muted: #6b6b6b; --white: #ffffff;
-  }
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Inter', sans-serif; background: var(--black); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: rgba(10,10,10,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
-  .nav-logo { font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
-  .nav-logo span { color: var(--white); }
-  .nav-links { display: flex; align-items: center; gap: 32px; }
-  .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-  .nav-links a:hover, .nav-links a.active { color: var(--white); }
-  .nav-cta { padding: 10px 22px; background: var(--accent); color: var(--black) !important; font-weight: 800 !important; border-radius: 7px; font-size: 13px !important; }
-  .nav-cta:hover { background: #d4f96a !important; }
-  /* Hamburger */
-  .nav-hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; z-index: 201; }
-  .nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--white); margin: 5px 0; transition: all 0.3s; border-radius: 2px; }
-  .nav-hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-  .nav-hamburger.active span:nth-child(2) { opacity: 0; }
-  .nav-hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-  @media (max-width: 768px) {
-    nav { padding: 16px 20px; flex-wrap: wrap; }
-    .nav-hamburger { display: block; order: 2; }
-    .nav-logo { order: 1; }
-    .nav-links {
-      display: none; flex-direction: column; width: 100%;
-      gap: 0; padding-top: 16px;
-      border-top: 1px solid var(--border); margin-top: 16px;
-      order: 3;
-    }
-    .nav-links.active { display: flex; }
-    .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 15px !important; color: var(--text) !important; }
-    .nav-links a:last-child { border-bottom: none; }
-    .nav-links .nav-cta { margin-top: 8px; text-align: center; display: block; padding: 14px 22px; }
-  }
-
-  .page-hero { padding: 140px 24px 60px; text-align: center; border-bottom: 1px solid var(--border); }
-  .page-tag { display: inline-block; background: var(--accent-dim); border: 1px solid rgba(200,246,90,0.25); color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 16px; border-radius: 100px; margin-bottom: 20px; }
-  .page-h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; color: var(--white); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px; }
-  .page-sub { font-size: 17px; color: var(--muted); max-width: 540px; margin: 0 auto; line-height: 1.65; }
-
-  .blog-grid-section { max-width: 1100px; margin: 0 auto; padding: 80px 24px; }
-
-  .featured-article { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 48px; margin-bottom: 64px; }
-  @media (max-width: 900px) { .featured-article { grid-template-columns: 1fr; } }
-  .featured-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
-  .featured-title { font-size: clamp(24px, 3vw, 34px); font-weight: 800; color: var(--white); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 16px; }
-  .featured-title a { color: inherit; text-decoration: none; transition: color 0.2s; }
-  .featured-title a:hover { color: var(--accent); }
-  .featured-desc { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 24px; }
-  .featured-meta { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
-  .featured-meta span { color: var(--accent); }
-  .featured-stats { display: flex; flex-direction: column; gap: 16px; }
-  .featured-stat-card { background: var(--dark); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
-  .featured-stat-card .num { font-size: 32px; font-weight: 900; color: var(--red); letter-spacing: -0.02em; line-height: 1; }
-  .featured-stat-card .num.g { color: var(--accent); }
-  .featured-stat-card .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-top: 6px; }
-
-  .articles-section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-  .articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 64px; }
-  @media (max-width: 900px) { .articles-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 1100px) and (min-width: 600px) { .articles-grid { grid-template-columns: 1fr 1fr; } }
-
-  .article-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; transition: border-color 0.2s; }
-  .article-card:hover { border-color: rgba(200,246,90,0.3); }
-  .article-cat { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-  .article-title { font-size: 18px; font-weight: 700; color: var(--white); letter-spacing: -0.01em; line-height: 1.3; margin-bottom: 10px; }
-  .article-title a { color: inherit; text-decoration: none; transition: color 0.2s; }
-  .article-title a:hover { color: var(--accent); }
-  .article-excerpt { font-size: 13px; color: var(--muted); line-height: 1.65; flex: 1; margin-bottom: 20px; }
-  .article-meta { font-size: 11px; color: #444; display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); }
-  .article-read-time { color: var(--muted); }
-  .article-link { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 12px; letter-spacing: 0.05em; }
-  .article-link:hover { color: #d4f96a; }
-
-  .cta-banner { background: var(--accent); border-radius: 20px; padding: 56px 48px; text-align: center; margin: 0 24px 80px; max-width: 1052px; margin-left: auto; margin-right: auto; }
-  .cta-banner h2 { font-size: clamp(24px, 3.5vw, 36px); font-weight: 800; color: var(--black); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 12px; }
-  .cta-banner p { font-size: 16px; color: rgba(0,0,0,0.6); margin-bottom: 28px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.6; }
-  .cta-btn { display: inline-block; padding: 16px 36px; background: var(--black); color: var(--accent); font-size: 15px; font-weight: 800; border-radius: 10px; text-decoration: none; transition: all 0.2s; }
-  .cta-btn:hover { background: #111; transform: translateY(-2px); }
-
-  footer { background: var(--dark); border-top: 1px solid var(--border); padding: 40px 24px; text-align: center; }
-  .footer-logo { font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-  .footer-logo span { color: var(--white); }
-  footer p { font-size: 12px; color: var(--muted); }
-  footer a { color: var(--muted); text-decoration: none; }
-  footer a:hover { color: var(--text); }
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2B Lead Cost Guides | Logic Based Marketing</title>
+<meta name="description" content="Plain guides on customer acquisition cost, attribution and what a lead really costs a B2B company. Then find your own number with a free tool.">
+<link rel="canonical" href="https://logicbasedmarketing.com/blog.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%239b1c1c'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='20' fill='%23e0a32a' font-family='Georgia'>L</text></svg>">
+<link rel="preload" href="/assets/fonts/LibreCaslonText-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Rye-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/lbm.css?v=20261209g">
+<link rel="stylesheet" href="/assets/preview.css?v=20261218a">
 </head>
 <body>
-
-<nav>
-  <a href="/" class="nav-logo">Logic<span>Based</span> Marketing</a>
-  <button class="nav-hamburger" aria-label="Menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-  <div class="nav-links">
-    <a href="/#problem">The Problem</a>
-    <a href="/#proof">Case Study</a>
-    <a href="/calculator.html">Calculator</a>
-    <a href="/blog.html" class="active">Blog</a>
-    <a href="/booking" class="nav-cta">Book a Call →</a>
-  </div>
-</nav>
-
-<div class="page-hero">
-  <div class="page-tag">Revenue Intelligence</div>
-  <h1 class="page-h1">Data-Driven Guides for<br>Growing Businesses</h1>
-  <p class="page-sub">No fluff. No stock photo language. Just the numbers, the methodology, and what to replace with AI.</p>
-</div>
-
-<div class="blog-grid-section">
-
-  <!-- FEATURED -->
-  <div class="featured-article">
-    <div>
-      <div class="featured-label">★ Featured Guide</div>
-      <h2 class="featured-title"><a href="/blog/fully-loaded-blended-cac.html">Your Real Customer Acquisition Cost: The Number Your Platforms Won't Show You</a></h2>
-      <div class="featured-meta">By Tyler Sass &nbsp;·&nbsp; <span>15 min read</span> &nbsp;·&nbsp; Revenue Operations</div>
-      <p class="featured-desc">Your ad platform says your CAC is $181. Your real CAC is $2,800. The gap between those two numbers is driving every bad decision your business is making. This is how to find the real number and what to do when you see it.</p>
-      <a href="/blog/fully-loaded-blended-cac.html" class="article-link" style="font-size:14px;">Read the Full Guide →</a>
-    </div>
-    <div class="featured-stats">
-      <div class="featured-stat-card">
-        <div class="num">15×</div>
-        <div class="lbl">Average CAC gap: reported vs. real</div>
-      </div>
-      <div class="featured-stat-card">
-        <div class="num g">$161K</div>
-        <div class="lbl">Monthly waste found in 30 days</div>
-      </div>
-      <div class="featured-stat-card">
-        <div class="num">$1.19</div>
-        <div class="lbl">Spent per $1 earned: before the fix</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ARTICLES GRID -->
-  <div class="articles-section-label">All Guides</div>
-  <div class="articles-grid">
-
-    <div class="article-card">
-      <div class="article-cat">Revenue Operations</div>
-      <h3 class="article-title"><a href="/blog/cac30-metric.html">CAC30: How to Know Your Real Customer Acquisition Cost (Free Calculator)</a></h3>
-      <p class="article-excerpt">LTV:CAC looks great on paper. CAC30 tells you if you can actually afford to keep acquiring customers. The formula, benchmarks, and why this metric changes every growth decision you make.</p>
-      <div class="article-meta">
-        <span class="article-read-time">14 min read</span>
-        <a href="/blog/cac30-metric.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-    <div class="article-card">
-      <div class="article-cat">Statistics &amp; Data</div>
-      <h3 class="article-title"><a href="/blog/revenue-operations-statistics-2026.html">2026 Revenue Operations Statistics: The Data Behind the Revenue Leak Epidemic</a></h3>
-      <p class="article-excerpt">47 revenue operations statistics for 2026, covering team alignment, funnel performance, CAC benchmarks, and why RevOps-aligned businesses grow 3x faster.</p>
-      <div class="article-meta">
-        <span class="article-read-time">12 min read</span>
-        <a href="/blog/revenue-operations-statistics-2026.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-    <div class="article-card">
-      <div class="article-cat">Statistics &amp; Data</div>
-      <h3 class="article-title"><a href="/blog/customer-acquisition-cost-statistics-2026.html">2026 Customer Acquisition Cost Benchmarks: What Your Business Should Actually Be Paying</a></h3>
-      <p class="article-excerpt">41 customer acquisition cost statistics and industry benchmarks for 2026. See how your CAC compares, and why most businesses are calculating it wrong.</p>
-      <div class="article-meta">
-        <span class="article-read-time">11 min read</span>
-        <a href="/blog/customer-acquisition-cost-statistics-2026.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-    <div class="article-card">
-      <div class="article-cat">Marketing Attribution</div>
-      <h3 class="article-title"><a href="/blog/marketing-attribution-guide.html">Marketing Attribution Is Broken. Here's What to Use Instead.</a></h3>
-      <p class="article-excerpt">Phone sales with no data. Collections counted as new revenue. Multiple payment processors. How attribution breaks and the exact methodology to fix it.</p>
-      <div class="article-meta">
-        <span class="article-read-time">15 min read</span>
-        <a href="/blog/marketing-attribution-guide.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-    <div class="article-card">
-      <div class="article-cat">Business Growth</div>
-      <h3 class="article-title"><a href="/blog/10m-wall.html">The $10M Wall: Why Growth Stalls and What Actually Breaks It</a></h3>
-      <p class="article-excerpt">There's a wall most founder-led businesses hit somewhere between $1M and $10M. Every instinct says to add more: more staff, more ads, more channels. The data says something different.</p>
-      <div class="article-meta">
-        <span class="article-read-time">12 min read</span>
-        <a href="/blog/10m-wall.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-    <div class="article-card">
-      <div class="article-cat">Vendor Management</div>
-      <h3 class="article-title"><a href="/blog/how-to-fire-bad-marketing-vendor.html">How to Know Which Marketing Vendors Are Lying to You</a></h3>
-      <p class="article-excerpt">Most founders have fired three agencies and hired the same problem again. The issue isn't the agency. It's that you don't have the data to prove whether they work.</p>
-      <div class="article-meta">
-        <span class="article-read-time">14 min read</span>
-        <a href="/blog/how-to-fire-bad-marketing-vendor.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-    <div class="article-card">
-      <div class="article-cat">Revenue Operations</div>
-      <h3 class="article-title"><a href="/blog/23-signs-revenue-operations-broken.html">23 Signs Your Revenue Operation Is Broken (And You Don't Even Know It)</a></h3>
-      <p class="article-excerpt">Most founders don't realize their revenue operation is broken until the damage is done. Here are 23 warning signs to check right now.</p>
-      <div class="article-meta">
-        <span class="article-read-time">15 min read</span>
-        <a href="/blog/23-signs-revenue-operations-broken.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- NEW POSTS SECTION -->
-  <div class="articles-section-label" style="margin-top:48px;">New: Industry Research &amp; Tools</div>
-  <div class="articles-grid">
-
-    <div class="article-card">
-      <div class="article-cat">Industry Study</div>
-      <h3 class="article-title"><a href="/blog/revenue-leak-report.html">The Revenue Leak Report: What 40+ Audits Exposed</a></h3>
-      <p class="article-excerpt">Original analysis from 15+ years and 40+ engagements. 94% of founder-led businesses have at least one material revenue leak. The median finding: $68K/month in wasted spend.</p>
-      <div class="article-meta">
-        <span class="article-read-time">18 min read</span>
-        <a href="/blog/revenue-leak-report.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-    <div class="article-card">
-      <div class="article-cat">Methodology</div>
-      <h3 class="article-title"><a href="/blog/revenue-leak-audit-process.html">How We Find $50,000 in Hidden Waste (The Exact Process)</a></h3>
-      <p class="article-excerpt">What actually happens when a business takes The $50,000 Challenge. Where the hidden waste shows up, why dashboards miss it, and how the real numbers change everything about where you spend.</p>
-      <div class="article-meta">
-        <span class="article-read-time">16 min read</span>
-        <a href="/blog/revenue-leak-audit-process.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-    <div class="article-card">
-      <div class="article-cat">Revenue Operations</div>
-      <h3 class="article-title"><a href="/blog/founder-guide-revenue-operations.html">The Founder's Guide to Knowing What's Actually Working in Your Business</a></h3>
-      <p class="article-excerpt">The 4,000-word founder's guide to RevOps. What it actually is, the 7 systems that drive it, when to build vs. hire vs. use a fractional, and the first 30 days of building it right.</p>
-      <div class="article-meta">
-        <span class="article-read-time">20 min read</span>
-        <a href="/blog/founder-guide-revenue-operations.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-    <div class="article-card">
-      <div class="article-cat">Hiring</div>
-      <h3 class="article-title"><a href="/blog/pre-growth-hire-checklist.html">Before You Hire Anyone: Fix the Leak Eating Your Growth Budget</a></h3>
-      <p class="article-excerpt">If 5+ items on the checklist are incomplete, fix operations before adding headcount. A great hire into a broken system produces broken results faster.</p>
-      <div class="article-meta">
-        <span class="article-read-time">14 min read</span>
-        <a href="/blog/pre-growth-hire-checklist.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-    <div class="article-card">
-      <div class="article-cat">Practitioner</div>
-      <h3 class="article-title"><a href="/blog/what-40-businesses-taught-real-cac.html">What 40 Businesses Taught Me About the Real Cost of Growth</a></h3>
-      <p class="article-excerpt">15 years. 40+ audits. The patterns, the numbers, and what separates operators who find leaks from those who don't. Including the $161K/month story.</p>
-      <div class="article-meta">
-        <span class="article-read-time">13 min read</span>
-        <a href="/blog/what-40-businesses-taught-real-cac.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-    <div class="article-card">
-      <div class="article-cat">Revenue Operations</div>
-      <h3 class="article-title"><a href="/blog/revenue-operations-small-business.html">Revenue Operations for Businesses Under $15M: Why You're Overcomplicating It</a></h3>
-      <p class="article-excerpt">Most founders think RevOps is enterprise-only. Wrong. It's most critical for small businesses, and you don't need a $300K hire to build it.</p>
-      <div class="article-meta">
-        <span class="article-read-time">15 min read</span>
-        <a href="/blog/revenue-operations-small-business.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- STATS PAGES SECTION -->
-  <div class="articles-section-label" style="margin-top:48px;">Statistics &amp; Research</div>
-  <div class="articles-grid">
-
-    <div class="article-card">
-      <div class="article-cat">Statistics</div>
-      <h3 class="article-title"><a href="/blog/revenue-operations-statistics.html">Revenue Operations Statistics That Explain Why You're Losing Money (2026)</a></h3>
-      <p class="article-excerpt">41 revenue operations statistics from Forrester, McKinsey, Aberdeen, Salesforce, and more. Organized by category with citations for every stat.</p>
-      <div class="article-meta">
-        <span class="article-read-time">10 min read</span>
-        <a href="/blog/revenue-operations-statistics.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-    <div class="article-card">
-      <div class="article-cat">Statistics</div>
-      <h3 class="article-title"><a href="/blog/marketing-attribution-statistics.html">Marketing Attribution Statistics That Prove Nobody Knows What's Working (2026)</a></h3>
-      <p class="article-excerpt">38 attribution statistics covering multi-touch adoption, platform reporting gaps, and the revenue cost of bad attribution. Every stat sourced.</p>
-      <div class="article-meta">
-        <span class="article-read-time">10 min read</span>
-        <a href="/blog/marketing-attribution-statistics.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-    <div class="article-card">
-      <div class="article-cat">Statistics</div>
-      <h3 class="article-title"><a href="/blog/customer-acquisition-cost-statistics.html">Customer Acquisition Cost Statistics That Prove You're Overpaying (2026 Data)</a></h3>
-      <p class="article-excerpt">42 CAC statistics covering all-in vs. platform-reported costs, industry benchmarks, LTV:CAC ratios, payback periods, and hidden costs. All sourced.</p>
-      <div class="article-meta">
-        <span class="article-read-time">10 min read</span>
-        <a href="/blog/customer-acquisition-cost-statistics.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-    <div class="article-card">
-      <div class="article-cat">Tools</div>
-      <h3 class="article-title"><a href="/blog/best-tools-fractional-cro-revops.html">Best Tools for Fractional CROs and RevOps Leaders 2026: 22 Tools That Move Revenue</a></h3>
-      <p class="article-excerpt">22 tools used across 40+ engagements. Attribution, CRM, email, analytics, prospecting, and RevOps infrastructure. No affiliate links. No sponsored placements.</p>
-      <div class="article-meta">
-        <span class="article-read-time">12 min read</span>
-        <a href="/blog/best-tools-fractional-cro-revops.html" class="article-link">Read →</a>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- CTA BANNER -->
-  <div class="cta-banner">
-    <h2>Find out where your marketing<br>money is hiding, and what to replace with AI.</h2>
-    <p>The Revenue Leak Calculator takes 90 seconds. You'll get an estimated dollar figure, then book a free call to verify it against your actual numbers.</p>
-    <p style="font-size: 14px; color: #c8f65a; margin-top: 8px; margin-bottom: 16px;">Tyler only takes 3 new clients per month. Spots fill fast.</p>
-    <a href="/calculator.html" class="cta-btn">Run the Free Calculator →</a>
-  </div>
-
-</div>
-
-<footer>
-  <div class="footer-logo">Logic<span>Based</span> Marketing</div>
-  <p style="margin-top:8px;margin-bottom:12px;">Revenue Intelligence for small businesses with serious ad spend</p>
-  <p><a href="/calculator">Free Calculator</a> &nbsp;·&nbsp; <a href="/blog.html">Blog</a> &nbsp;·&nbsp; <a href="/booking">Book a Call</a> &nbsp;·&nbsp; <a href="mailto:tyler@logicbasedmarketing.com">tyler@logicbasedmarketing.com</a></p>
-  <p style="margin-top:12px;"><a href="https://www.facebook.com/profile.php?id=61586913237446" target="_blank">Facebook</a> &nbsp;·&nbsp; <a href="https://x.com/TheWizardSpoke" target="_blank">X</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/tyler-sass-85237b97/" target="_blank">LinkedIn</a></p>
-  <p style="margin-top:16px;">© 2026 Logic Based Marketing · Tyler Sass &nbsp;·&nbsp; <a href="/privacy.html">Privacy Policy</a></p>
-</footer>
-
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WWQCMM9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-
-<script>
-(function(){
-  var btn = document.querySelector('.nav-hamburger');
-  var links = document.querySelector('.nav-links');
-  btn.addEventListener('click', function(){
-    btn.classList.toggle('active');
-    links.classList.toggle('active');
-    btn.setAttribute('aria-expanded', btn.classList.contains('active'));
-  });
-  links.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){
-      btn.classList.remove('active');
-      links.classList.remove('active');
-      btn.setAttribute('aria-expanded','false');
-    });
-  });
-})();
-</script>
+<nav class="top">
+  <div class="wrap">
+    <a href="/" class="logo">Logic <em>Based</em> Marketing</a>
+    <div class="nav-links">
+      <a href="/gauntlet.html">Watch</a>
+      <a href="/case-studies.html">Proof</a>
+      <a href="/calculator.html">Giveaway Math</a>
+      <a href="/true-cac.html">Real Lead Cost</a>
+      <a href="/booking.html" class="btn btn-red">Book a Call</a>
+    </div>
+  </div>
+</nav>
+<header class="hero velvet small-hero">
+  <div class="wrap"><div class="hero-frame">
+    <h1>The Lead Cost Guides</h1>
+    <p class="sub">What a lead really costs you, how to count it and where the money goes. Read one, then find your own number.</p>
+    <a href="/true-cac.html" class="btn btn-red">Find My Real Lead Cost</a>
+  </div></div>
+</header>
+<section class="paper"><div class="wrap"><div class="guide-grid">
+<a class="guide-card" href="/blog/10m-wall.html"><h3>The $10M Wall: Why Growth Stalls and What Actually Breaks It</h3><p>For small businesses, you can&#x27;t see what&#x27;s working. Your spending is fragmented across too many channels. That&#x27;s the $10M Wall. Here&#x27;s how to break through it with CAC visibility.</p></a>
+<a class="guide-card" href="/blog/23-signs-revenue-operations-broken.html"><h3>23 Signs You&#x27;re Bleeding Money and Can&#x27;t See It</h3><p>23 signs you&#x27;re bleeding money and can&#x27;t see it. Discover hidden revenue leaks, CAC blindness, and why your dashboard says you&#x27;re winning while your bank account says otherwise.</p></a>
+<a class="guide-card" href="/blog/best-tools-fractional-cro-revops.html"><h3>Why More Tools Won&#x27;t Fix Your Revenue Problem (And What Actually Will)</h3><p>Stop buying more tools. You don&#x27;t have a tool gap. You have a math gap. Learn why the average founder is blind to their real All-In CAC, and why that costs more than any SaaS subscription ever will.</p></a>
+<a class="guide-card" href="/blog/cac30-metric.html"><h3>CAC30: Know Your Real Customer Cost</h3><p>CAC30 measures what you really earn from new customers in their first 30 days. Learn the formula, see real examples, and find what one lead really costs you with the free Real Lead Cost tool.</p></a>
+<a class="guide-card" href="/blog/customer-acquisition-cost-statistics-2026.html"><h3>2026 Customer Acquisition Cost Benchmarks: What Your Business Should Actually Be Paying</h3><p>2026 customer acquisition cost benchmarks by industry. See what winners vs losers are paying. Compare your CAC to All-In benchmarks. Find your target and measure progress.</p></a>
+<a class="guide-card" href="/blog/customer-acquisition-cost-statistics.html"><h3>Customer Acquisition Cost Statistics That Prove You&#x27;re Overpaying (2026 Data)</h3><p>Customer acquisition cost statistics that expose the hidden costs you&#x27;re missing. See why your real CAC is 5-15x higher than your dashboard shows. 2026 data on All-In CAC, hidden expenses, and revenue leaks.</p></a>
+<a class="guide-card" href="/blog/founder-guide-revenue-operations.html"><h3>The Founder&#x27;s Guide to Knowing What&#x27;s Actually Working in Your Business</h3><p>Your dashboards look great. Your bank account doesn&#x27;t. This guide shows you why vendor-reported metrics lie and how to find your real customer acquisition cost. The method used to identify $161K/month in wasted spend.</p></a>
+<a class="guide-card" href="/blog/fully-loaded-blended-cac.html"><h3>Your Real Customer Acquisition Cost</h3><p>Your real CAC includes everything: ad spend, tools, payroll, overhead. Platforms only show ad spend. Here&#x27;s how to find what&#x27;s really killing your margin.</p></a>
+<a class="guide-card" href="/blog/how-to-fire-bad-marketing-vendor.html"><h3>How to Know Which Marketing Vendors Are Lying to You (And What to Do About It)</h3><p>Every vendor&#x27;s report says they&#x27;re winning. But if everyone is winning, why is your bank account flat? Learn how to spot lying vendors, calculate your real CAC, and fire the ones destroying your profits.</p></a>
+<a class="guide-card" href="/blog/marketing-attribution-guide.html"><h3>Marketing Attribution Is Broken. Here&#x27;s What to Use Instead.</h3><p>Attribution is broken since iOS 14. Multi-touch, last-click, first-click don&#x27;t work anymore. Skip attribution. Calculate real CAC from accounting instead. Bank account doesn&#x27;t lie.</p></a>
+<a class="guide-card" href="/blog/marketing-attribution-statistics.html"><h3>Marketing Attribution Statistics That Prove Nobody Knows What&#x27;s Working (2026)</h3><p>Marketing attribution statistics prove nobody really knows what&#x27;s working. See the data: attribution tools miss 85% of customer touchpoints, platforms over-report by 140-200%, and most brands are blind to their real CAC. Here&#x27;s why accounting works better.</p></a>
+<a class="guide-card" href="/blog/pre-growth-hire-checklist.html"><h3>Before You Hire Anyone: Fix the Leak That&#x27;s Eating Your Growth Budget</h3><p>You don&#x27;t have a hiring problem. You have a visibility problem. Before your next growth hire, fix the numbers. See what&#x27;s actually working. Avoid $150K in wasted salary.</p></a>
+<a class="guide-card" href="/blog/revenue-operations-small-business.html"><h3>Revenue Operations for Businesses Under $15M</h3><p>Revenue Operations for businesses under $15M isn&#x27;t about platforms or complex systems. It&#x27;s one number: your real All-In CAC. Cut through the enterprise RevOps noise and learn what actually works at your scale.</p></a>
+<a class="guide-card" href="/blog/revenue-operations-statistics-2026.html"><h3>2026 Revenue Operations Statistics: The Data Behind the Revenue Leak Epidemic</h3><p>47 fresh revenue operations statistics for 2026 showing why the revenue leak problem is getting worse. CAC gaps are widening. Founders are losing money faster. The data.</p></a>
+<a class="guide-card" href="/blog/revenue-operations-statistics.html"><h3>Revenue Operations Statistics That Explain Why You&#x27;re Losing Money (2026)</h3><p>41 revenue operations statistics that expose where money leaks from your business. Understand why 75% of high-growth companies have RevOps, why ad platforms lie about CAC, and how to stop losing money through broken processes.</p></a>
+<a class="guide-card" href="/blog/what-40-businesses-taught-real-cac.html"><h3>What Real Lead Cost Taught Me</h3><p>What 40 businesses taught me about real customer acquisition cost. 15 years. Platform showed $181. Real cost was $2,800. Here are the lessons.</p></a>
+</div></div></section>
+<footer class="paper">
+  <div class="wrap">
+    <a href="/" class="logo">Logic <em>Based</em> Marketing</a>
+    <p>The Greatest B2B Giveaways on Earth. A tribute to P.T. Barnum, the Godfather of Giveaways.</p>
+    <p style="margin-top:10px;"><a href="/booking.html">Book a Call</a> &nbsp;&#9733;&nbsp; <a href="/gauntlet.html">Watch</a> &nbsp;&#9733;&nbsp; <a href="/calculator.html">Giveaway Math</a> &nbsp;&#9733;&nbsp; <a href="/true-cac.html">Real Lead Cost</a> &nbsp;&#9733;&nbsp; <a href="/blog.html">Guides</a></p>
+    <p style="margin-top:10px;"><a href="https://www.facebook.com/profile.php?id=61586913237446" target="_blank" rel="noopener">Facebook</a> &nbsp;&#9733;&nbsp; <a href="https://www.linkedin.com/in/tyler-sass-85237b97/" target="_blank" rel="noopener">LinkedIn</a></p>
+    <p style="margin-top:14px;">&copy; 2026 Logic Based Marketing, Tyler Sass &nbsp;&#9733;&nbsp; <a href="/privacy.html">Privacy Policy</a></p>
+    <p class="disc">Results referenced on this site reflect specific client engagements. Individual results vary.</p>
+  </div>
+</footer>
 <script src="/chat-widget.js?v=20261217a" defer></script>
-<script src="/email-popup.js" defer></script>
-<script src="/abandon-tracking.js?v=20261218" defer></script>
-<div style="text-align:center;padding:16px 20px;font-size:11px;color:#666;border-top:1px solid #333;margin-top:40px;">Results referenced on this site reflect specific client engagements. Individual results vary based on industry, data quality, and business model.</div>
 </body>
 </html>
