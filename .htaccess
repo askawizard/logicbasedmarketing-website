@@ -8,6 +8,13 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\.logicbasedmarketing\.com$ [NC]
 RewriteRule ^(.*)$ https://logicbasedmarketing.com/$1 [R=301,L]
 
+# Retired pages (2026-12-18, Tyler): old $50K-offer pages 301 to their current twin; portfolio + editor are gone (410).
+RewriteRule ^(portfolio|editor)(\.html)?$ - [G,NC,L]
+RewriteRule ^portfolio/ - [G,NC,L]
+RewriteRule ^(pricing|one-pager|proposal)(\.html)?$ https://logicbasedmarketing.com/booking.html [R=301,NC,L]
+RewriteRule ^(vegas|calculator-landing)(\.html)?$ https://logicbasedmarketing.com/true-cac.html [R=301,NC,L]
+RewriteRule ^thank-you(\.html)?$ https://logicbasedmarketing.com/call-booked.html [R=301,NC,QSA,L]
+
 # Serve .html files without the extension
 # If the request doesn't have an extension and a .html file exists, serve it
 RewriteCond %{REQUEST_FILENAME} !-f
