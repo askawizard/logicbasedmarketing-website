@@ -86,16 +86,5 @@
 </footer>
 
 <script src="/assets/giveaway.js?v=20261217a"></script>
-<!-- Booking conversion (moved from the retired thank-you.html, 2026-12-18): only when the visit comes from the booking redirect, not from an email link. -->
-<script>
-  (function () {
-    var q = location.search, r = document.referrer || '';
-    if (/koalendar\.com/i.test(r) || /utm_medium=redirect/i.test(q)) {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'booking_completed', page_path: '/call-booked.html', conversion_type: 'koalendar_booking' });
-      window.dispatchEvent(new CustomEvent('lbm:booking_completed'));
-    }
-  })();
-</script>
 </body>
 </html>
