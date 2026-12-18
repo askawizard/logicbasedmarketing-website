@@ -661,6 +661,7 @@
       "submit": "Tell Me When It Opens",
       "doneHead": "You're on the list.",
       "doneLede": "I'll text and email you the minute the doors open.",
+      "doneLedeEmail": "I'll email you the minute the doors open.",
       "submitSms": "Text Me When It Opens",
       "submitEmail": "Email Me Only"
     },
@@ -670,6 +671,7 @@
       "submit": "Put Me First in Line",
       "doneHead": "You're first in line.",
       "doneLede": "I'll text and email you before the next giveaway opens to anyone else.",
+      "doneLedeEmail": "I'll email you before the next giveaway opens to anyone else.",
       "submitSms": "Text Me First",
       "submitEmail": "Email Me Only"
     },

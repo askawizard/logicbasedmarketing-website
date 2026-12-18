@@ -5,7 +5,7 @@
    from a button (memory: no exposed forms). Honeypot + 3 second time guard on submit. */
 (function () {
   'use strict';
-  var CONFIG_URL = '/data/giveaway-config.json?v=20261213a';
+  var CONFIG_URL = '/data/giveaway-config.json?v=20261217a';
   var doc = document, PAGE = doc.body.getAttribute('data-page') || 'landing';
   var qs = new URLSearchParams(location.search);
   window.dataLayer = window.dataLayer || [];
@@ -381,7 +381,7 @@
           } else {
             push(MODE === 'waitlist' ? 'giveaway_waitlist_submit' : 'giveaway_full_waitlist', { event_id: eventId });
             var M = MODE === 'waitlist' ? F.waitlist : F.full;
-            $('.gm-dialog', m).innerHTML = '<button type="button" class="gm-x" data-close aria-label="Close">&times;</button><h2>' + esc(M.doneHead) + '</h2><p class="gw-lede">' + esc(M.doneLede) + '</p>';
+            $('.gm-dialog', m).innerHTML = '<button type="button" class="gm-x" data-close aria-label="Close">&times;</button><h2>' + esc(M.doneHead) + '</h2><p class="gw-lede">' + esc(SMS !== 'yes' && M.doneLedeEmail ? M.doneLedeEmail : M.doneLede) + '</p>';
           }
         }).catch(function () { $$('button[type=submit]', m).forEach(function (x) { x.disabled = false; }); btn.textContent = label; $('[data-err="send"]', m).hidden = false; });
       });

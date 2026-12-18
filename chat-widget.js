@@ -429,7 +429,7 @@
         <input type="text" id="lbm-cf-name" placeholder="Your name" autocomplete="name" />\
         <input type="email" id="lbm-cf-email" placeholder="Email address" autocomplete="email" />\
         <input type="tel" id="lbm-cf-phone" placeholder="Phone number" autocomplete="tel" />\
-        <label class="lbm-consent"><input type="checkbox" id="lbm-cf-consent" /> I agree to receive communications from Logic Based Marketing. No spam, ever.</label>\
+        <label class="lbm-consent"><input type="checkbox" id="lbm-cf-consent" /> By continuing, you agree that Logic Based Marketing may email, call and text you about your numbers, giveaways and offers, including with automated systems, AI and AI-generated or prerecorded voice. Consent isn\'t required to buy. Msg and data rates may apply. Reply STOP to opt out. <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a></label>\
         <p class="lbm-form-error" id="lbm-cf-error">Please fill in all fields.</p>\
         <button class="lbm-form-btn" id="lbm-cf-submit">Start chatting</button>\
       </div>\
