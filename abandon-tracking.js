@@ -46,11 +46,11 @@
       // Use sendBeacon for reliability on page unload, fall back to fetch
       var payload = JSON.stringify({ email: email, tags: [tag] });
       if (navigator.sendBeacon) {
-        navigator.sendBeacon(API_BASE + '/api/tag', new Blob([payload], { type: 'application/json' }));
+        navigator.sendBeacon(API_BASE + '/api/tag', new Blob([payload], { type: 'text/plain;charset=UTF-8' })); // simple request, no CORS preflight
       } else {
         fetch(API_BASE + '/api/tag', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
           body: payload,
           keepalive: true,
         }).catch(function () { /* silent */ });
@@ -110,7 +110,25 @@
 
   function initCalculatorAbandon(email) {
     // Only run on calculator page
-    if (window.location.pathname.indexOf('calculator') === -1) return;
+    if (!/calculator|true-cac/.test(window.location.pathname)) return;
+
+    // The tool pages push dataLayer events; turn them into the lbm:* events below (2026-12-18).
+    window.dataLayer = window.dataLayer || [];
+    var origPush = window.dataLayer.push;
+    window.dataLayer.push = function (o) {
+      try {
+        if (o && o.event === 'calculator_started') window.dispatchEvent(new Event('lbm:calculator_started'));
+        if (o && o.event === 'calculator_lead_captured') window.dispatchEvent(new Event('lbm:calculator_completed'));
+      } catch (e) { /* silent */ }
+      return origPush.apply(window.dataLayer, arguments);
+    };
+    // Leaving the page with the tool started but not finished = abandon (the 10-minute timer only covers open tabs).
+    window.addEventListener('pagehide', function () {
+      if (getFlag(CALC_STARTED_KEY) && !getFlag(CALC_COMPLETED_KEY) && !getFlag('lbm_calc_abandon_sent')) {
+        setFlag('lbm_calc_abandon_sent');
+        sendTag(email, 'calculator-abandoned');
+      }
+    });
 
     // Listen for calculator start (custom event from calculator.html)
     window.addEventListener('lbm:calculator_started', function () {
@@ -118,7 +136,8 @@
 
       // Set a timeout — if they don't complete, tag as abandoned
       setTimeout(function () {
-        if (!getFlag(CALC_COMPLETED_KEY)) {
+        if (!getFlag(CALC_COMPLETED_KEY) && !getFlag('lbm_calc_abandon_sent')) {
+          setFlag('lbm_calc_abandon_sent');
           sendTag(email, 'calculator-abandoned');
         }
       }, CALCULATOR_ABANDON_DELAY);

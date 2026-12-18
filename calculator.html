@@ -250,6 +250,7 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
         source: 'giveaway_math', leads: leads.value || DEFAULT_LEADS, cpl: cpl.value, industry: INDUSTRIES[sel.value].n,
         discount_pct: pct.value, promo_sales: promo.value };
       try { fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(function () {}); } catch (err) {}
+      try { var d = new Date(); d.setTime(d.getTime() + 365*864e5); document.cookie = 'lbm_known_email=' + encodeURIComponent(body.email) + ';expires=' + d.toUTCString() + ';path=/;SameSite=Lax'; } catch (err) {}
       window.dataLayer.push({ event: 'calculator_lead_captured', calc_type: 'giveaway_math', industry: body.industry });
     }
     unlocked = true;
@@ -277,6 +278,6 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
   calc(); setLocked();
 })();
 </script>
-<script src="/abandon-tracking.js" defer></script>
+<script src="/abandon-tracking.js?v=20261218" defer></script>
 </body>
 </html>

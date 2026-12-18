@@ -514,6 +514,7 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
         company: $('fco').value.trim(), industry: $('ftrade').value, city: $('fcity').value.trim(), revenue: $('frev').value, marketing_spend: $('fspend').value, sales_team: $('fteam').value };
       if (result) { body.true_cac = Math.round(result.cac || 0); body.real_cpl = Math.round(result.cpl || 0); body.marketing_per_year = Math.round(result.spendYear || 0); body.giveaway_budget = Math.round(result.save); }
       try { fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(function () {}); } catch (err) {}
+      try { var d = new Date(); d.setTime(d.getTime() + 365*864e5); document.cookie = 'lbm_known_email=' + encodeURIComponent(body.email) + ';expires=' + d.toUTCString() + ';path=/;SameSite=Lax'; } catch (err) {}
       window.dataLayer.push({ event: 'calculator_lead_captured', calc_type: 'true_cac', gate: mode });
     }
     unlocked = true; closeModal(); setLocked();
@@ -523,6 +524,6 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
   $('fmbook').addEventListener('click', function () { window.dataLayer.push({ event: 'calculator_cta_clicked', calc_type: 'true_cac' }); });
 })();
 </script>
-<script src="/abandon-tracking.js" defer></script>
+<script src="/abandon-tracking.js?v=20261218" defer></script>
 </body>
 </html>
