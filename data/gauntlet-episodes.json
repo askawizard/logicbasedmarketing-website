@@ -1,7 +1,20 @@
 {
   "_how": "One entry per published Giveaway Gauntlet episode. Add the new one at the TOP (newest first). id = the YouTube video id, title = the exact YouTube title, published = YYYY-MM-DD.",
   "episodes": [
-    { "id": "JeAiTd18yFE", "title": "Car Dealership Giveaway: 4 Mistakes + The Fix", "published": "2026-12-18" },
-    { "id": "yPLsGsu4MJI", "title": "\"Who Okayed This?\" Rating a $50,000 Coffee Shop Giveaway", "published": "2026-12-16" }
+    {
+      "id": "362mKz9a-Z8",
+      "title": "This Roofer Gives Away a $7,500 Roof Every Christmas",
+      "published": "2026-12-20"
+    },
+    {
+      "id": "JeAiTd18yFE",
+      "title": "Car Dealership Giveaway: 4 Mistakes + The Fix",
+      "published": "2026-12-18"
+    },
+    {
+      "id": "yPLsGsu4MJI",
+      "title": "\"Who Okayed This?\" Rating a $50,000 Coffee Shop Giveaway",
+      "published": "2026-12-16"
+    }
   ]
 }
