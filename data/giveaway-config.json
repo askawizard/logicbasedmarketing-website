@@ -22,11 +22,11 @@
   "timezone": "America/Los_Angeles",
   "tzLabel": "Pacific Time",
   "dates": {
-    "_note": "Dates LOCKED by Tyler 2026-12-12. Clock times = offer doc proposal, Tyler confirms.",
-    "open": "2027-01-05T00:00:00-08:00",
-    "close": "2027-01-12T23:59:00-08:00",
-    "winner": "2027-01-13T12:00:00-08:00",
-    "claim": "2027-01-20T23:59:00-08:00"
+    "_note": "NO DATES SET. Tyler 2026-12-22: he never set a date; the old Jan 5-13 dates were invented. Fill only when Tyler gives them.",
+    "open": null,
+    "close": null,
+    "winner": null,
+    "claim": null
   },
   "api": {
     "_note": "Live = the lbm-chatbot Worker with the giveaway routes added at launch (runbook step 3). On localhost, or any URL with ?gw_mock=1, the page runs in mock mode: entries stay in that browser, no network calls.",
@@ -729,7 +729,7 @@
   "rules": {
     "_note": "DRAFT for the lawyer (GIVEAWAY_KB/05 must-haves + offer doc section 7). Rules cannot change once entries open.",
     "title": "Official Rules: Win A Year of Giveaways",
-    "updated": "Effective January 5, 2027. These rules cannot change once entries open.",
+    "updated": "Effective date to be announced. These rules cannot change once entries open.",
     "summaryHead": "The short version",
     "summary": [
       "Free to enter. No purchase needed, and buying won't help you win.",

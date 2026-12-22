@@ -38,11 +38,12 @@
 
     var D = {}; ['open', 'close', 'winner', 'claim'].forEach(function (k) { D[k] = Date.parse(C.dates[k]); });
     function fmtLong(t) {
+      if (isNaN(t)) return 'a date to be announced';
       var d = new Date(t);
       return d.toLocaleDateString('en-US', { timeZone: C.timezone, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) +
         ' at ' + d.toLocaleTimeString('en-US', { timeZone: C.timezone, hour: 'numeric', minute: '2-digit' }) + ' ' + C.tzLabel;
     }
-    function fmtShort(t) { return new Date(t).toLocaleDateString('en-US', { timeZone: C.timezone, month: 'long', day: 'numeric' }); }
+    function fmtShort(t) { if (isNaN(t)) return 'TBA'; return new Date(t).toLocaleDateString('en-US', { timeZone: C.timezone, month: 'long', day: 'numeric' }); }
 
     var stack = C.valueStack || { core: [], bonus: [] };
     var totalValue = sum(stack.core) + sum(stack.bonus);
@@ -113,7 +114,7 @@
     function cookie(n) { var m = doc.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
 
     /* ---------------- phase + countdown ---------------- */
-    function phase() { var t = now(); return t < D.open ? 'before' : t <= D.close ? 'open' : t < D.winner ? 'closed' : 'announced'; }
+    function phase() { var t = now(); if (isNaN(D.open)) return 'before'; return t < D.open ? 'before' : t <= D.close ? 'open' : t < D.winner ? 'closed' : 'announced'; }
     var PH = phase();
     doc.body.setAttribute('data-phase', PH);
     function pad(n) { return n < 10 ? '0' + n : '' + n; }
@@ -133,10 +134,11 @@
     $$('[data-countdown]').forEach(function (el) {
       var cd = C.page.countdown;
       if (el.getAttribute('data-countdown') === 'winner') {
-        if (now() < D.winner) buildCountdown(el, D.winner, C.thanks.countdownHead); else el.innerHTML = '<p class="gw-cd-label">' + esc(cd.announced) + '</p>';
+        if (isNaN(D.winner)) el.innerHTML = ''; else if (now() < D.winner) buildCountdown(el, D.winner, C.thanks.countdownHead); else el.innerHTML = '<p class="gw-cd-label">' + esc(cd.announced) + '</p>';
         return;
       }
-      if (PH === 'before') buildCountdown(el, D.open, cd.beforeOpen);
+      if (isNaN(D.open)) el.innerHTML = '';
+      else if (PH === 'before') buildCountdown(el, D.open, cd.beforeOpen);
       else if (PH === 'open') buildCountdown(el, D.close, cd.open);
       else if (PH === 'closed') buildCountdown(el, D.winner, cd.closed);
       else el.innerHTML = '<p class="gw-cd-label">' + esc(cd.announced) + '</p>';
