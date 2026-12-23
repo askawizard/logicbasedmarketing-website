@@ -2,6 +2,16 @@
   "_how": "One entry per published Giveaway Gauntlet episode. Add the new one at the TOP (newest first). id = the YouTube video id, title = the exact YouTube title, published = YYYY-MM-DD.",
   "episodes": [
     {
+      "id": "t4bqTnuG3Vs",
+      "title": "A $20,000 Tractor Giveaway Where Nobody Gets a Tractor",
+      "published": "2026-12-23"
+    },
+    {
+      "id": "Sv68n7Tqf_4",
+      "title": "What a $6,400 Pet Shop Giveaway Gets Wrong",
+      "published": "2026-12-21"
+    },
+    {
       "id": "362mKz9a-Z8",
       "title": "This Roofer Gives Away a $7,500 Roof Every Christmas",
       "published": "2026-12-20"
