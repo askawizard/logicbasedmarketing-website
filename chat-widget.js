@@ -391,7 +391,7 @@
       sending = false;
       console.error('LBM Chat error:', err);
       var firstName = contactInfo.name.split(' ')[0];
-      var greeting = "Hi {first}. What kind of business do you run? I work with one company per industry, so let's see if yours is still open.".replace('{first}', firstName);
+      var greeting = "Hi {first}. What kind of business do you run?".replace('{first}', firstName);
       messages.push({ role: 'assistant', content: greeting });
       appendMessage('bot', greeting);
       saveSession();
