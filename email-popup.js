@@ -47,7 +47,7 @@
     '    <div class="lbm-popup-stat"><span class="lbm-popup-num">Free</span><span class="lbm-popup-label">takes 90 seconds</span></div>',
     '  </div>',
     '  <a href="/calculator.html" id="lbm-popup-cta">Calculate Your Real All-In CAC &rarr;</a>',
-    '  <div class="lbm-popup-sub">Then book a call to verify it against your real numbers.</div>',
+    '  <div class="lbm-popup-sub">Then bring your number to my free live webinar.</div>',
     '</div>'
   ].join('\n');
 

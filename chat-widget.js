@@ -447,7 +447,7 @@
       hideTyping();
       sending = false;
       console.error('LBM Chat error:', err);
-      var errMsg = "I'm having a connection issue. You can reach Tyler directly at tyler@logicbasedmarketing.com or book here: https://koalendar.com/e/giveaway-call";
+      var errMsg = "I'm having a connection issue. You can reach Tyler directly at tyler@logicbasedmarketing.com or save a seat at my free live webinar: https://logicbasedmarketing.com/live.html?from=chat_error";
       messages.push({ role: 'assistant', content: errMsg });
       appendMessage('bot', errMsg);
       saveSession();
