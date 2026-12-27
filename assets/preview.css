@@ -2,6 +2,7 @@
 .gift-line { font-size: clamp(19px, 2.3vw, 24px); color: #fff3d6; font-weight: 700; max-width: 720px; margin: 6px auto 10px; }
 .second-door { margin-top: 14px; font-size: 17px; font-style: italic; }
 .velvet .second-door, .velvet .second-door a { color: var(--gold-hi); }
+.velvet .leaf .second-door, .velvet .leaf .second-door a { color: var(--red); }
 .gw-strip { background: var(--gold); color: #2a0407; font-weight: 700; text-align: center; padding: 10px 0; }
 .gw-strip .wrap { display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap; }
 .gw-strip .btn { font-size: 15px; padding: 8px 18px; }
@@ -74,7 +75,10 @@
 .post .formula { background: #fbf1d6; border: 1px solid #c9a35a; padding: 12px 16px; font-weight: 700; border-radius: 6px; overflow-x: auto; }
 .post .benchmark-label { font-weight: 700; display: block; } .post .benchmark-note { font-size: 15px; font-style: italic; }
 .post, .post * { overflow-wrap: anywhere; }
+.post th, .post td { overflow-wrap: normal; }
 @media (max-width: 760px) {
   .gift-grid, .ep-grid, .guide-grid { grid-template-columns: 1fr; }
   .post { padding: 28px 18px 44px; }
 }
+
+@media (max-width: 400px) { nav.top .wrap { padding: 0 14px; gap: 10px; } nav.top .logo { font-size: clamp(12px, 3.5vw, 17px); } }

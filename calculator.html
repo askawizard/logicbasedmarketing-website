@@ -16,7 +16,7 @@
 <link rel="preload" href="/assets/fonts/Rye-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/lbm.css?v=20261227b">
-<link rel="stylesheet" href="/assets/preview.css?v=20261218a">
+<link rel="stylesheet" href="/assets/preview.css?v=20261227c">
 <style>
 /* lbm-ph-example: placeholders read as examples, never as entered data */
 input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
@@ -81,7 +81,7 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
 
       <div class="gm-out is-locked" id="gmout" aria-live="polite">
         <div class="gm-lock" id="gmlock">
-          <p class="gm-lock-t">Your numbers are ready.</p>
+          <p class="gm-lock-t" id="gmlockt">Type your leads to see what you&apos;d keep.</p>
           <button type="button" class="btn btn-red" id="unlockbtn">Show Me My Numbers</button>
         </div>
         <div class="result-label">What you keep in a year of 4 giveaways</div>
@@ -92,7 +92,7 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
         </div>
         <p class="gm-note">That estimate is half your paid lead cost, the same promise as my guarantee. One equipment seller did far better: <b id="client">$0</b> for the same leads ($100 down to $8.50 a lead).</p>
         <p class="gm-note" id="discblock" hidden>Plus about <b id="discout">$0</b> a year you stop giving away in discounts. A giveaway brings buyers in without taking money off your price.</p>
-        <p class="gm-free">Want to keep that money? I&apos;ll show you how on my free live webinar.</p>
+        <p class="gm-free"><b data-live-date>Free live webinar.</b> Want to keep that money? I&apos;ll show you how on my free live webinar.</p>
         <a href="/live?from=calculator_2" class="btn btn-red gm-cta" id="ctabtn">Save My Free Seat</a>
       </div>
     </div>
@@ -195,6 +195,7 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
     var L = Math.max(0, leads.value === '' ? DEFAULT_LEADS : (parseFloat(leads.value) || 0));
     var C = Math.max(0, parseFloat(cpl.value) || 0);
     var today = L * C, est = today * 0.5, client = today * 0.085;
+    $('gmlockt').textContent = L > 0 && leads.value !== '' ? 'Your numbers are ready.' : 'Type your leads to see what you\u2019d keep.';
     $('today').textContent = money(today);
     $('est').textContent = money(est);
     $('client').textContent = money(client);
@@ -247,12 +248,12 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
     var ok = phone.replace(/[^0-9]/g, '').length >= 10;
     $('err2').hidden = ok;
     if (!ok) return;
-    var bot = $('fsite').value !== '' || (Date.now() - openedAt) < 3000;
+    var bot = $('fsite').value !== '';
     if (!bot) {
       var body = { name: $('fname').value.trim(), email: $('femail').value.trim(), phone: phone, consent: 'email+call+text, AI/prerecorded voice, v2026-12-09',
         source: 'giveaway_math', leads: leads.value || DEFAULT_LEADS, cpl: cpl.value, industry: INDUSTRIES[sel.value].n,
         discount_pct: pct.value, promo_sales: promo.value };
-      try { fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(function () {}); } catch (err) {}
+      try { fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).then(function (r) { if (!r.ok) throw 0; }).catch(function () { setTimeout(function () { fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(function () {}); }, 2500); }); } catch (err) {}
       try { var d = new Date(); d.setTime(d.getTime() + 365*864e5); document.cookie = 'lbm_known_email=' + encodeURIComponent(body.email) + ';expires=' + d.toUTCString() + ';path=/;SameSite=Lax'; } catch (err) {}
       window.dataLayer.push({ event: 'calculator_lead_captured', calc_type: 'giveaway_math', industry: body.industry });
     }

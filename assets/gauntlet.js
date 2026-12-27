@@ -20,7 +20,7 @@
     lists.forEach(function (el) {
       var lim = parseInt(el.getAttribute('data-limit') || '0', 10);
       var show = lim ? eps.slice(0, lim) : eps;
-      el.innerHTML = show.map(function (e, i) { return card(e, total - i); }).join('') + el.innerHTML;
+      el.insertAdjacentHTML('afterbegin', show.map(function (e, i) { return card(e, total - i); }).join('')); // never rebuild the list: that kills the sign-up button inside it
     });
   }).catch(function () {});
   document.addEventListener('click', function (ev) {

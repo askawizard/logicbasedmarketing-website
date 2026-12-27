@@ -406,7 +406,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserv
 var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();var k=0,t=setInterval(function(){order[k].classList.add('on');k++;N.textContent=k+' booked';if(k>=order.length){clearInterval(t);N.textContent='Fully booked'}},35)},{threshold:.35});
 io.observe(document.getElementById('cals'))})();
 </script>
-<script src="/assets/gauntlet.js?v=20261218a" defer></script>
+<script src="/assets/gauntlet.js?v=20261227c" defer></script>
 <script src="/chat-widget.js?v=20261220t" defer></script>
 <script src="/assets/attr.js" defer></script>
 </body>

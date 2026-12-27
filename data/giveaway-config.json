@@ -1,35 +1,16 @@
 {
-  "_readme": "GIVEAWAY 001: THE ONE CONFIG. Every word, date, number and endpoint for giveaway.html, giveaway-thanks.html and giveaway-rules.html. Change copy here and only here. Key map + who owns what: Offer-Product/GIVEAWAY_001/02_TECH_RUNBOOK.md section 4. Tokens usable in any string: {{open}} {{close}} {{winner}} {{claim}} (long, Pacific), {{openShort}} {{closeShort}} {{winnerShort}} {{claimShort}}, {{grandPrize}} {{grandPrizeName}} {{secondPrize}} {{referralPrize}} {{totalValue}} {{arv}} {{cap}} {{sponsor}} {{sponsorEmail}} {{voidStates}}, and in HTML-allowed strings {{rulesLink}} {{privacyLink}}. No em dashes. Dollar figures allowed ONLY in valueStack (Tyler ruling 2026-12-12), the Official Rules ARV, and the hero.sub value + ogTitle (Hormozi review 2026-12-13).",
-  "_open_items": [
-    "TYLER: lbm-brand renamed 4 stack items to hide method (Drumroll, Curtain Call, Ad Build, Quick Answer) and rewrote 5 descriptions. Confirm or rename.",
-    "TYLER: spots-left line is OFF (page.counterLeft empty): compliance allows only one scarcity claim (one company per industry). Cap still enforced and in rule 6.",
-    "TYLER: clock times. Set: 12:00 AM PT open (coordinator 2026-12-12), 11:59 PM close, 12:00 PM winner announcement, 11:59 PM claim.",
-    "TYLER: entry cap (cap). 230 set by the Hormozi review 2026-12-13 (was a 400 placeholder from the Prime launch); Tyler to confirm.",
-    "TYLER: confirm the 18 item names + bonus 4 (valueStack).",
-    "TYLER: sponsor legal entity + mailing address for the rules.",
-    "TYLER (2026-12-12 rulings applied): referrer prize = A Second Year of Giveaways, ARV $18,000, total ARV $36,000. Decide: may the referrer's company be in the SAME industry as the winner (conflicts with one company per industry)?",
-    "TYLER RULING 2026-12-12 night (funnel), wording updated 2026-12-13: pre-reveal = grand prize only. The Qualified Entrant Credit ($4,500 toward A Year of Giveaways) is never shown on the landing page, thank-you page, lead form or pre-reveal emails/texts; it is revealed only in e18 ('your answers qualified you for a $4,500 credit') after the winner reveal, claim by call before {{claim}}. Rule 8 names it in neutral terms.",
-    "TYLER RULING 2026-12-12 night: every eligible entry gets a free AI audit (a bonus for all, not a prize, no purchase), scheduled after the reveal on the same call as the prize claim. Rules 8A.",
-    "VSL: vsl.url is empty, so call-booked.html shows the placeholder. Paste the Content Director's video URL (https embed or .mp4) into vsl.url; nothing else changes.",
-    "LEGAL REVIEW FINAL (Tyler 2026-12-12): 10_LEGAL_REVIEW.md applied: rules 3, 5, 7, 8 (referral, odds, winner costs, industry), 8A (option b thank-you offers), 9, 10, 11; two-button consent v2026-12-12c; NRS 598.137 disclosure next to the prize; Prize Picker value removed; e18 = compliant thank-you email only. Attorney-confirm items took the safer option (see 02 runbook).",
-    "TYLER 2026-12-13: sponsor = Ask a Wizard LLC (business name Ask a Wizard; no DBA filing needed). Sponsor address stays (his call on a PO Box/PMB). Callback number 714-408-8759 decided.",
-    "LAWYER 2026-12-13 (10_LEGAL_REVIEW.md, AI calls + texts): consent v2026-12-13d (seller named, AI voice + AI text replies, recorded/transcribed), rule 2 sponsor, rule 14 opt-out paths. Re-run tools/prerender_rules.py.",
-    "TYLER 2026-12-13: the old Second Place Prize is now the Qualified Entrant Credit (rule 8): Hormozi wording, 'your answers qualified your business for a $4,500 credit', chosen by Sponsor, more than one entrant can receive it, not cash, not transferable, claim within 7 days. Texts avoid prize-notice words (Twilio 30945). Legal note in 10_LEGAL_REVIEW.md item 6."
-  ],
   "id": "GIVEAWAY_001",
   "slug": "giveaway-001",
   "version": "2026-12-13-phone-first",
   "timezone": "America/Los_Angeles",
   "tzLabel": "Pacific Time",
   "dates": {
-    "_note": "NO DATES SET. Tyler 2026-12-22: he never set a date; the old Jan 5-13 dates were invented. Fill only when Tyler gives them.",
     "open": null,
     "close": null,
     "winner": null,
     "claim": null
   },
   "api": {
-    "_note": "Live = the lbm-chatbot Worker with the giveaway routes added at launch (runbook step 3). On localhost, or any URL with ?gw_mock=1, the page runs in mock mode: entries stay in that browser, no network calls.",
     "base": "https://lbm-chatbot.thewizard-dd8.workers.dev",
     "enter": "/api/giveaway/enter",
     "count": "/api/giveaway/count",
@@ -45,7 +26,6 @@
   "thanksPath": "/giveaway-thanks.html",
   "cap": 230,
   "counter": {
-    "_note": "Real count only, from Mailchimp tag giveaway-001-entered via the Worker. 'N companies entered' shows once the count reaches showEnteredAt; 'spots left' shows whenever cap is set. null cap = no spots line.",
     "refreshSeconds": 30,
     "showEnteredAt": 25
   },
@@ -78,7 +58,6 @@
         }
       ],
       "arv": 18000,
-      "_arv_note": "Official Rules ARV = retail price, what the 1099 reports (offer doc 1). The $58,887 stack total is labeled 'value if bought separately'.",
       "included": "Sponsor's planning, setup and management of four (4) B2B giveaway campaigns for the winner's company, one per calendar quarter, over twelve (12) months, plus the bonuses listed on the giveaway page.",
       "notIncluded": "The winner's own advertising budget, the prizes the winner's company gives away in its campaigns, and the winner's own sales staff are not included."
     },
@@ -88,7 +67,6 @@
       "line": "After the winner is announced, entrants whose answers qualify can get a $4,500 credit toward A Year of Giveaways.",
       "claim": "Book your call by {{claimShort}}, 11:59 PM PT to claim it.",
       "rulesLine": "Qualified Entrant Credit: after the winner is announced, Sponsor may give a $4,500 credit toward A Year of Giveaways to entrants whose answers qualify, chosen by Sponsor. More than one entrant can receive it. The credit is not cash, can't be transferred, and must be claimed within 7 days (by {{claim}}).",
-      "_note": "Tyler 2026-12-13 (Hormozi $100M Money Models wording): QUALIFIED ENTRANT CREDIT = a $4,500 credit toward A Year of Giveaways for entrants Tyler picks because their answers qualified their business; NOT every entrant, never 'because you entered', never 'won' or 'prize' for the credit. Cost-to-value: $58,887 in value for $13,500. 7 days to claim. Lead-up never mentions it (rules only). Picked entrants get e18 (tag giveaway-001-qualified-credit); everyone else gets e18b (free AI audit). $18,000 never on a site page.",
       "valueOff": 4500
     },
     "referral": {
@@ -104,7 +82,6 @@
     }
   },
   "valueStack": {
-    "_note": "Tai Lopez 10-8 stack from 01_OFFER_AND_PROOF.md section 1. value = whole US dollars for the YEAR (core items x4 giveaways, ad build counted once). value null = shown as 'Included' (unpriced bonus). Total is computed by the page, never typed. Legal review 2026-12-12: every dollar value needs a market source on file; The Prize Picker shows 'Included'. Total now $58,887.",
     "head": "Everything the winner gets, run for you.",
     "lede": "Low-end market value, item by item, for all four giveaways.",
     "coreLabel": "The Main Show",
@@ -247,7 +224,7 @@
       "s3": "Win A Year of Giveaways",
       "sub": "Four B2B giveaways, one every quarter, run for you: {{totalValue}} in value. Your sales calendar fills all year.",
       "cta": "Enter Free",
-      "note": "One winner takes the year. Refer a business: if they win, you win a year too. Many will enter, many will win.",
+      "note": "One winner takes the year. Refer a business: if they win, you win a year too.",
       "proof": "One giveaway: 150 qualified sales calls at $23 each. 2 reps booked solid in 2 hours.",
       "pays": "You bring the prize (something you already sell), an ad budget of any size, and someone to take the calls. I run the rest."
     },
@@ -302,7 +279,7 @@
     "proofHead": "One giveaway. Here's what it did.",
     "proof": [
       {
-        "admit": "B2B scale company",
+        "admit": "B2B equipment seller",
         "num": "$100 to $8.50",
         "lbl": "per lead, with 4x the leads."
       },
@@ -320,11 +297,6 @@
         "admit": "Las Vegas entertainment business",
         "num": "47 sales calls",
         "lbl": "at $13.74 each on a $646 budget."
-      },
-      {
-        "admit": "B2B scale company",
-        "num": "$53,890 to $244,752",
-        "lbl": "in Google Shopping sales, same 8 months, year over year."
       },
       {
         "admit": "Air purifier brand",
@@ -430,8 +402,7 @@
           "who": "An old-time showman who asks if your story would pull a crowd.",
           "tag": "Showman: will it pull a crowd?"
         }
-      ],
-      "_note": "Tyler ruling 2026-12-12: judging = game show. Must match Offer-Product/GIVEAWAY_001/judges/judges.json. Made-up AI characters, no real people."
+      ]
     },
     "audit": {
       "line": "Every entry gets a free AI audit: what AI could save you in 12 months. No charge, win or lose."
@@ -444,37 +415,23 @@
     },
     "proofLede": "A B2B company, one week of entries, one winner announced at noon.",
     "proofStar": {
-      "admit": "B2B scale company",
+      "admit": "B2B equipment seller",
       "head": "One giveaway, start to finish",
       "stats": [
         {
-          "num": "380 leads",
-          "lbl": "in 7 days, at $9 each"
-        },
-        {
           "num": "150 sales calls",
-          "lbl": "at $23 each, in 2 hours: 90 booked online, 60 called in"
+          "lbl": "at $23 each: 90 booked online, 60 called in"
         },
         {
-          "num": "1 hour",
-          "lbl": "to fill both sales reps' calendars"
-        },
-        {
-          "num": "$100,000+",
-          "lbl": "quoted from the 60 call-ins alone"
-        },
-        {
-          "num": "$4.20 back",
-          "lbl": "for every $1 spent, so far"
+          "num": "2 hours",
+          "lbl": "to book 2 full sales calendars"
         }
       ]
     },
     "proofMoreHead": "And it keeps happening. Every number came from a real client."
   },
   "form": {
-    "_note": "Data-driven: steps render in order. type = choice | text | email | tel | select | textarea. key = the field name sent to the Worker (see runbook section 5 for the Mailchimp mapping). The step with capture:true sends a partial contact (tag giveaway-001-started) the moment it's done. waitlistKeys = the only fields asked before doors open or after the cap. Consent is a disclosure line under the button, no checkboxes (Tyler, memory feedback_no_exposed_forms).",
     "smsVerify": false,
-    "_smsVerify_note": "Tyler ruling 2026-12-10: text-code phone check ON. Needs a verify provider on the Worker (runbook 3.6). Until then false.",
     "steps": [
       {
         "id": "timing",
@@ -688,7 +645,6 @@
       "doneHead": "You're on the list.",
       "doneLede": "When a giveaway opens near you, you'll hear first."
     },
-    "_area_note": "Tyler ruling 2026-12-12: Vegas first. Field city_zip with area:'clark' runs the Clark County check (ZIP 89002-89199 minus non-Clark ZIPs, or a Clark County city name) when leaving its step. Outside: soft message, optional opt-in sends stage 'out_of_area' (Worker tags OUT_OF_AREA, no entry). The Worker repeats the check server side.",
     "submitSms": "Enter and Text Me",
     "submitEmail": "Enter, Email Only"
   },
@@ -718,7 +674,6 @@
     "auditLbl": "Your real paid lead cost, and what AI could save your business in 12 months.",
     "auditNote": "I'll set it up after {{winnerShort}}. It won't affect judging, and you never have to buy.",
     "prizeLink": "See everything the winner gets",
-    "_note": "Tyler funnel ruling 2026-12-12 night: no booking and no credit on this page. Free AI audit ticket + grand prize link + referral share. Booking opens only after the reveal (e18).",
     "headNoEntry": "You're one step away.",
     "subNoEntry": "Enter free first, then come back here for your referral link.",
     "navCtaEntered": "Get My Link"
@@ -727,7 +682,6 @@
   "sponsorAddress": "2601 South Grand Canyon Dr, Apt. 1127, Las Vegas, NV 89117",
   "sponsorEmail": "tyler@logicbasedmarketing.com",
   "rules": {
-    "_note": "DRAFT for the lawyer (GIVEAWAY_KB/05 must-haves + offer doc section 7). Rules cannot change once entries open.",
     "title": "Official Rules: Win A Year of Giveaways",
     "updated": "Effective date to be announced. These rules cannot change once entries open.",
     "summaryHead": "The short version",
@@ -860,7 +814,6 @@
     ]
   },
   "tracking": {
-    "_note": "dataLayer event names. GTM maps them to GA4 + Meta (runbook section 7). Nothing is hardcoded in the HTML.",
     "events": {
       "view": "giveaway_view",
       "formOpen": "form_open",
@@ -892,20 +845,19 @@
   "rulesLinkText": "Official Rules (Las Vegas businesses only)",
   "eligibleArea": "Las Vegas businesses (Clark County, Nevada)",
   "vsl": {
-    "_note": "VSL_URL for call-booked.html (Content Director writes the script). https embed URL (YouTube/Vimeo/Loom embed) or a direct .mp4/.webm. Empty = placeholder.",
     "url": ""
   },
   "booked": {
     "title": "Your Call Is Booked | Logic Based Marketing",
     "head": "Your call is booked.",
-    "sub": "Your Google Meet link is in your inbox. Watch the video, then we talk about your calendar.",
+    "sub": "Your Google Meet link is in your inbox. Have these three things ready, and we go straight to your numbers.",
     "vslHead": "Watch this before we talk.",
     "vslNote": "Watch it first, and we go straight to your numbers.",
     "vslPlaceholder": "Your video is on its way. Check back here before your call.",
     "proofHead": "Every number here came from a real client.",
     "proof": [
       {
-        "admit": "B2B scale company",
+        "admit": "B2B equipment seller",
         "num": "150 qualified calls",
         "lbl": "at $23 each. 2 reps booked solid in 2 hours."
       },
@@ -915,7 +867,7 @@
         "lbl": "per lead. The $7 leads bought just as often."
       },
       {
-        "admit": "B2B scale company",
+        "admit": "B2B equipment seller",
         "num": "$100 to $8.50",
         "lbl": "per lead, with 4x the leads."
       }
@@ -932,7 +884,6 @@
     "footNote": "Need a new time? Use the link in your confirmation email.",
     "guaranteeNote": "Measured against your own cost per lead over the last 90 days. You bring the prize and the ad budget, and someone answers when buyers call.",
     "prizeLine": "Qualified for a $4,500 credit in the giveaway? Bring it, and we'll apply it on this call.",
-    "_note": "call-booked.html = the Koalendar giveaway-call redirect (all bookings). Copy by lbm-copy. Video from vsl.url. Before the winner announcement the page shows entrantLinePre and hides prizeLine (no credit talk pre-reveal).",
-    "entrantLinePre": "Entered the giveaway? Your free AI audit is covered on this call."
+    "entrantLinePre": ""
   }
 }

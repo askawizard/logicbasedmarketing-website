@@ -16,7 +16,7 @@
 <link rel="preload" href="/assets/fonts/Rye-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/lbm.css?v=20261227b">
-<link rel="stylesheet" href="/assets/preview.css?v=20261218a">
+<link rel="stylesheet" href="/assets/preview.css?v=20261227c">
 <style>
 /* lbm-ph-example: placeholders read as examples, never as entered data */
 input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
@@ -63,7 +63,7 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
         <p class="fm-def">Stuck? <a href="/true-cac-guide" target="_blank">See every click, step by step.</a></p>
       </div>
       <div class="fm-ctas fm-or">
-        <button type="button" class="btn fm-dfy-btn" id="mdbtn">Or Run It Yourself</button>
+        <button type="button" class="btn fm-dfy-btn" id="mdbtn">Or Get the Free Kit</button>
         <a href="/live?from=real-lead-cost" class="btn fm-dfy-btn" id="fmsetup">Or Bring It to My Free Webinar</a>
       </div>
     </div>
@@ -93,7 +93,7 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
 
       <div class="fm-res is-locked" id="fmres" aria-live="polite">
         <div class="gm-lock" id="fmlock">
-          <p class="gm-lock-t">Your real cost per lead is ready.</p>
+          <p class="gm-lock-t" id="fmlockt">Add your leads to see your real cost.</p>
           <button type="button" class="btn btn-red" id="fmunlock">Show Me My Numbers</button>
         </div>
         <div class="fm-nums">
@@ -120,7 +120,7 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
         </div>
         <div class="fm-cta">
           <p class="gm-free">Now Cut Your Lead Cost in Half</p>
-          <p class="fm-def fm-center">Bring your real lead cost to my free live webinar. I&apos;ll show you how to bring it down.</p>
+          <p class="fm-def fm-center"><b data-live-date>Free live webinar.</b> Bring your real lead cost to my free live webinar. I&apos;ll show you how to bring it down.</p>
           <a href="/live?from=true_cac_2" class="btn btn-red gm-cta" id="fmbook">Save My Free Seat</a>
           <p class="gm-small fm-small"><a href="/calculator" id="fmcompare">Or try the Giveaway Math with your number</a></p>
         </div>
@@ -422,6 +422,7 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
     var spendRaw = 0, spendYear = 0;
     result.items.forEach(function (it) { if (it.mk) { spendRaw += it.raw; spendYear += it.year; } });
     var nc = parseFloat($('newc').value) || 0, nl = parseFloat($('nleads').value) || 0;
+    $('fmlockt').textContent = nl > 0 ? 'Your real cost per lead is ready.' : 'Add your leads to see your real cost.';
     result.spendYear = spendYear;
     result.cac = nc > 0 ? spendRaw / nc : 0;
     result.cpl = nl > 0 ? spendRaw / nl : 0;
@@ -502,7 +503,7 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
     var ok = $('fname').value.trim().length > 0 && okEmail($('femail').value.trim());
     $('err1').hidden = ok; if (!ok) return;
     $('step1').hidden = true; $('stepb').hidden = false;
-    setTimeout(function () { $('fphone').focus(); }, 30);
+    setTimeout(function () { $('fco').focus(); }, 30);
   });
   ['fname', 'femail'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('next1').click(); } }); });
   $('gmform').addEventListener('submit', function (e) {
@@ -510,12 +511,12 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
     var phone = $('fphone').value.replace(/[^0-9+]/g, '');
     var ok = phone.replace(/[^0-9]/g, '').length >= 10;
     $('err2').hidden = ok; if (!ok) return;
-    var bot = $('fsite').value !== '' || (Date.now() - openedAt) < 3000;
+    var bot = $('fsite').value !== '';
     if (!bot) {
       var body = { name: $('fname').value.trim(), email: $('femail').value.trim(), phone: phone, source: mode === 'md' ? 'true_cac_kit' : 'true_cac_tool', consent: 'email+call+text, AI/prerecorded voice, v2026-12-09',
         company: $('fco').value.trim(), industry: $('ftrade').value, city: $('fcity').value.trim(), revenue: $('frev').value, marketing_spend: $('fspend').value, sales_team: $('fteam').value };
       if (result) { body.true_cac = Math.round(result.cac || 0); body.real_cpl = Math.round(result.cpl || 0); body.marketing_per_year = Math.round(result.spendYear || 0); body.giveaway_budget = Math.round(result.save); }
-      try { fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(function () {}); } catch (err) {}
+      try { fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).then(function (r) { if (!r.ok) throw 0; }).catch(function () { setTimeout(function () { fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(function () {}); }, 2500); }); } catch (err) {}
       try { var d = new Date(); d.setTime(d.getTime() + 365*864e5); document.cookie = 'lbm_known_email=' + encodeURIComponent(body.email) + ';expires=' + d.toUTCString() + ';path=/;SameSite=Lax'; } catch (err) {}
       window.dataLayer.push({ event: 'calculator_lead_captured', calc_type: 'true_cac', gate: mode });
     }
