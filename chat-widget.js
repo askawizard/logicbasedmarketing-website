@@ -158,7 +158,7 @@
         <div class="lbm-chat-avatar" aria-hidden="true"></div>\
         <div class="lbm-chat-header-text">\
           <div class="lbm-chat-header-name">Tyler the Wizard</div>\
-          <div class="lbm-chat-header-status"><span class="dot"></span>King of B2B Giveaways</div>\
+          <div class="lbm-chat-header-status"><span class="dot"></span>King of Business Giveaways</div>\
         </div>\
         <div class="lbm-booth-name"><span>Get Help</span>\
         </div>\
