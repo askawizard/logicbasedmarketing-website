@@ -1,0 +1,22 @@
+{
+  "_note": "The ONE place for the weekly live's day, time and links. Change it here and the page, countdown, thank-you page, calendar files and sign-up record all follow. Times are Pacific clock time; daylight saving is handled in code.",
+  "timezone": "America/Los_Angeles",
+  "tzLabel": "Pacific",
+  "weekday": 4,
+  "time": "17:30",
+  "durationMin": 90,
+  "firstDate": "2027-01-07",
+  "skipDates": ["2027-11-25", "2027-12-23", "2027-12-30"],
+  "name": "The Headliner Hot Seat",
+  "calendarTitle": "The Headliner Hot Seat with Tyler Sass",
+  "joinUrl": "",
+  "callPath": "/giveaway-call.html",
+  "callPrice": 27,
+  "callBookUrl": "https://koalendar.com/e/private-giveaway-call",
+  "callPayUrl": "https://buy.stripe.com/8x29AUdna5j17MMe2KefC1t",
+  "siteUrl": "https://logicbasedmarketing.com",
+  "landingPath": "/live.html",
+  "thanksPath": "/live-thanks.html",
+  "api": "https://lbm-chatbot.thewizard-dd8.workers.dev/api/live/signup",
+  "consentVersion": "weekly-live v2026-12-26a checkbox"
+}
