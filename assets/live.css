@@ -364,3 +364,8 @@
 .gc-end { background: #fffaf0; border-top: 4px solid var(--gold); } .gc-end p { margin: 22px 0 0; font-size: 18px; } .gc-end a:not(.btn) { color: #5a3a2a; text-decoration: underline; display: inline-block; padding: 10px; }
 @media (max-width: 880px) { .gc-hero::before, .gc-hero::after { width: 14px; border-right-width: 3px; } .gc-in { padding: 34px 28px 38px; } .gc-hero p { font-size: 20px; margin-bottom: 20px; } .gc-bar { font-size: 16px; } .gc-bar span { display: block; }
   .gc section { padding: 32px 20px; } .gc-cards, .gc-get ol, .gc-how ol, .gc-proof .wc-tix { grid-template-columns: 1fr; } .gc-cards { gap: 14px; } .gc-get ol { gap: 18px; } .gc .gc-lead { font-size: 19px; margin-bottom: 18px; } .gc-btn { min-width: 0; width: 100%; max-width: 340px; } .gc-tkt { padding: 22px 16px 18px; } .gc-get li b { font-size: 22px; } }
+/* VIP kit list */
+.wc-vip ul { list-style: none; margin: 12px auto 0; padding: 0; display: inline-block; text-align: left; }
+.wc-vip li { position: relative; padding: 5px 0 5px 28px; font-size: 19px; line-height: 1.4; }
+.wc-vip li::before { content: "\2713"; position: absolute; left: 2px; color: #b3141c; font-weight: 700; }
+.wc-two { grid-template-columns: 1fr; max-width: 640px; }
