@@ -17,6 +17,11 @@ RewriteRule ^(portfolio|editor)(\.html)?$ - [G,NC,L]
 RewriteRule ^portfolio/ - [G,NC,L]
 # Webinar room. The one link in every email, calendar and page: change the room here only (temporary redirect, never cached).
 RewriteRule ^join/?$ https://meet.google.com/vii-swki-rre [R=302,NC,QSD,L,E=NOSTORE:1]
+# After the webinar: the call calendar and the cohort payment links (full, 2 payments, 3 payments). Shared in the room and by message only.
+RewriteRule ^book/?$ https://koalendar.com/e/webinar-call [R=302,NC,L,E=NOSTORE:1]
+RewriteRule ^pay/?$ https://buy.stripe.com/dRm6oIaaY6n54AA9MuefC1u [R=302,NC,L,E=NOSTORE:1]
+RewriteRule ^pay2/?$ https://buy.stripe.com/3cI4gA1Es4eX8QQf6OefC1v [R=302,NC,L,E=NOSTORE:1]
+RewriteRule ^pay3/?$ https://buy.stripe.com/fZu5kE96U6n57MM0bUefC1w [R=302,NC,L,E=NOSTORE:1]
 <IfModule mod_headers.c>
 Header always set Cache-Control "no-store" env=NOSTORE
 </IfModule>
