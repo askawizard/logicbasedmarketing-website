@@ -637,7 +637,7 @@
       "doneLede": "I'll text and email you the minute the doors open.",
       "doneLedeEmail": "I'll email you the minute the doors open.",
       "submitSms": "Text Me When It Opens",
-      "submitEmail": "Email Me Only"
+      "submitEmail": ""
     },
     "full": {
       "title": "Every spot is taken.",
@@ -647,13 +647,13 @@
       "doneLede": "I'll text and email you before the next giveaway opens to anyone else.",
       "doneLedeEmail": "I'll email you before the next giveaway opens to anyone else.",
       "submitSms": "Text Me First",
-      "submitEmail": "Email Me Only"
+      "submitEmail": ""
     },
     "sending": "Sending...",
     "sendErr": "Something went wrong. Please try again in a minute.",
     "stepLabel": "Step {{n}} of {{total}}",
-    "consent": "By entering, you agree to the {{rulesLink}} and to emails from Logic Based Marketing about this giveaway and our offers (unsubscribe anytime). Enter and Text Me also means Ask a Wizard LLC, dba Logic Based Marketing, may send marketing texts and calls to the phone number you entered, including by autodialer and with AI or prerecorded voices, and AI may answer your texts. Calls may be recorded and transcribed. Never required to enter, win or buy. Msg and data rates may apply. Msg frequency varies. Reply STOP to opt out, HELP for help. {{privacyLink}}",
-    "consentVersion": "giveaway-001 v2026-12-13d two-button (email+rules always; texts/calls only with Enter and Text Me). Seller = Ask a Wizard LLC dba Logic Based Marketing; autodialer + AI/prerecorded voice + AI text replies; calls recorded/transcribed. Full text archived in 10_LEGAL_REVIEW.md",
+    "consent": "By entering, you agree to the {{rulesLink}} and that Ask a Wizard LLC, dba Logic Based Marketing, may email, call and text you about this giveaway and our offers, including by autodialer and with AI or prerecorded voices, and AI may answer your texts. Calls may be recorded and transcribed. Consent isn't required to buy, and buying is never required to enter or win. Msg and data rates may apply. Msg frequency varies. Reply STOP to opt out, HELP for help. {{privacyLink}}",
+    "consentVersion": "giveaway-001 v2026-12-27a one button (email+rules+calls+texts by entering; autodialer + AI/prerecorded voice + AI text replies; calls recorded/transcribed)",
     "outOfArea": {
       "title": "This one is for Las Vegas businesses.",
       "lede": "Want to hear when we come to your city?",
@@ -662,8 +662,8 @@
       "doneHead": "You're on the list.",
       "doneLede": "When a giveaway opens near you, you'll hear first."
     },
-    "submitSms": "Enter and Text Me",
-    "submitEmail": "Enter, Email Only"
+    "submitSms": "Enter Free",
+    "submitEmail": ""
   },
   "thanks": {
     "title": "You're In | Logic Based Marketing",
@@ -813,7 +813,7 @@
       {
         "h": "14. Privacy and contact",
         "p": [
-          "Information collected is used to run the Contest and as described in Sponsor's Privacy Policy at {{siteUrl}}/privacy.html. Consent to calls and texts is never required to enter, win or buy. Sponsor texts and calls only entrants who chose Enter and Text Me or ticked the optional texts box, and only as that consent describes; calls may use an AI voice and may be recorded and transcribed. To opt out at any time, reply STOP to any text, say stop or press 9 on any call, or email {{sponsorEmail}}. Any clear request to stop is honored."
+          "Information collected is used to run the Contest and as described in Sponsor's Privacy Policy at {{siteUrl}}/privacy.html. By entering, each entrant agrees to emails, calls and texts from Sponsor as the entry form describes. That consent is never a condition of buying anything. Entrants who use a Facebook or Instagram form get calls and texts only if they ticked its texts box. Calls may use an AI voice and may be recorded and transcribed. To opt out at any time, reply STOP to any text, say stop or press 9 on any call, or email {{sponsorEmail}}. Any clear request to stop is honored."
         ]
       },
       {

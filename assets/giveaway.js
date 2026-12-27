@@ -237,10 +237,11 @@
         dlg.innerHTML = '<button type="button" class="gm-x" data-close aria-label="Close">&times;</button><h2>' + esc(O.doneHead) + '</h2><p class="gw-lede">' + esc(O.doneLede) + '</p>';
       });
     }
-    // Two-button consent (legal review 2026-12-12): texts/calls only on the primary button. No checkboxes (Tyler).
+    // One button. Entering covers email, calls and texts (Tyler 2026-12-27: "It's not optional"). No checkboxes.
     function submitButtons() {
       var M = MODE === 'enter' ? F : MODE === 'waitlist' ? F.waitlist : F.full;
       var yes = M.submitSms || F.submitSms, no = M.submitEmail || F.submitEmail;
+      if (yes && !no) return '<button type="submit" class="btn btn-red gm-next" data-sms="yes">' + esc(yes) + '</button>';
       if (!yes || !no) return '<button type="submit" class="btn btn-red gm-next" data-sms="no">' + esc(MODE === 'enter' ? F.submit : M.submit) + '</button>';
       return '<button type="submit" class="btn btn-red gm-next" data-sms="yes">' + esc(yes) + '</button>' +
         '<button type="submit" class="gw-back gw-emailonly" data-sms="no">' + esc(no) + '</button>';

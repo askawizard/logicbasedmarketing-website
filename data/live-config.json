@@ -18,5 +18,5 @@
   "landingPath": "/live",
   "thanksPath": "/live-thanks",
   "api": "https://lbm-chatbot.thewizard-dd8.workers.dev/api/live/signup",
-  "consentVersion": "weekly-live v2026-12-26a checkbox"
+  "consentVersion": "weekly-live v2026-12-27a by signing up (email+call+text, AI)"
 }

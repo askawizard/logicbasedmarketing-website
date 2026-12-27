@@ -130,9 +130,8 @@
     function ref() { var c = function (v) { return String(v || '-').replace(/[^A-Za-z0-9-]/g, '-').slice(0, 45); }; return ['live', traffic(), c(attr.utm_source), c(attr.utm_campaign), c(attr.utm_content)].join('_').slice(0, 190); }
 
     /* ---------- sign-up box ---------- */
-    var EMAIL_OK = 'By signing up you agree to emails from Logic Based Marketing about the live and our offers. Unsubscribe anytime.';
-    var TEXT_OK = 'Text me reminders and offers from Logic Based Marketing.';
-    var TEXT_FINE = 'Texts are optional and never required to sign up or buy. If you tick the box, Ask a Wizard LLC, dba Logic Based Marketing, may send automated marketing texts to this number. Msg frequency varies. Msg and data rates may apply. Reply STOP to stop, HELP for help.';
+    // One consent line, always on (Tyler 2026-12-27: "It's not optional"). Same scope as every other form: email, calls, texts, AI.
+    var CONSENT = 'By continuing, you agree that Ask a Wizard LLC, dba Logic Based Marketing, may email, call and text you about the webinar, giveaways and offers, including with automated systems, AI and AI-generated or prerecorded voice. AI may answer your texts. Consent isn\'t required to buy. Msg frequency varies. Msg and data rates may apply. Reply STOP to opt out, HELP for help.';
     var box = null, openedAt = 0, spot = '', back = null;
     function open(where, btn) {
       close(); spot = where; back = btn;
@@ -143,10 +142,9 @@
         '<label for="sEmail">Email</label><input id="sEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120">' +
         '<label for="sPhone">Phone</label><input id="sPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30">' +
         '<div class="gm-hp" aria-hidden="true"><label for="sSite">Website</label><input id="sSite" name="website" tabindex="-1" autocomplete="off"></div>' +
-        '<label class="lv-ok" for="sText"><input type="checkbox" id="sText" name="sms"><span>' + TEXT_OK + '</span></label>' +
         '<p class="gm-err" id="sErr" role="alert" hidden></p>' +
         '<button type="submit" class="btn btn-red gm-next"></button>' +
-        '<p class="gm-consent">' + EMAIL_OK + ' ' + TEXT_FINE + ' <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a></p></form></div>';
+        '<p class="gm-consent">' + CONSENT + ' <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a></p></form></div>';
       $('.lv-sub', box).textContent = cur.live ? 'We\'re live right now.' : whenText(cur.start);
       $('.gm-next', box).textContent = cur.live ? 'Join Me Live' : 'Save My Free Seat';
       mount('#sName', submit, 'sign_up'); push('form_open', { form_location: spot });
@@ -185,9 +183,9 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value.trim())) return fail(m, 'Check your email. It should look like name@company.com.');
       if (dig.length < 10 || dig.length > 15) return fail(p, 'Add your phone number with the area code.');
       fail(null, '');
-      var b = $('.gm-next', box), label = b.textContent, sms = $('#sText').checked ? 'yes' : 'no', first = n.value.trim().split(/\s+/)[0];
+      var b = $('.gm-next', box), label = b.textContent, sms = 'yes', first = n.value.trim().split(/\s+/)[0];
       var body = { name: n.value.trim(), email: m.value.trim().toLowerCase(), phone: p.value.replace(/[^0-9+]/g, ''), live_date: cur.date, live_start: new Date(cur.start).toISOString(),
-        during_live: cur.live ? 'yes' : 'no', button: spot, from: from, sms_consent: sms, consent: C.consentVersion + ' | texts: ' + sms, consent_text: EMAIL_OK + ' [ ] ' + TEXT_OK + ' ' + TEXT_FINE,
+        during_live: cur.live ? 'yes' : 'no', button: spot, from: from, sms_consent: sms, consent: C.consentVersion + ' | email+calls+texts, AI/prerecorded voice: yes', consent_text: CONSENT,
         landing: attr.landing || '', referrer: attr.referrer || '', first_touch: readJson(localStorage, 'lbm_gw_first') || {}, fbp: cookie('_fbp'), fbc: cookie('_fbc') || (attr.fbclid ? 'fb.1.' + Date.now() + '.' + attr.fbclid : ''),
         page_url: location.href.split('#')[0].slice(0, 300), website: $('#sSite').value, elapsed_ms: Date.now() - openedAt, event_id: 'live-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) };
       UTM.concat(CLICK).forEach(function (k) { body[k] = attr[k] || ''; });
