@@ -286,6 +286,8 @@
       vip();
     }
     if (PAGE === 'call') {
+      var ran = readJson(sessionStorage, 'lbm_live_seat'); // only people who filled in the Hot Seat questions are "in the running"
+      if (ran && ran.vip) $$('[data-run]').forEach(function (e) { e.textContent = e.getAttribute('data-run'); if (e.getAttribute('data-run-href')) e.href = e.getAttribute('data-run-href'); });
       $$('[data-buy]').forEach(function (a) { a.href = C.callPayUrl + '?client_reference_id=' + ref(); a.addEventListener('click', function () { push('giveaway_call_click', { button: a.getAttribute('data-buy'), value: C.callPrice, currency: 'USD', content_name: 'GIVEAWAY_CALL' }); }); });
       push('giveaway_call_view', { qualified: (seat && seat.vip) || 'link', value: C.callPrice, currency: 'USD', content_name: 'GIVEAWAY_CALL' });
     }
