@@ -160,7 +160,7 @@
       if (!link) return;
 
       var href = link.getAttribute('href') || '';
-      if (href.indexOf('koalendar.com') !== -1) {
+      if (href.indexOf('koalendar.com') !== -1 && href.indexOf('private-giveaway-call') === -1) { // paid callers never get the "didn't finish" emails
         setFlag(BOOKING_CLICKED_KEY, Date.now().toString());
 
         // Check after delay if booking was completed
