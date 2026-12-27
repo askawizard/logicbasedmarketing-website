@@ -10,13 +10,13 @@
   "name": "The Headliner Hot Seat",
   "calendarTitle": "The Headliner Hot Seat with Tyler Sass",
   "joinUrl": "",
-  "callPath": "/giveaway-call.html",
+  "callPath": "/giveaway-call",
   "callPrice": 27,
   "callBookUrl": "https://koalendar.com/e/private-giveaway-call",
   "callPayUrl": "https://buy.stripe.com/8x29AUdna5j17MMe2KefC1t",
   "siteUrl": "https://logicbasedmarketing.com",
-  "landingPath": "/live.html",
-  "thanksPath": "/live-thanks.html",
+  "landingPath": "/live",
+  "thanksPath": "/live-thanks",
   "api": "https://lbm-chatbot.thewizard-dd8.workers.dev/api/live/signup",
   "consentVersion": "weekly-live v2026-12-26a checkbox"
 }

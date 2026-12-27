@@ -15,6 +15,10 @@ RewriteRule ^(pricing|one-pager|proposal)(\.html)?$ https://logicbasedmarketing.
 RewriteRule ^(vegas|calculator-landing)(\.html)?$ https://logicbasedmarketing.com/true-cac.html [R=301,NC,L]
 RewriteRule ^thank-you(\.html)?$ https://logicbasedmarketing.com/call-booked.html [R=301,NC,QSA,L]
 
+# Webinar pages: the clean link is the only one people see (2026-12-26)
+RewriteCond %{THE_REQUEST} \s/(live|live-thanks|giveaway-call|giveaway-call-paid)\.html[?\s] [NC]
+RewriteRule ^ https://logicbasedmarketing.com/%1 [R=301,L]
+
 # Serve .html files without the extension
 # If the request doesn't have an extension and a .html file exists, serve it
 RewriteCond %{REQUEST_FILENAME} !-f
