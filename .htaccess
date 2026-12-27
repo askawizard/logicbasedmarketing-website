@@ -9,6 +9,10 @@ RewriteCond %{HTTP_HOST} ^www\.logicbasedmarketing\.com$ [NC]
 RewriteRule ^(.*)$ https://logicbasedmarketing.com/$1 [R=301,L]
 
 # Retired pages (2026-12-18, Tyler): old $50K-offer pages 301 to their current twin; portfolio + editor are gone (410).
+# Instagram bio link still says logicbasedmarketing.com (only editable in the app): send those taps to the webinar. Homepage only. Added 2026-12-26
+RewriteCond %{HTTP_REFERER} ^https?://([a-z0-9-]+\.)?instagram\.com(/|$) [NC]
+RewriteRule ^(index\.html)?$ https://logicbasedmarketing.com/live?utm_source=instagram&utm_medium=bio&utm_campaign=weekly_live [R=302,L]
+
 RewriteRule ^(portfolio|editor)(\.html)?$ - [G,NC,L]
 RewriteRule ^portfolio/ - [G,NC,L]
 # 2026-12-26 (Tyler): the free call page is retired too. Everything goes to the free live webinar.
