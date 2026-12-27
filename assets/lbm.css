@@ -561,3 +561,52 @@ html, body { overflow-x: hidden; }
 .sticky-cta.away { opacity: 0; transform: translateY(140%); pointer-events: none; }
 /* the Iron clad rosette pokes 95px above the certificate; give it room so it never sits on the button above */
 .velvet > .wrap > .cert:first-child, .cert:has(> .rosette:first-child) { margin-top: 96px; }
+
+/* ---- 2026-12-27: every page matches the webinar page ---- */
+/* Highlighter: one phrase per section, the line a skimmer must not miss. Sweeps in once as it scrolls into view. */
+mark { color: inherit; background: linear-gradient(#ffdf6b, #ffdf6b) 0 55% / 100% 82% no-repeat; padding: 0 .16em; margin: 0 -.04em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.velvet mark, .hero mark, .homage mark, .gm-out mark, .cta-box mark, .post-cta mark { background: none; color: var(--gold-hi); font-weight: 700; padding: 0; margin: 0; }
+.velvet .cert mark, .velvet .leaf mark, .velvet .ticket mark { color: inherit; background: linear-gradient(#ffdf6b, #ffdf6b) 0 55% / 100% 82% no-repeat; padding: 0 .16em; }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .paper mark, .cert mark { animation: hlSweep linear both; animation-timeline: view(); animation-range: entry 60% cover 34%; }
+} }
+@keyframes hlSweep { from { background-size: 0 82%; } to { background-size: 100% 82%; } }
+
+/* Words sit on plain velvet. The circus stays on the edges. */
+.velvet { background: #4a060b; }
+.paper + .velvet, .velvet + .paper, nav.top + .velvet { border-top: 4px solid var(--gold); }
+.velvet h2, .velvet .poster { text-shadow: none; }
+.velvet .cert .poster { color: var(--velvet-2); }
+.small-hero::before, .small-hero::after, .bookstage::before, .bookstage::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; z-index: 1; width: clamp(0px, calc((100vw - 1060px) / 2), 130px); background: repeating-linear-gradient(90deg, #7d0f18 0 12px, #a51520 12px 24px, #6b0d14 24px 34px); border-right: 5px solid var(--gold); pointer-events: none; }
+.small-hero::after, .bookstage::after { left: auto; right: 0; transform: scaleX(-1); }
+@media (max-width: 1100px) { .small-hero::before, .small-hero::after, .bookstage::before, .bookstage::after { display: none; } }
+
+/* Gold button with the light running around it */
+@property --run { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.btn-red, .btn-red:hover { color: #2a0407; background: linear-gradient(#fbe08a, #e0a32a); text-shadow: none; }
+.btn-red { box-shadow: 0 0 0 2px #fff3d6, 0 0 0 5px #2a0407, 0 6px 0 5px #2a0407, 0 14px 24px rgba(0,0,0,.3); }
+.btn-red:hover { background: linear-gradient(#fff0b0, #ecb33a); }
+.btn-red:disabled { background: #cdbb8c; }
+.nav-links .btn-red { color: #2a0407; box-shadow: none; }
+main .btn-red, section .btn-red, .hero .btn-red { position: relative; }
+.hero .btn-red::after, .final .btn-red::after, .post-cta .btn-red::after { content: ""; position: absolute; inset: -9px; border-radius: 12px; padding: 4px; pointer-events: none; opacity: 0;
+  background: conic-gradient(from var(--run), transparent 0 72%, #ffd968 88%, #fff 97%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.hero .btn-red::after { animation: btnRun 1.9s linear .9s 3; }
+.final .btn-red:hover::after, .post-cta .btn-red:hover::after, .hero .btn-red:hover::after { animation: btnRun 1.9s linear infinite; }
+@keyframes btnRun { 0% { --run: 0deg; opacity: 1; } 92% { opacity: 1; } 100% { --run: 360deg; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .btn-red::after { display: none; } }
+
+::selection { background: #ffdf6b; color: #1d130d; }
+.nav-links a[aria-current] { color: var(--gold-hi); text-decoration: underline; text-underline-offset: 6px; }
+/* Guides: roomy paragraphs, headings that belong to what follows */
+.post p { margin-bottom: 18px; } .post h2 { margin: 40px 0 12px; font-size: clamp(27px, 3.4vw, 38px); } .post h3 { margin: 26px 0 8px; }
+.guide-card h3 { text-wrap: balance; } .guide-card p { font-size: 17px; line-height: 1.5; }
+.logo { white-space: nowrap; }
+@media (max-width: 880px) { nav.top .logo { font-size: clamp(13px, 3.9vw, 17px); } nav.top .btn { font-size: 14px; padding: 9px 12px !important; } }
+.velvet + .bookstage { border-top: 0; } .velvet + .bookstage::before, .velvet + .bookstage::after { display: none; }
+.cert { margin-bottom: 20px; }
+.ep-intro { text-align: center; margin-bottom: 22px; } .ep-intro .lede { margin: 0 auto 4px; }
+.paper .billing { color: var(--red); }
+.wc-elsenote { text-align: center; margin: -4px 0 16px; }
+body .post .benchmark-value { color: var(--red); }

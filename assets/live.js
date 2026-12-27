@@ -146,7 +146,7 @@
         '<label class="lv-ok" for="sText"><input type="checkbox" id="sText" name="sms"><span>' + TEXT_OK + '</span></label>' +
         '<p class="gm-err" id="sErr" role="alert" hidden></p>' +
         '<button type="submit" class="btn btn-red gm-next"></button>' +
-        '<p class="gm-consent">' + EMAIL_OK + ' ' + TEXT_FINE + ' <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p></form></div>';
+        '<p class="gm-consent">' + EMAIL_OK + ' ' + TEXT_FINE + ' <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a></p></form></div>';
       $('.lv-sub', box).textContent = cur.live ? 'We\'re live right now.' : whenText(cur.start);
       $('.gm-next', box).textContent = cur.live ? 'Join Me Live' : 'Save My Free Seat';
       mount('#sName', submit, 'sign_up'); push('form_open', { form_location: spot });

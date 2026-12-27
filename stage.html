@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex, nofollow">
+<title>Stage Door</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%239b1c1c'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia' font-weight='bold' font-size='20' fill='%23f5eedf'>L</text></svg>">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/lbm.css?v=20261227b"><link rel="stylesheet" href="/assets/room.css?v=1">
+</head>
+<body class="sg">
+<header class="rm-top"><b>Stage Door</b><select id="sgRoom" aria-label="Which room"><option value="rehearsal">Rehearsal</option><option value="2027-01-07">The real one: Thu, Jan 7</option></select><span id="sgStat">Not connected</span><span id="sgTime"></span><span id="sgHere"></span></header>
+<main class="sg-main">
+  <section class="sg-a"><video id="me" muted playsinline autoplay></video><meter id="vu" min="0" max="1" aria-label="Sound level"></meter>
+    <div class="sg-row"><button type="button" id="srcMeet" class="btn btn-red">1. Share the Meet Tab</button><button type="button" id="srcCam" class="btn btn-ghost">Or Just My Camera</button></div>
+    <p class="sg-tip">Pick the Google Meet tab, and tick "Also share tab audio". Wear headphones. When you record, save it on the E: drive.</p>
+    <div class="sg-row"><button type="button" id="air" class="btn btn-red" disabled>2. Send Picture to the Room</button><button type="button" id="rec" class="btn btn-ghost" disabled>Record</button></div>
+    <div class="sg-row"><button type="button" id="start" class="btn btn-red">3. Start the Webinar</button><button type="button" id="end" class="btn btn-ghost">End It</button><button type="button" id="reset" class="btn btn-ghost" hidden>Clear Rehearsal</button></div>
+    <div class="sg-tog" id="togs"></div>
+    <h3>Raised Hands</h3><div id="hands"></div><h3>Real Bookings</h3><div id="booked"></div></section>
+  <section class="sg-b"><div class="sg-row"><button type="button" id="prev" class="btn btn-ghost">Back</button><b id="sn"></b><button type="button" id="next" class="btn btn-red">Next Slide</button></div>
+    <div class="rm-screen sg-prev"><div class="rm-slide" id="slide"></div></div><p id="nextup" class="sg-tip"></p><textarea id="board" rows="4" hidden placeholder="Type here. The room sees it on the slide."></textarea><div id="notes" class="sg-notes"></div></section>
+  <section class="sg-c"><h3>What the Helper Posts</h3><div id="cues" class="sg-cues"></div><h3>Chat</h3><div id="msgs" class="rm-msgs"></div>
+    <form id="say"><input id="line" maxlength="600" aria-label="Message" placeholder="Post to the room"><select id="as" aria-label="Post as"><option value="team">Tyler's Team</option><option value="me">Tyler</option></select><button class="btn btn-red" type="submit">Post</button></form></section>
+</main>
+<div class="gm-modal" id="door"><form class="gm-dialog" id="doorF"><h2>Stage Door</h2><label for="k">Host key</label><input id="k" type="password" autocomplete="current-password"><p class="gm-err" id="dErr" hidden>That key didn't work.</p><button class="btn btn-red gm-next" type="submit">Open</button></form></div>
+<script src="/assets/room.js?v=1"></script><script src="/assets/stage.js?v=1" defer></script>
+</body></html>

@@ -17,22 +17,26 @@ RewriteRule ^(portfolio|editor)(\.html)?$ - [G,NC,L]
 RewriteRule ^portfolio/ - [G,NC,L]
 # Webinar room. The one link in every email, calendar and page: change the room here only (temporary redirect, never cached).
 RewriteRule ^join/?$ https://meet.google.com/vii-swki-rre [R=302,NC,QSD,L,E=NOSTORE:1]
-# After the webinar: the call calendar and the cohort payment links (full, 2 payments, 3 payments). Shared in the room and by message only.
+# After the webinar: the call calendar, and one checkout at /enroll. Old pay links go there too.
 RewriteRule ^book/?$ https://koalendar.com/e/webinar-call [R=302,NC,L,E=NOSTORE:1]
-RewriteRule ^pay/?$ https://buy.stripe.com/dRm6oIaaY6n54AA9MuefC1u [R=302,NC,L,E=NOSTORE:1]
-RewriteRule ^pay2/?$ https://buy.stripe.com/3cI4gA1Es4eX8QQf6OefC1v [R=302,NC,L,E=NOSTORE:1]
-RewriteRule ^pay3/?$ https://buy.stripe.com/fZu5kE96U6n57MM0bUefC1w [R=302,NC,L,E=NOSTORE:1]
+RewriteRule ^pay[23]?/?$ /enroll [R=302,NC,QSD,L,E=NOSTORE:1]
 <IfModule mod_headers.c>
 Header always set Cache-Control "no-store" env=NOSTORE
 </IfModule>
 # 2026-12-26 (Tyler): the free call page is retired too. Everything goes to the free live webinar.
 RewriteRule ^(pricing|one-pager|proposal|booking)(\.html)?$ https://logicbasedmarketing.com/live [R=301,NC,L]
-RewriteRule ^(vegas|calculator-landing)(\.html)?$ https://logicbasedmarketing.com/true-cac.html [R=301,NC,L]
+RewriteRule ^(vegas|calculator-landing)(\.html)?$ https://logicbasedmarketing.com/true-cac [R=301,NC,L]
 RewriteRule ^thank-you(\.html)?$ https://logicbasedmarketing.com/call-booked.html [R=301,NC,QSA,L]
 
-# Webinar pages: the clean link is the only one people see (2026-12-26)
-RewriteCond %{THE_REQUEST} \s/(live|live-thanks|giveaway-call|giveaway-call-paid)\.html[?\s] [NC]
+# Clean links everywhere: old .html addresses move to the short one (2026-12-27)
+RewriteRule ^challenge(\.html)?$ https://logicbasedmarketing.com/live [R=302,NC,L]
+RewriteCond %{THE_REQUEST} \s/index\.html[?\s] [NC]
+RewriteRule ^ https://logicbasedmarketing.com/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/blog\.html[?\s] [NC]
+RewriteRule ^ https://logicbasedmarketing.com/blog/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/(live|live-thanks|giveaway-call|giveaway-call-paid|case-studies|who-am-i|calculator|true-cac|true-cac-guide|gauntlet|privacy|blog/[a-z0-9-]+)\.html[?\s] [NC]
 RewriteRule ^ https://logicbasedmarketing.com/%1 [R=301,L]
+RewriteRule ^blog/$ blog.html [L]
 
 # Serve .html files without the extension
 # If the request doesn't have an extension and a .html file exists, serve it
@@ -63,5 +67,7 @@ RewriteRule ^(.*)$ $1.html [L]
     Header set X-Robots-Tag "noindex"
   </FilesMatch>
 </IfModule>
-Redirect 301 /blog/revenue-leak-report.html /blog.html
-Redirect 301 /blog/revenue-leak-audit-process.html /blog.html
+Redirect 301 /blog/revenue-leak-report.html /blog/
+Redirect 301 /blog/revenue-leak-report /blog/
+Redirect 301 /blog/revenue-leak-audit-process /blog/
+Redirect 301 /blog/revenue-leak-audit-process.html /blog/
