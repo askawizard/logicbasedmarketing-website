@@ -224,7 +224,7 @@
       "s3": "Win A Year of Giveaways",
       "sub": "Four B2B giveaways, one every quarter, run for you: {{totalValue}} in value. Your sales calendar fills all year.",
       "cta": "Enter Free",
-      "note": "One winner takes the year. Refer a business: if they win, you win a year too.",
+      "note": "One winner takes the year. Refer a business: if they win, you win a year too. Many will enter, many will win.",
       "proof": "One giveaway: 150 qualified sales calls at $23 each. 2 reps booked solid in 2 hours.",
       "pays": "You bring the prize (something you already sell), an ad budget of any size, and someone to take the calls. I run the rest."
     },
@@ -297,6 +297,11 @@
         "admit": "Las Vegas entertainment business",
         "num": "47 sales calls",
         "lbl": "at $13.74 each on a $646 budget."
+      },
+      {
+        "admit": "B2B equipment seller",
+        "num": "$53,890 to $244,752",
+        "lbl": "in Google Shopping sales, same 8 months, year over year."
       },
       {
         "admit": "Air purifier brand",
@@ -419,12 +424,24 @@
       "head": "One giveaway, start to finish",
       "stats": [
         {
-          "num": "150 sales calls",
-          "lbl": "at $23 each: 90 booked online, 60 called in"
+          "num": "380 leads",
+          "lbl": "in 7 days, at $9 each"
         },
         {
-          "num": "2 hours",
-          "lbl": "to book 2 full sales calendars"
+          "num": "150 sales calls",
+          "lbl": "at $23 each, in 2 hours: 90 booked online, 60 called in"
+        },
+        {
+          "num": "1 hour",
+          "lbl": "to fill both sales reps' calendars"
+        },
+        {
+          "num": "$100,000+",
+          "lbl": "quoted from the 60 call-ins alone"
+        },
+        {
+          "num": "$4.20 back",
+          "lbl": "for every $1 spent, so far"
         }
       ]
     },
