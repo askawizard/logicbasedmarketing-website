@@ -228,7 +228,7 @@
       $('#tyName').textContent = seat.first; $('#tyName').hidden = !seat.first;
       if (cur.live) $('#tySub').textContent = C.joinUrl ? 'The room is open.' : 'The link to join is on its way to your email.';
       $('#tyCal').hidden = cur.live;
-      var j = $('#tyJoin'); j.hidden = !(cur.live && C.joinUrl); if (C.joinUrl) j.href = C.joinUrl;
+      var j = $('#tyJoin'); j.hidden = !C.joinUrl; if (!cur.live) j.textContent = 'My Webinar Link'; if (C.joinUrl) j.href = C.joinUrl;
       $('#calGoogle').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(C.calendarTitle) + '&dates=' + stamp(cur.start) + '/' + stamp(cur.end) + '&details=' + encodeURIComponent(about) + '&location=' + encodeURIComponent(link);
       $('#calIcs').onclick = function () {
         var q = function (s) { return s.replace(/([,;\\])/g, '\\$1'); };
