@@ -82,3 +82,5 @@
 }
 
 @media (max-width: 400px) { nav.top .wrap { padding: 0 14px; gap: 10px; } nav.top .logo { font-size: clamp(12px, 3.5vw, 17px); } }
+/* Source links sit on velvet: gold, never the red body link */
+.embeddable-stat .stat-source a, .embeddable-stat a{color:#fbe08a !important;text-decoration:underline}
