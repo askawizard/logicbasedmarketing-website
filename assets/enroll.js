@@ -15,10 +15,10 @@
       b.onclick = function () { pick(p.id, true); }; b.onkeydown = function (e) { var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(plans[(plans.indexOf(p) + d + 3) % 3].id, true); } };
       $('#plans').appendChild(b);
     });
-    pick(plans.some(function (p) { return p.id === qs.get('plan'); }) ? qs.get('plan') : 'prepay'); $('#go').disabled = false;
+    if (plans.some(function (p) { return p.id === qs.get('plan'); })) pick(qs.get('plan')); else { $('#terms').textContent = 'Pick a plan to see your terms.'; document.querySelectorAll('.en-plan').forEach(function (b, i) { b.setAttribute('aria-checked', false); b.tabIndex = i ? -1 : 0; }); }
     if (j.bonus && j.bonus.endsAt > Date.now()) { $('#enBonus').hidden = false; $('#enBonus').textContent = 'Bonus: ' + j.bonus.text + '. Yours if you lock in by ' + new Date(j.bonus.endsAt).toLocaleString([], { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) + '.'; }
   }).catch(function () { err('Checkout didn\'t load. Refresh the page, or book a call and I\'ll help you.'); });
-  function pick(id, focus) { plan = id; document.querySelectorAll('.en-plan').forEach(function (b) { var on = b.dataset.id === id; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); }); $('#terms').textContent = plans.filter(function (p) { return p.id === id; })[0].terms; }
+  function pick(id, focus) { plan = id; $('#go').disabled = false; document.querySelectorAll('.en-plan').forEach(function (b) { var on = b.dataset.id === id; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); }); $('#terms').textContent = plans.filter(function (p) { return p.id === id; })[0].terms; }
   $('#go').onclick = async function () {
     var b = this; b.disabled = true; err('');
     try {

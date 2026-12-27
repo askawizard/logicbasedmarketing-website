@@ -92,3 +92,6 @@ body:not(.has-video) .rm-screen video { visibility: hidden; }
 .sg-c { display: flex; flex-direction: column; } .sg-cues { flex: 0 0 34%; overflow-y: auto; } .sg-cues button { display: block; width: 100%; text-align: left; background: #4a060b; color: #f3dfc0; border: 0; border-bottom: 1px solid #7a2a2f; padding: 7px 9px; font-size: 14px; line-height: 1.35; } .sg-cues .is-done { opacity: .45; }
 .sg .rm-msgs { background: #f1e2bd; color: var(--ink); } .sg-mod button { font-size: 12px; margin-left: 6px; color: var(--red); background: none; border: 0; text-decoration: underline; } .sg #say { flex-wrap: wrap; }
 @media (max-width: 1100px) { .sg-main { display: block; height: auto; } .sg-c { height: 80vh; } }
+
+.en-foot { text-align: center; font-size: 14px; line-height: 1.5; padding: 22px 24px 28px; border-top: 1px solid rgba(29,19,13,.25); }
+.en-foot p + p { margin-top: 6px; }

@@ -138,7 +138,7 @@
       close(); spot = where; back = btn;
       box = doc.createElement('div'); box.className = 'gm-modal'; box.id = 'seatBox';
       box.innerHTML = '<div class="gm-dialog lv-dialog" role="dialog" aria-modal="true" aria-labelledby="seatT"><button type="button" class="gm-x" data-x aria-label="Close">&times;</button>' +
-        '<h2 id="seatT">Save your free seat</h2><p class="lv-sub"></p><form novalidate>' +
+        '<h2 id="seatT">Save Your Free Seat</h2><p class="lv-sub"></p><form novalidate>' +
         '<label for="sName">First name</label><input id="sName" name="name" autocomplete="given-name" maxlength="60">' +
         '<label for="sEmail">Email</label><input id="sEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120">' +
         '<label for="sPhone">Phone</label><input id="sPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30">' +
@@ -228,7 +228,7 @@
       $('#tyName').textContent = seat.first; $('#tyName').hidden = !seat.first;
       if (cur.live) $('#tySub').textContent = C.joinUrl ? 'The room is open.' : 'The link to join is on its way to your email.';
       $('#tyCal').hidden = cur.live;
-      var j = $('#tyJoin'); j.hidden = !C.joinUrl; if (!cur.live) j.textContent = 'My Webinar Link'; if (C.joinUrl) j.href = C.joinUrl;
+      var j = $('#tyJoin'); j.hidden = !C.joinUrl; j.className = cur.live ? 'btn btn-red' : 'btn lv-plain'; if (!cur.live) j.textContent = 'My Webinar Link'; if (C.joinUrl) j.href = C.joinUrl;
       $('#calGoogle').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(C.calendarTitle) + '&dates=' + stamp(cur.start) + '/' + stamp(cur.end) + '&details=' + encodeURIComponent(about) + '&location=' + encodeURIComponent(link);
       $('#calIcs').onclick = function () {
         var q = function (s) { return s.replace(/([,;\\])/g, '\\$1'); };
