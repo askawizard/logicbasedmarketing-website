@@ -71,6 +71,9 @@ body:not(.has-video) .rm-screen video { visibility: hidden; }
   .rm-slide h2 { font-size: 6.2cqw; } .rm-slide.has-list h2 { font-size: 5cqw; } .rm-slide p { font-size: 3.7cqw; } .rm-slide li { font-size: 3.5cqw; } .rm-slide.has-list { padding-left: 6cqw; padding-right: 6cqw; }
 }
 @media (max-width: 860px) { .has-slide.has-video .rm-slide { padding: 2cqw 28cqw 2cqw 3cqw; } .has-slide.has-video .rm-slide h2 { font-size: 5.4cqw; } .rm-pin { font-size: 15px; line-height: 1.4; padding: 8px 12px; } .rm-pin, .rm-poll, .rm-offer, .rm-gift { scroll-margin-top: calc(56.25vw + 8px); } .rm-meet i { display: none; } }
+/* Long lists: two columns, so nothing gets cut off on a phone */
+.rm-slide ul:has(li:nth-child(7)) { grid-template-columns: 1fr 1fr; column-gap: 2.4cqw; } .rm-slide.has-list:has(li:nth-child(7)) { gap: 1.4cqw; }
+@media (max-width: 860px) { .rm-slide ul:has(li:nth-child(7)) li { font-size: 3.1cqw; } }
 /* Checkout */
 .en-wrap { max-width: 1060px; margin: 0 auto; padding: 34px 20px 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; }
 .en h1 { font-size: clamp(30px, 4vw, 44px); margin: 0 0 12px; } .en .checks li { font-size: 18px; } .en .checks { margin: 18px 0; }
