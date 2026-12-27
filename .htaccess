@@ -15,6 +15,11 @@ RewriteRule ^(index\.html)?$ https://logicbasedmarketing.com/live?utm_source=ins
 
 RewriteRule ^(portfolio|editor)(\.html)?$ - [G,NC,L]
 RewriteRule ^portfolio/ - [G,NC,L]
+# Webinar room. The one link in every email, calendar and page: change the room here only (temporary redirect, never cached).
+RewriteRule ^join/?$ https://meet.google.com/vii-swki-rre [R=302,NC,QSD,L,E=NOSTORE:1]
+<IfModule mod_headers.c>
+Header always set Cache-Control "no-store" env=NOSTORE
+</IfModule>
 # 2026-12-26 (Tyler): the free call page is retired too. Everything goes to the free live webinar.
 RewriteRule ^(pricing|one-pager|proposal|booking)(\.html)?$ https://logicbasedmarketing.com/live [R=301,NC,L]
 RewriteRule ^(vegas|calculator-landing)(\.html)?$ https://logicbasedmarketing.com/true-cac.html [R=301,NC,L]
