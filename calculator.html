@@ -15,7 +15,7 @@
 <link rel="preload" href="/assets/fonts/LibreCaslonText-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Rye-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/lbm.css?v=20261227c">
+<link rel="stylesheet" href="/assets/lbm.css?v=20261227d">
 <link rel="stylesheet" href="/assets/preview.css?v=20261227d">
 <style>
 /* lbm-ph-example: placeholders read as examples, never as entered data */
@@ -44,36 +44,36 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
   <div class="wrap">
     <div class="gm-head">
       <div class="billing gm-billing">Tyler the Wizard, King of Business Giveaways, presents</div>
-<h1 class="poster">$140 a Lead Down to $7. See What a Giveaway Does to Yours.</h1>
-      <p>Type in your numbers. See <mark>how much you&apos;d keep</mark> if your leads cost half.</p>
+<h1 class="poster">$140 a Lead Down to $7. See What a Giveaway Does to&nbsp;Yours.</h1>
+      <p>Type in your numbers. See <mark>how much you&apos;d keep</mark> if your leads cost&nbsp;half.</p>
     </div>
 
     <div class="gm-machine">
       <div class="gm-in">
         <div class="field">
-          <label for="leads">How many leads can your team call in 7 days?</label>
+          <label for="leads">How many leads can your team call in 7&nbsp;days?</label>
           <input id="leads" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 400">
           <div class="hint">Think of your busiest promotion.</div>
         </div>
         <div class="gm-row">
           <div class="field">
-            <label for="industry">Your industry</label>
+            <label for="industry">Your&nbsp;industry</label>
             <select id="industry"></select>
           </div>
           <div class="field">
-            <label for="cpl">What you pay per lead now ($)</label>
+            <label for="cpl">What you pay per lead now&nbsp;($)</label>
             <input id="cpl" type="number" inputmode="decimal" min="1" step="0.01">
             <div class="hint gm-cplhint" id="cplhint" aria-live="polite"></div>
           </div>
         </div>
-                <p class="gm-real">Not sure what your leads really cost? <a href="/true-cac" id="realcpl">Use our Real Lead Cost tool.</a></p>
+                <p class="gm-real">Not sure what your leads really cost? <a href="/true-cac" id="realcpl">Use our Real Lead Cost&nbsp;tool.</a></p>
         <div class="gm-row gm-opt">
           <div class="field">
-            <label for="pct">Usual promotion discount (% off) <span class="optional">optional</span></label>
+            <label for="pct">Usual promotion discount (% off)&nbsp;<span class="optional">optional</span></label>
             <input id="pct" type="number" inputmode="decimal" min="0" max="90" step="1" placeholder="e.g. 20">
           </div>
           <div class="field">
-            <label for="promo">Sales during promotions, per year ($) <span class="optional">optional</span></label>
+            <label for="promo">Sales during promotions, per year ($)&nbsp;<span class="optional">optional</span></label>
             <input id="promo" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 500,000">
           </div>
         </div>
@@ -81,7 +81,7 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
 
       <div class="gm-out is-locked" id="gmout" aria-live="polite">
         <div class="gm-lock" id="gmlock">
-          <p class="gm-lock-t" id="gmlockt">Type your leads to see what you&apos;d keep.</p>
+          <p class="gm-lock-t" id="gmlockt">Type your leads to see what you&apos;d&nbsp;keep.</p>
           <button type="button" class="btn btn-red" id="unlockbtn">Show Me My Numbers</button>
         </div>
         <div class="result-label">What you keep in a year of 4 giveaways</div>
@@ -90,9 +90,9 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
           <div><div class="result-label">Those leads cost you today</div><div class="result-mid" id="today">$0</div></div>
           <div><div class="result-label">With a giveaway, we estimate</div><div class="result-mid gm-red" id="est">$0</div></div>
         </div>
-        <p class="gm-note">That estimate is half your paid lead cost, the same promise as my guarantee. One equipment seller did far better: <b id="client">$0</b> for the same leads ($100 down to $8.50 a lead).</p>
-        <p class="gm-note" id="discblock" hidden>Plus about <b id="discout">$0</b> a year you stop giving away in discounts. A giveaway brings buyers in without taking money off your price.</p>
-        <p class="gm-free"><b data-live-date>Free live webinar.</b> Want to keep that money? I&apos;ll show you how on my free live webinar.</p>
+        <p class="gm-note">That estimate is half your paid lead cost, the same promise as my guarantee. One equipment seller did far better: <b id="client">$0</b> for the same leads ($100 down to $8.50 a&nbsp;lead).</p>
+        <p class="gm-note" id="discblock" hidden>Plus about <b id="discout">$0</b> a year you stop giving away in discounts. A giveaway brings buyers in without taking money off your&nbsp;price.</p>
+        <p class="gm-free"><b data-live-date>Free live webinar.</b> Want to keep that money? I&apos;ll show you how on my free live&nbsp;webinar.</p>
         <a href="/live?from=calculator_2" class="btn btn-red gm-cta" id="ctabtn">Save My Free Seat</a>
       </div>
     </div>
@@ -105,25 +105,25 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
     <button type="button" class="gm-x" id="gmx" aria-label="Close">&times;</button>
     <form id="gmform" novalidate>
       <div class="gm-step" id="step1">
-        <p class="gm-stepn">Step 1 of 2</p>
-        <h2 id="gmmt">Where Should I Send Your Numbers?</h2>
-        <label for="fname">First name</label>
+        <p class="gm-stepn">Step 1 of&nbsp;2</p>
+        <h2 id="gmmt">Where Should I Send Your&nbsp;Numbers?</h2>
+        <label for="fname">First&nbsp;name</label>
         <input id="fname" name="fname" autocomplete="given-name" required>
         <label for="femail">Email</label>
         <input id="femail" name="femail" type="email" autocomplete="email" required>
-        <p class="gm-err" id="err1" hidden>Please add your first name and a real email.</p>
+        <p class="gm-err" id="err1" hidden>Please add your first name and a real&nbsp;email.</p>
         <button type="button" class="btn btn-red gm-next" id="next1">Next</button>
       </div>
       <div class="gm-step" id="step2" hidden>
-        <p class="gm-stepn">Step 2 of 2</p>
-        <h2>Best Number to Reach You?</h2>
+        <p class="gm-stepn">Step 2 of&nbsp;2</p>
+        <h2>Best Number to Reach&nbsp;You?</h2>
         <label for="fphone">Phone</label>
         <input id="fphone" name="fphone" type="tel" autocomplete="tel" required>
-        <p class="gm-err" id="err2" hidden>Please add a phone number.</p>
+        <p class="gm-err" id="err2" hidden>Please add a phone&nbsp;number.</p>
         <button type="submit" class="btn btn-red gm-next">Show Me My Numbers</button>
       </div>
       <div class="gm-hp" aria-hidden="true"><label for="fsite">Website</label><input id="fsite" name="fsite" tabindex="-1" autocomplete="off"></div>
-      <p class="gm-consent">By continuing, you agree that Logic Based Marketing may email, call and text you about your numbers, giveaways and offers, including with automated systems, AI and AI-generated or prerecorded voice. Consent isn&apos;t required to buy. Msg and data rates may apply. Reply STOP to opt out. <a href="/privacy">Privacy Policy</a></p>
+      <p class="gm-consent">By continuing, you agree that Logic Based Marketing may email, call and text you about your numbers, giveaways and offers, including with automated systems, AI and AI-generated or prerecorded voice. Consent isn&apos;t required to buy. Msg and data rates may apply. Reply STOP to opt out. <a href="/privacy">Privacy&nbsp;Policy</a></p>
     </form>
   </div>
 </div>
@@ -131,11 +131,11 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
 <footer class="paper">
   <div class="wrap">
     <a href="/" class="logo">Logic <em>Based</em> Marketing</a>
-    <p>The Greatest B2B Giveaways on Earth. A tribute to P.T. Barnum, the Godfather of Giveaways.</p>
-    <p style="margin-top:10px;"><a href="/live?from=calculator_footer">Free Live Webinar</a> &nbsp;&#9733;&nbsp; <a href="/giveaway-call">Book a Giveaway Call</a> &nbsp;&#9733;&nbsp; <a href="/gauntlet">Watch</a> &nbsp;&#9733;&nbsp; <a href="/case-studies">Proof</a> &nbsp;&#9733;&nbsp; <a href="/calculator">Giveaway Math</a> &nbsp;&#9733;&nbsp; <a href="/true-cac">Real Lead Cost</a> &nbsp;&#9733;&nbsp; <a href="/blog/">Guides</a> &nbsp;&#9733;&nbsp; <a href="/who-am-i">Who Am I</a></p>
+    <p>The Greatest B2B Giveaways on Earth. A tribute to P.T. Barnum, the Godfather of&nbsp;Giveaways.</p>
+    <p style="margin-top:10px;"><a href="/live?from=calculator_footer">Free Live Webinar</a> &nbsp;&#9733;&nbsp; <a href="/giveaway-call">Book a Giveaway Call</a> &nbsp;&#9733;&nbsp; <a href="/gauntlet">Watch</a> &nbsp;&#9733;&nbsp; <a href="/case-studies">Proof</a> &nbsp;&#9733;&nbsp; <a href="/calculator">Giveaway Math</a> &nbsp;&#9733;&nbsp; <a href="/true-cac">Real Lead Cost</a> &nbsp;&#9733;&nbsp; <a href="/blog/">Guides</a> &nbsp;&#9733;&nbsp; <a href="/who-am-i">Who Am&nbsp;I</a></p>
     <p style="margin-top:10px;"><a href="https://www.facebook.com/profile.php?id=61586913237446" target="_blank" rel="noopener">Facebook</a> &nbsp;&#9733;&nbsp; <a href="https://www.linkedin.com/in/tyler-sass-85237b97/" target="_blank" rel="noopener">LinkedIn</a></p>
-    <p style="margin-top:14px;">&copy; 2026 Logic Based Marketing, Tyler Sass &nbsp;&#9733;&nbsp; <a href="/privacy">Privacy Policy</a></p>
-    <p class="disc">Estimates only. Industry averages come from 2025 and 2026 published ad benchmarks (LocaliQ, WordStream, First Page Sage). Results vary by industry, offer, list size, ad budget and how fast leads are worked. Client results are real. Individual results vary.</p>
+    <p style="margin-top:14px;">&copy; 2026 Logic Based Marketing, Tyler Sass &nbsp;&#9733;&nbsp; <a href="/privacy">Privacy&nbsp;Policy</a></p>
+    <p class="disc">Estimates only. Industry averages come from 2025 and 2026 published ad benchmarks (LocaliQ, WordStream, First Page Sage). Results vary by industry, offer, list size, ad budget and how fast leads are worked. Client results are real. Individual results&nbsp;vary.</p>
   </div>
 </footer>
 

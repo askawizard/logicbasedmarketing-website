@@ -15,7 +15,7 @@
 <link rel="preload" href="/assets/fonts/LibreCaslonText-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Rye-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/lbm.css?v=20261227c">
+<link rel="stylesheet" href="/assets/lbm.css?v=20261227d">
 <link rel="stylesheet" href="/assets/preview.css?v=20261227d">
 <style>
 /* lbm-ph-example: placeholders read as examples, never as entered data */
@@ -41,8 +41,8 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
 <section class="paper fm">
   <div class="wrap">
     <div class="fm-head">
-      <h1 class="poster">What Do Your Leads Really Cost?</h1>
-      <p class="lede">Your ads tell you one number. <mark>Your bank account tells the truth.</mark> Find out free in 5 minutes.</p>
+      <h1 class="poster">What Do Your Leads Really&nbsp;Cost?</h1>
+      <p class="lede">Your ads tell you one number. <mark>Your bank account tells the truth.</mark> Find out free in 5&nbsp;minutes.</p>
     </div>
 
     <div class="fm-box" id="fmbox">
@@ -52,15 +52,15 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
         <input id="fmfiles" type="file" accept=".csv,.xlsx,.xls,text/csv" multiple>
       </label>
       <p class="fm-status" id="fmstatus" role="status"></p>
-      <p class="fm-private">Your files stay on your computer. Only your totals are sent to us.</p>
+      <p class="fm-private">Your files stay on your computer. Only your totals are sent to&nbsp;us.</p>
       <div class="fm-which">
-        <p class="fm-which-t">Which report? Pick yours:</p>
+        <p class="fm-which-t">Which report? Pick&nbsp;yours:</p>
         <div class="fm-tiles">
-          <div class="fm-tile"><b>QuickBooks</b><ol><li>Reports</li><li>Expenses by Vendor Summary</li><li>Last 12 months</li><li>Export to Excel</li></ol></div>
-          <div class="fm-tile"><b>Xero</b><ol><li>Accounting, then Reports</li><li>Account Transactions</li><li>Last 12 months</li><li>Export to Excel</li></ol></div>
-          <div class="fm-tile"><b>Bank or card</b><ol><li>Statements</li><li>Download</li><li>Pick CSV or Excel</li><li>Last 12 months</li></ol></div>
+          <div class="fm-tile"><b>QuickBooks</b><ol><li>Reports</li><li>Expenses by Vendor&nbsp;Summary</li><li>Last 12&nbsp;months</li><li>Export to&nbsp;Excel</li></ol></div>
+          <div class="fm-tile"><b>Xero</b><ol><li>Accounting, then&nbsp;Reports</li><li>Account&nbsp;Transactions</li><li>Last 12&nbsp;months</li><li>Export to&nbsp;Excel</li></ol></div>
+          <div class="fm-tile"><b>Bank or card</b><ol><li>Statements</li><li>Download</li><li>Pick CSV or&nbsp;Excel</li><li>Last 12&nbsp;months</li></ol></div>
         </div>
-        <p class="fm-def">Stuck? <a href="/true-cac-guide" target="_blank">See every click, step by step.</a></p>
+        <p class="fm-def">Stuck? <a href="/true-cac-guide" target="_blank">See every click, step by&nbsp;step.</a></p>
       </div>
       <div class="fm-ctas fm-or">
         <button type="button" class="btn fm-dfy-btn" id="mdbtn">Or Get the Free Kit</button>
@@ -70,21 +70,21 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
 
     <div class="fm-out" id="fmout" hidden>
       <div class="fm-box">
-        <h2 class="fm-h2">Which of These Are Marketing?</h2>
-        <p class="fm-def">We ticked the ones we recognize. Tick any agency, freelancer or lead vendor we missed.</p>
+        <h2 class="fm-h2">Which of These Are&nbsp;Marketing?</h2>
+        <p class="fm-def">We ticked the ones we recognize. Tick any agency, freelancer or lead vendor we&nbsp;missed.</p>
         <div class="fm-tablewrap">
           <table class="fm-table">
-            <thead><tr><th>Marketing</th><th>Who you pay</th><th class="num">Per year</th><th>Red flag</th></tr></thead>
+            <thead><tr><th>Marketing</th><th>Who you&nbsp;pay</th><th class="num">Per&nbsp;year</th><th>Red&nbsp;flag</th></tr></thead>
             <tbody id="fmrows"></tbody>
           </table>
         </div>
         <div class="gm-row fm-inputs">
           <div class="field">
-            <label for="nleads">Leads in those months</label>
+            <label for="nleads">Leads in those&nbsp;months</label>
             <input id="nleads" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 900">
           </div>
           <div class="field">
-            <label for="newc">New customers in those months <span class="optional">optional</span></label>
+            <label for="newc">New customers in those months&nbsp;<span class="optional">optional</span></label>
             <input id="newc" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 120">
           </div>
         </div>
@@ -93,7 +93,7 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
 
       <div class="fm-res is-locked" id="fmres" aria-live="polite">
         <div class="gm-lock" id="fmlock">
-          <p class="gm-lock-t" id="fmlockt">Add your leads to see your real cost.</p>
+          <p class="gm-lock-t" id="fmlockt">Add your leads to see your real&nbsp;cost.</p>
           <button type="button" class="btn btn-red" id="fmunlock">Show Me My Numbers</button>
         </div>
         <div class="fm-nums">
@@ -106,23 +106,23 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
           <div>
             <div class="result-label">What each new customer really costs you</div>
             <div class="result-big" id="fmcac">Add your new customers</div>
-            <p class="fm-def">Every marketing dollar in your statements, divided by your new customers.</p>
+            <p class="fm-def">Every marketing dollar in your statements, divided by your new&nbsp;customers.</p>
           </div>
         </div>
         <div class="fm-gap" id="fmgap" hidden>
           <p class="fm-gap-t" id="fmgapt"></p>
-          <p class="fm-def">Giveaways cut one client&apos;s cost per lead from $100 to $8.50, and another&apos;s from $140 to $7.</p>
+          <p class="fm-def">Giveaways cut one client&apos;s cost per lead from $100 to $8.50, and another&apos;s from $140 to&nbsp;$7.</p>
         </div>
         <div class="fm-save">
           <div class="result-label">Bonus: money you could move into a giveaway, every year</div>
           <div class="result-big fm-red" id="fmsave">$0</div>
-          <p class="fm-def">Fees and interest, price increases, and tools that do the same job. That&apos;s your giveaway budget, already sitting in your statements.</p>
+          <p class="fm-def">Fees and interest, price increases, and tools that do the same job. That&apos;s your giveaway budget, already sitting in your&nbsp;statements.</p>
         </div>
         <div class="fm-cta">
-          <p class="gm-free">Now Cut Your Lead Cost in Half</p>
-          <p class="fm-def fm-center"><b data-live-date>Free live webinar.</b> Bring your real lead cost to my free live webinar. I&apos;ll show you how to bring it down.</p>
+          <p class="gm-free">Now Cut Your Lead Cost in&nbsp;Half</p>
+          <p class="fm-def fm-center"><b data-live-date>Free live webinar.</b> Bring your real lead cost to my free live webinar. I&apos;ll show you how to bring it&nbsp;down.</p>
           <a href="/live?from=true_cac_2" class="btn btn-red gm-cta" id="fmbook">Save My Free Seat</a>
-          <p class="gm-small fm-small"><a href="/calculator" id="fmcompare">Or try the Giveaway Math with your number</a></p>
+          <p class="gm-small fm-small"><a href="/calculator" id="fmcompare">Or try the Giveaway Math with your&nbsp;number</a></p>
         </div>
       </div>
     </div>
@@ -134,49 +134,49 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
     <button type="button" class="gm-x" id="gmx" aria-label="Close">&times;</button>
     <form id="gmform" novalidate>
       <div class="gm-step" id="step1">
-        <p class="gm-stepn">Step 1 of 3</p>
-        <h2 id="gmmt">Where Should I Send Your Numbers?</h2>
-        <label for="fname">First name</label>
+        <p class="gm-stepn">Step 1 of&nbsp;3</p>
+        <h2 id="gmmt">Where Should I Send Your&nbsp;Numbers?</h2>
+        <label for="fname">First&nbsp;name</label>
         <input id="fname" name="fname" autocomplete="given-name" required>
         <label for="femail">Email</label>
         <input id="femail" name="femail" type="email" autocomplete="email" required>
-        <p class="gm-err" id="err1" hidden>Please add your first name and a real email.</p>
+        <p class="gm-err" id="err1" hidden>Please add your first name and a real&nbsp;email.</p>
         <button type="button" class="btn btn-red gm-next" id="next1">Next</button>
       </div>
       <div class="gm-step" id="stepb" hidden>
-        <p class="gm-stepn">Step 2 of 3</p>
-        <h2>Tell Me About Your Business</h2>
-        <label for="fco">Company name</label>
+        <p class="gm-stepn">Step 2 of&nbsp;3</p>
+        <h2>Tell Me About Your&nbsp;Business</h2>
+        <label for="fco">Company&nbsp;name</label>
         <input id="fco" name="fco" autocomplete="organization" required>
         <label for="ftrade">Industry</label>
         <select id="ftrade" name="ftrade" required></select>
-        <label for="fcity">City you sell in</label>
+        <label for="fcity">City you sell&nbsp;in</label>
         <input id="fcity" name="fcity" autocomplete="address-level2" required>
-        <label for="frev">Yearly revenue</label>
+        <label for="frev">Yearly&nbsp;revenue</label>
         <select id="frev" name="frev" required>
           <option value="">Pick one</option><option>Under $1M</option><option>$1M to $5M</option><option>$5M to $20M</option><option>$20M to $100M</option><option>Over $100M</option>
         </select>
-        <label for="fspend">Monthly marketing and ad spend</label>
+        <label for="fspend">Monthly marketing and ad&nbsp;spend</label>
         <select id="fspend" name="fspend" required>
           <option value="">Pick one</option><option>Under $5K</option><option>$5K to $20K</option><option>$20K to $50K</option><option>$50K to $100K</option><option>Over $100K</option><option>Not sure</option>
         </select>
-        <label for="fteam">Who answers when a lead calls?</label>
+        <label for="fteam">Who answers when a lead&nbsp;calls?</label>
         <select id="fteam" name="fteam" required>
           <option value="">Pick one</option><option>Just me</option><option>A sales team of 2 to 5</option><option>A sales team of 6 to 20</option><option>A sales team of over 20</option><option>Nobody yet</option>
         </select>
-        <p class="gm-err" id="errb" hidden>Please fill in every question.</p>
+        <p class="gm-err" id="errb" hidden>Please fill in every&nbsp;question.</p>
         <button type="button" class="btn btn-red gm-next" id="nextb">Next</button>
       </div>
       <div class="gm-step" id="step2" hidden>
-        <p class="gm-stepn">Step 3 of 3</p>
-        <h2>Best Number to Reach You?</h2>
+        <p class="gm-stepn">Step 3 of&nbsp;3</p>
+        <h2>Best Number to Reach&nbsp;You?</h2>
         <label for="fphone">Phone</label>
         <input id="fphone" name="fphone" type="tel" autocomplete="tel" required>
-        <p class="gm-err" id="err2" hidden>Please add a phone number.</p>
+        <p class="gm-err" id="err2" hidden>Please add a phone&nbsp;number.</p>
         <button type="submit" class="btn btn-red gm-next" id="gmsubmit">Show Me My Numbers</button>
       </div>
       <div class="gm-hp" aria-hidden="true"><label for="fsite">Website</label><input id="fsite" name="fsite" tabindex="-1" autocomplete="off"></div>
-      <p class="gm-consent">By continuing, you agree that Logic Based Marketing may email, call and text you about your numbers, giveaways and offers, including with automated systems, AI and AI-generated or prerecorded voice. Consent isn&apos;t required to buy. Msg and data rates may apply. Reply STOP to opt out. Only your totals are sent, never your files. <a href="/privacy">Privacy Policy</a></p>
+      <p class="gm-consent">By continuing, you agree that Logic Based Marketing may email, call and text you about your numbers, giveaways and offers, including with automated systems, AI and AI-generated or prerecorded voice. Consent isn&apos;t required to buy. Msg and data rates may apply. Reply STOP to opt out. Only your totals are sent, never your files. <a href="/privacy">Privacy&nbsp;Policy</a></p>
     </form>
   </div>
 </div>
@@ -184,11 +184,11 @@ input::placeholder { color: #a8957a; font-style: italic; opacity: 1; }
 <footer class="paper">
   <div class="wrap">
     <a href="/" class="logo">Logic <em>Based</em> Marketing</a>
-    <p>The Greatest B2B Giveaways on Earth. A tribute to P.T. Barnum, the Godfather of Giveaways.</p>
-    <p style="margin-top:10px;"><a href="/live?from=true_cac_footer">Free Live Webinar</a> &nbsp;&#9733;&nbsp; <a href="/giveaway-call">Book a Giveaway Call</a> &nbsp;&#9733;&nbsp; <a href="/gauntlet">Watch</a> &nbsp;&#9733;&nbsp; <a href="/case-studies">Proof</a> &nbsp;&#9733;&nbsp; <a href="/calculator">Giveaway Math</a> &nbsp;&#9733;&nbsp; <a href="/true-cac">Real Lead Cost</a> &nbsp;&#9733;&nbsp; <a href="/blog/">Guides</a> &nbsp;&#9733;&nbsp; <a href="/who-am-i">Who Am I</a></p>
+    <p>The Greatest B2B Giveaways on Earth. A tribute to P.T. Barnum, the Godfather of&nbsp;Giveaways.</p>
+    <p style="margin-top:10px;"><a href="/live?from=true_cac_footer">Free Live Webinar</a> &nbsp;&#9733;&nbsp; <a href="/giveaway-call">Book a Giveaway Call</a> &nbsp;&#9733;&nbsp; <a href="/gauntlet">Watch</a> &nbsp;&#9733;&nbsp; <a href="/case-studies">Proof</a> &nbsp;&#9733;&nbsp; <a href="/calculator">Giveaway Math</a> &nbsp;&#9733;&nbsp; <a href="/true-cac">Real Lead Cost</a> &nbsp;&#9733;&nbsp; <a href="/blog/">Guides</a> &nbsp;&#9733;&nbsp; <a href="/who-am-i">Who Am&nbsp;I</a></p>
     <p style="margin-top:10px;"><a href="https://www.facebook.com/profile.php?id=61586913237446" target="_blank" rel="noopener">Facebook</a> &nbsp;&#9733;&nbsp; <a href="https://www.linkedin.com/in/tyler-sass-85237b97/" target="_blank" rel="noopener">LinkedIn</a></p>
-    <p style="margin-top:14px;">&copy; 2026 Logic Based Marketing, Tyler Sass &nbsp;&#9733;&nbsp; <a href="/privacy">Privacy Policy</a></p>
-    <p class="disc">The audit reads only the files you choose, inside your browser. Figures are estimates from your statements. Results referenced on this site reflect specific client engagements. Individual results vary.</p>
+    <p style="margin-top:14px;">&copy; 2026 Logic Based Marketing, Tyler Sass &nbsp;&#9733;&nbsp; <a href="/privacy">Privacy&nbsp;Policy</a></p>
+    <p class="disc">The audit reads only the files you choose, inside your browser. Figures are estimates from your statements. Results referenced on this site reflect specific client engagements. Individual results&nbsp;vary.</p>
   </div>
 </footer>
 

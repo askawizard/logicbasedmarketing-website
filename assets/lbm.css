@@ -376,7 +376,8 @@ section:has(> .about) { padding: 48px 0; }
 
 /* No lone words at the end of headlines or paragraphs */
 h1, h2, h3, .poster { text-wrap: balance; }
-p, li { text-wrap: pretty; }
+body, p, li { text-wrap: pretty; }
+h4, h5, td, th, summary, figcaption, label, button, .btn, .billing, .kicker, .admit, .num, .sign-title, .stat-description, .stat-source, .stat-number, .result-label, .gw-judge p, .gw-star span, .gw-star-lbl, .gw-it-p, .gw-it-d, .gw-star-head, .fm-drop-t, footer p { text-wrap: balance; }
 
 
 /* Who am I + Barnum homage */
