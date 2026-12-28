@@ -2,12 +2,12 @@
 (function () {
   'use strict';
   var qs = new URLSearchParams(location.search), LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), API = (LOCAL && qs.get('api')) || 'https://lbm-room.thewizard-dd8.workers.dev';
-  var PK = (LOCAL && qs.get('pk')) || 'pk_live_51J8p0NLol9EhwpaSOu9ndZ3Rot4KNAjsenzzw3WWPtrIptnKMDTjbuBUID2AhI58GV1Cs8EAVBrv9c6DFQFSAMRF00fQhQnHON', $ = function (s) { return document.querySelector(s); }, plans = [], plan = '', co = null;
-  var usd = function (c) { return '$' + (c / 100).toLocaleString('en-US'); };
+  var PK = (LOCAL && qs.get('pk')) || 'pk_live_51J8p0NLol9EhwpaSOu9ndZ3Rot4KNAjsenzzw3WWPtrIptnKMDTjbuBUID2AhI58GV1Cs8EAVBrv9c6DFQFSAMRF00fQhQnHON', $ = function (s) { return document.querySelector(s); }, plans = [], plan = '', co = null, seat = qs.get('seat') || '';
+  var usd = function (c) { return '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: c % 100 ? 2 : 0 }); };
   function err(t) { $('#enErr').textContent = t; $('#enErr').hidden = !t; }
   function finish() { $('#pick').hidden = $('#pay').hidden = true; $('#done').hidden = false; $('#done').scrollIntoView({ block: 'center' }); (window.dataLayer = window.dataLayer || []).push({ event: 'cohort_purchase', plan: plan }); }
   if (qs.get('done')) return finish();
-  fetch(API + '/plans').then(function (r) { return r.json(); }).then(function (j) {
+  fetch(API + '/plans' + (seat ? '?seat=' + encodeURIComponent(seat) : '')).then(function (r) { return r.json(); }).then(function (j) {
     var order = ['monthly', 'prepay', 'half']; plans = order.map(function (id) { return j.plans.filter(function (p) { return p.id === id; })[0]; });
     plans.forEach(function (p) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'en-plan'; b.setAttribute('role', 'radio'); b.dataset.id = p.id;
@@ -22,7 +22,7 @@
   $('#go').onclick = async function () {
     var b = this; b.disabled = true; err('');
     try {
-      var r = await fetch(API + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan: plan, room: qs.get('room') || '' }) }), j = await r.json(); if (!j.secret) throw new Error(j.error || 'checkout');
+      var r = await fetch(API + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan: plan, room: qs.get('room') || '', seat: seat }) }), j = await r.json(); if (!j.secret) throw new Error(j.error || 'checkout');
       if (co) co.destroy(); co = await window.Stripe(PK).initEmbeddedCheckout({ clientSecret: j.secret, onComplete: function () { co.destroy(); co = null; finish(); } });
       $('#pick').hidden = true; $('#pay').hidden = false; co.mount('#co');
     } catch (e) { console.error(e); err('That didn\'t open. Try again, or book a call and I\'ll help you.'); }
