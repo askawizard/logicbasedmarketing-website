@@ -6,8 +6,11 @@
   var usd = function (c) { return '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: c % 100 ? 2 : 0 }); };
   function err(t) { $('#enErr').textContent = t; $('#enErr').hidden = !t; }
   function finish() { $('#pick').hidden = $('#pay').hidden = true; $('#done').hidden = false; $('#done').scrollIntoView({ block: 'center' }); (window.dataLayer = window.dataLayer || []).push({ event: 'cohort_purchase', plan: plan }); }
+  function full() { $('#pick').hidden = $('#pay').hidden = true; $('#full').hidden = false; }
   if (qs.get('done')) return finish();
   fetch(API + '/plans' + (seat ? '?seat=' + encodeURIComponent(seat) : '')).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.cohort || !j.cohort.open) return full();
+    $('#enSeats').hidden = false; $('#enSeats').textContent = 'This group has ' + j.cohort.seats + ' seats. ' + j.cohort.line;
     var order = ['monthly', 'prepay', 'half']; plans = order.map(function (id) { return j.plans.filter(function (p) { return p.id === id; })[0]; });
     plans.forEach(function (p) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'en-plan'; b.setAttribute('role', 'radio'); b.dataset.id = p.id;
@@ -22,7 +25,7 @@
   $('#go').onclick = async function () {
     var b = this; b.disabled = true; err('');
     try {
-      var r = await fetch(API + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan: plan, room: qs.get('room') || '', seat: seat }) }), j = await r.json(); if (!j.secret) throw new Error(j.error || 'checkout');
+      var r = await fetch(API + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan: plan, room: qs.get('room') || '', seat: seat }) }), j = await r.json(); if (j.error === 'full') return full(); if (!j.secret) throw new Error(j.error || 'checkout');
       if (co) co.destroy(); co = await window.Stripe(PK).initEmbeddedCheckout({ clientSecret: j.secret, onComplete: function () { co.destroy(); co = null; finish(); } });
       $('#pick').hidden = true; $('#pay').hidden = false; co.mount('#co');
     } catch (e) { console.error(e); err('That didn\'t open. Try again, or book a call and I\'ll help you.'); }
