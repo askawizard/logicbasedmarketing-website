@@ -610,3 +610,15 @@ main .btn-red, section .btn-red, .hero .btn-red { position: relative; }
 .paper .billing { color: var(--red); }
 .wc-elsenote { text-align: center; margin: -4px 0 16px; }
 body .post .benchmark-value { color: var(--red); }
+/* Phone buttons stay on one line (POLISH.md 5) */
+@media (max-width: 480px) {
+  .hero .btn, section .btn, .final .btn, .post .cta-button, .post .cta-btn, .post-cta .btn.btn-red, .gm-lock .btn.btn-red { font-size: clamp(15px, 4.5vw, 18px); padding-left: 16px; padding-right: 16px; }
+  .ep-next .btn { font-size: clamp(14px, 4.3vw, 18px); padding-left: 10px; padding-right: 10px; }
+  .fm-ctas .fm-dfy-btn { font-size: clamp(13px, 3.9vw, 16px); padding-left: 10px; padding-right: 10px; text-align: center; }
+}
+/* Top bar fits small phones: the button never runs off the edge */
+@media (max-width: 420px) {
+  nav.top .wrap { padding-left: 14px; padding-right: 14px; gap: 10px; }
+  html nav.top .logo { font-size: clamp(11.5px, 3.6vw, 15px); }
+  html nav.top .nav-links .btn { font-size: clamp(11.5px, 3.3vw, 14px); padding: 9px !important; }
+}
