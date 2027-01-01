@@ -32,7 +32,7 @@
   window.LBMRoom = { API: API, $: $, el: el, slide: slide, msg: msg, post: post, socket: socket };
   if (!document.body.classList.contains('rm')) return;
 
-  var qs = new URLSearchParams(location.search), ROOM = qs.get('room') === 'rehearsal' ? 'rehearsal' : '2027-01-07', KEY = 'lbm_room_seat';
+  var qs = new URLSearchParams(location.search), ROOM = qs.get('room') === 'rehearsal' ? 'rehearsal' : '2027-01-14', KEY = 'lbm_room_seat';
   var sock, state = null, token = '', skew = 0, pc = null, onAir = 0, retry, voted = {}, unread = false, watching = 0;
   var read = function (s, k) { try { return JSON.parse(s.getItem(k)) || {}; } catch (e) { return {}; } };
   var store = function (o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* private mode */ } };
